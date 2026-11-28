@@ -487,6 +487,37 @@ details.mx[open]>summary::after{transform:rotate(45deg)}details.mx.sub{border-to
   #news{left:60px;right:10px;width:auto}
 }
 /* ---------- v1.7 Modpacks ---------- */
+.mphd{margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.08))}
+.mppend{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(138,92,255,.12);border:1px solid rgba(138,92,255,.35);display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.mppend span{color:var(--mut,#a8a8b3)}
+.mpleaflib{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.mpleaflib .note{font-size:11.5px}
+.mpleafchip{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 8px}
+.mpleafchip.on{outline:1px solid var(--acc,#8a5cff)}
+.mpleafchip .iconbtn{width:22px;height:22px;font-size:12px}
+.mpleafchip .iconbtn svg{width:12px;height:12px}
+.mpstems{margin:8px 0;border:1px solid var(--line,rgba(255,255,255,.08));border-radius:10px;padding:6px 10px}
+.mpstems summary{cursor:pointer;font-weight:600;font-size:12.5px}
+.mpstem{margin-top:6px}
+#subbar .bgsteps,.bgsteps{width:auto;flex-wrap:nowrap;flex:none;display:inline-flex}
+.bgsteps button{white-space:nowrap;flex:none;padding:0 9px;display:inline-flex;align-items:center;gap:2px}
+.bgsteps button b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.12);font-size:10.5px;margin-right:3px}
+.bgsteps button.on b{background:var(--acc,#8a5cff);color:#fff}
+.bgstage{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(108,192,112,.1);border:1px solid rgba(108,192,112,.3);display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.45}
+.bgstage span{color:var(--mut,#b9b9c4)}
+.bgkeys{margin-top:12px;font-size:11px}
+.bgtree{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:1px;margin-top:6px;border-radius:8px;background:rgba(0,0,0,.15);padding:4px}
+.bgrow{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:12.5px;padding:5px 8px;border-radius:6px;cursor:pointer}
+.bgrow:hover{background:rgba(255,255,255,.06)}
+.bgrow.on{background:rgba(138,92,255,.25);color:#fff}
+.bgrow.par{box-shadow:inset 2px 0 0 #f2a65a}
+.bgrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgrow em svg{width:12px;height:12px;color:#6cc070}
+.bgrow small{opacity:.55;font-size:10.5px}
+.bgdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:2px;vertical-align:1px}
+.bgdot.t0{background:#8a5a3b}.bgdot.t1{background:#b07a4f}.bgdot.t2{background:#cfa070}.bgdot.t3{background:#9ccc6a}
+.bgsel h3 .bgdot{width:11px;height:11px}
+
 .tool.mpbtn .mpdot{position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
 .tool.mpbtn .mpnew{position:absolute;right:-2px;top:-3px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.03em;padding:1px 4px;border-radius:6px;background:var(--acc);color:#fff;line-height:12px}
 #mpDock{position:absolute;left:12px;bottom:92px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(23,25,29,.95);border:1px solid var(--line2);border-radius:14px;padding:5px;box-shadow:0 8px 26px rgba(0,0,0,.38);animation:fIn .18s ease-out;max-height:calc(100% - 210px);overflow-y:auto;scrollbar-width:none}
@@ -1150,8 +1181,8 @@ function sharpEdges(m,deg=30){const fn=m.faces.map(f=>newell(m.verts,f)),c=Math.
 //#CORE-END
 
 /* ================= Vexel app ================= */
-const VERSION='1.7.0';
-const WHATS_NEW={'1.7.0':{title:'Modpacks',items:['Modpacks: collections of special tools for one kind of model — open them from the new button under More, or press Q','Nature: trees, branches that taper and split, leaves that follow branches, grass, foliage scatter and rocks','Architecture: walls, roofs, windows and doors that cut real openings, stairs and floors','Mechanical, Environment and Organic Modeling packs: gears, pipes, springs, terrain, roads, water, cliffs, creature parts, limbs and more','Everything they make is a normal shape — edit points and faces, and change its settings any time']},'1.6.0':{title:'Real materials',items:['A big material library: 8 woods, 10 metals, 8 stones and 13 more — plastic, rubber, glass, ceramic, fabric, leather, paper, cardboard, water, ice, asphalt, grass and sand','Every material has real surface detail: grain, veins, pores, bumps and shine that react to light from any angle','Your colour always stays: a blue cube with wood on it is blue wood. Switch to the material’s own colours any time — your colour comes back when you switch back','Texture strength, tint, bumps, size and turn — and removing a texture never touches your colour','Glow: make signs, screens, lamps and neon that light up, with a soft halo and real light on things nearby','A tidier material editor with a live preview ball','Glowing materials and the new textures come along when you export to Roblox'],tour:null},'1.5.0':{title:'Built for low poly',items:['Vexel is now a low-poly modeling studio — one clean way of working, no modes to switch','Selection modes on 1 2 3 4: Object, Point, Edge and Face — with buttons at the top left','Pick lots at once: Shift-click to add or take away, or drag a box over points, edges or faces (Shift adds, Ctrl takes away)','Loop cuts are much easier to see, and you can dissolve any loop — Alt-click it with Loop Cut, or pick an edge and press Dissolve loop','Dissolve points, edges and faces without leaving holes (Ctrl+Delete)','A colour wheel with hex codes, an eyedropper, a palette and saved colours','Colour and texture single faces — patterns or your own pictures, with size, turn and position','The Sculpt tool (B): Move, Smooth, Grab, Inflate, Flatten and Crease brushes with a live preview — it never adds faces','Right-click the model for quick actions'],tour:null}};
+const VERSION='1.8.0';
+const WHATS_NEW={'1.8.0':{title:'Grow your own trees',items:['A brand-new Branch Generator: draw the main branch, then press exactly where each branch, smaller branch and twig should grow and drag it out — you decide how the tree grows','Select any branch to change its length, thickness, taper, curve and direction, slide it along its parent, duplicate it or delete it — its smaller branches stay attached','A branch hierarchy list, step-by-step stages, and its own undo and redo','The Tree Generator now has starting shapes (oak, pine, willow, palm and more), several main stems, and full control over branch count, length, angle, spread and leaves','Trees show a live preview first — regenerate, tweak or cancel before you create it','Your own leaves: model or draw a leaf, right-click it and choose “Use as a leaf”, then grow it on any tree','Open any generated tree in the Branch Generator to add twigs and pick which branches get leaves','The Modpacks are now Nature, Mechanical and Environment']},'1.7.0':{title:'Modpacks',items:['Modpacks: collections of special tools for one kind of model — open them from the new button under More, or press Q','Nature: trees, branches that taper and split, leaves that follow branches, grass, foliage scatter and rocks','Mechanical and Environment packs: gears, pipes, springs, terrain, roads, water, cliffs and more','Everything they make is a normal shape — edit points and faces, and change its settings any time']},'1.6.0':{title:'Real materials',items:['A big material library: 8 woods, 10 metals, 8 stones and 13 more — plastic, rubber, glass, ceramic, fabric, leather, paper, cardboard, water, ice, asphalt, grass and sand','Every material has real surface detail: grain, veins, pores, bumps and shine that react to light from any angle','Your colour always stays: a blue cube with wood on it is blue wood. Switch to the material’s own colours any time — your colour comes back when you switch back','Texture strength, tint, bumps, size and turn — and removing a texture never touches your colour','Glow: make signs, screens, lamps and neon that light up, with a soft halo and real light on things nearby','A tidier material editor with a live preview ball','Glowing materials and the new textures come along when you export to Roblox'],tour:null},'1.5.0':{title:'Built for low poly',items:['Vexel is now a low-poly modeling studio — one clean way of working, no modes to switch','Selection modes on 1 2 3 4: Object, Point, Edge and Face — with buttons at the top left','Pick lots at once: Shift-click to add or take away, or drag a box over points, edges or faces (Shift adds, Ctrl takes away)','Loop cuts are much easier to see, and you can dissolve any loop — Alt-click it with Loop Cut, or pick an edge and press Dissolve loop','Dissolve points, edges and faces without leaving holes (Ctrl+Delete)','A colour wheel with hex codes, an eyedropper, a palette and saved colours','Colour and texture single faces — patterns or your own pictures, with size, turn and position','The Sculpt tool (B): Move, Smooth, Grab, Inflate, Flatten and Crease brushes with a live preview — it never adds faces','Right-click the model for quick actions'],tour:null}};
 const COLORS=['#e9e4da','#f2a65a','#6cc3a0','#7aa7ff','#e8718d','#f2d16b','#a38cf0','#8fd3e8','#5b6270'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3020,7 +3051,7 @@ function renderTools(){let prevG=null,h='';toolbarList().forEach(id=>{if(id==='|
     h+=`<button class="tool${tool===id||(id==='sculpt'&&isSc(tool))?' on':''}" data-tool="${id}" data-tip="${esc(t[1])}|${esc(t[2])}|${t[3]}" aria-label="${esc(t[1])}">${ICON(IC[id])}</button>`;});
   const open=!$('#moreFly').classList.contains('hidden');h+=`<div class="tsep"></div><button class="tool more${open?' on':''}" id="moreBtn" data-tip="More tools|Extrude, inset, loop cut, curves, 3D text, array, paint, measure and more — pin your favourites to this toolbar|/" aria-label="More tools">${ICON(IC.more)}</button>`+mpRailBtn();$('#tools').innerHTML=h;mpRenderDock();}
 function CMDS(){const o=sel&&byId(sel.id);return [
-  {id:'modpacks',n:'Modpacks',d:'Special tool collections: Nature, Architecture, Mechanical, Environment and Organic Modeling',ic:'modpack',fly:1,run:()=>mpShowBrowser()},
+  {id:'modpacks',n:'Modpacks',d:'Special tool collections: Nature, Mechanical and Environment',ic:'modpack',fly:1,run:()=>mpShowBrowser()},
   {id:'mirror',n:'Mirror',d:'Live symmetry across X, Y or Z — edit one side and the other follows',ic:'mirror',fly:1,run:()=>{if(!o||o.kind!=='mesh')return toast('Select a 3D object, then turn on Mirror in its panel');toggleMirror(o,'x');}},
   {id:'combine',n:'Combine objects',d:'Join, cut away or keep the overlap of two or more objects (boolean)',ic:'boolean',fly:1,run:()=>{if(isMulti())return focusSide('bools');toast('Shift-click two or more 3D objects, then choose Join, Cut away or Keep overlap');}},
   {id:'group',n:'Group',d:'Bundle the picked objects so they move together',ic:'group',k:'Ctrl+G',fly:1,run:doGroup},
@@ -3079,11 +3110,11 @@ function focusSide(id){if(innerWidth<=820)$('#side').classList.add('open');setTi
 function smartList(){if(!P||smartOff||bev||ext||ins||anim||curveDraft||selLight)return null;if(!['select','move','scale','rotate'].includes(tool))return null;const ids=selIds();
   if(ids.length>1){const ms=ids.filter(id=>byId(id).kind==='mesh').length;return {sig:'multi'+ids.length,items:[...(sel.grp?[]:[['Group',IC.group,doGroup]]),...(ms>=2?[['Join',IC.union,()=>doBoolean('union')],['Cut away',IC.subtract,()=>doBoolean('diff')]]:[]),['Line up',IC.align,()=>focusSide('aligng')],['Duplicate',IC.copy,duplicateSel]]};}
   if(!sel)return null;const o=byId(sel.id);if(!o)return null;const s=geoSrc(o);
-  if(sel.type==='object'){if(o.kind==='shape2d')return s.closed?{sig:'2dc',items:[['Give depth',IC.shape,()=>giveDepth(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Make a tube',IC.curve,()=>lineToCurve(o)],['Duplicate',IC.copy,duplicateSel]]}:{sig:'2do',items:[['Make a tube',IC.curve,()=>lineToCurve(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Give depth',IC.shape,()=>giveDepth(o)],['Close shape',IC.fill,doFill]]};
+  if(sel.type==='object'){if(o.kind==='shape2d')return s.closed?{sig:'2dc',items:[['Give depth',IC.shape,()=>giveDepth(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Make a tube',IC.curve,()=>lineToCurve(o)],...(o.leafAsset?[]:[['Use as a leaf',IC.mp_leaf,()=>mpSaveLeaf(o)]]),['Duplicate',IC.copy,duplicateSel]]}:{sig:'2do',items:[['Make a tube',IC.curve,()=>lineToCurve(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Give depth',IC.shape,()=>giveDepth(o)],['Close shape',IC.fill,doFill]]};
     if(isMC())return {sig:'mc',items:[['Place blocks',IC.block,()=>setTool('block')],['Duplicate',IC.copy,duplicateSel]]};
     if(mpIsObj(s)){const r=mpSmart(o,s);if(r)return r;}if(isCurve(s))return {sig:'curve',items:[['Thickness',IC.curve,()=>focusSide('cvR')],['Make it a road',IC.curve,()=>{s.src.prof='flat';s.src.r=Math.max(s.src.r,0.8);rebuildFamily(o);xLabel='Curve → road';commit();}],['Copy along it',IC.array,()=>{arr.path=o.id;arr.mode='path';toast('Now pick the object to copy along this curve');setTool('array');select(null);}],['Convert to mesh',IC.shape,()=>convertCurve(o)]]};
     if(s.src&&s.src.type==='text'&&!s.edited)return {sig:'text',items:[['Edit text',IC.text,()=>focusSide('txT')],['Depth',IC.extrude,()=>focusSide('txD')],['Material',IC.matball,()=>focusSide('matDet')],['Convert to shape',IC.shape,()=>convertText(o)]]};
-    const it=[['Extrude a face',IC.extrude,()=>{setTool('extrude');toast('Click a face to pull it out');}],['Round edges',IC.bevel,bevelNow],['Subdivide',IC.divide,()=>doDivide({id:o.id,type:'object'})],['Mirror',IC.mirror,()=>toggleMirror(o,'x')],['Duplicate',IC.copy,duplicateSel]];
+    const it=[['Extrude a face',IC.extrude,()=>{setTool('extrude');toast('Click a face to pull it out');}],['Round edges',IC.bevel,bevelNow],['Subdivide',IC.divide,()=>doDivide({id:o.id,type:'object'})],['Mirror',IC.mirror,()=>toggleMirror(o,'x')],...(o.leafAsset?[]:[['Use as a leaf',IC.mp_leaf,()=>mpSaveLeaf(o)]]),['Duplicate',IC.copy,duplicateSel]];
     if(isLow()&&triOf(s)>300)it.unshift(['Simplify',IC.lowpoly,()=>focusSide('lpKeep')]);return {sig:'obj',items:it};}
   if(sel.type==='face')return {sig:'face',items:[['Extrude',IC.extrude,startExtrudeSel],['Inset',IC.inset,startInsetSel],['Colour & texture',IC.paint,()=>focusSide('faceLook')],...(sel.faces.length>1?[['Dissolve',IC.dissolve,dissolveSel]]:[]),['Divide',IC.divide,()=>doDivide(sel)]]};
   if(sel.type==='edge'&&o.kind==='mesh'&&!isCurve(s))return {sig:'edge',items:[['Select loop',IC.loopsel,()=>selectLoop(o,sel.edges[0],false)],['Dissolve loop',IC.dissolve,()=>dissolveLoop(o,sel.edges[0])],['Bevel',IC.bevel,bevelNow],['Loop cut',IC.loopcut,()=>setTool('loopcut')],['Fill',IC.fill,doFill]]};
@@ -3834,56 +3865,130 @@ function tube(P,R,K,o){o=o||{};const n=P.length;if(n<2)return null;const T=P.map
   if(!closed){if(Array.isArray(rings[0]))faces.push(rings[0].slice());const L=rings[n-1];if(Array.isArray(L))faces.push(L.slice().reverse());}
   return orient({verts,faces});}
 
-/* ================= NATURE ================= */
-/* branch skeleton: mains = [{pts, ra}] in local space; returns limbs [{pts, r0, r1, lvl}] */
-function radAt(l,u,tp){return l.r1+(l.r0-l.r1)*Math.pow(cl(1-u,0,1),tp);}
-function skeleton(p,mains){const r=rng(p.seed|0),limbs=[],tp=Math.max(0.15,+p.taper||1);
-  const grow=(limb,lvl)=>{if(lvl>=(p.levels|0)||limbs.length>=(p.maxLimbs||500))return;const L=plen(limb.pts),cnt=Math.max(0,Math.round((+p.count||0)*(lvl?0.75:1)));if(!cnt||L<0.05)return;const spread=cl(+p.spread||0.5,0.05,1);
-    for(let i=0;i<cnt;i++){let u=1-spread*0.95+spread*0.9*((i+0.5)/cnt)+(r()-0.5)*(+p.rand||0)*spread/cnt;u=cl(u,0.04,0.97);const a=along(limb.pts,u),pr=radAt(limb,u,tp);
-      const az=i*2.39996+lvl*1.3+(r()-0.5)*(+p.rand||0)*2.2,side=rotAx(perp(a.t),a.t,az),ang=(+p.angle||40)*DEG*(1+(r()-0.5)*(+p.rand||0)*0.7);
-      let d=nrm(add(mul(a.t,Math.cos(ang)),mul(side,Math.sin(ang))));const cl0=L*(+p.len||0.6)*(1-(+p.lenFall||0)*u)*(1+(r()-0.5)*(+p.rand||0)*0.7);if(cl0<0.06)continue;
-      const segs=3,pts=[sub(a.p,mul(d,pr*0.5))];let cur=a.p;for(let s=1;s<=segs;s++){d=nrm(add(d,add(mul([0,1,0],(+p.curve||0)*0.55/segs),mul([r()-0.5,r()-0.5,r()-0.5],(+p.rand||0)*0.35))));cur=add(cur,mul(d,cl0/segs));pts.push(cur);}
-      const r1=Math.max(0.006,limb.r1*0.72),child={pts,r0:Math.max(r1*1.05,Math.min(pr*0.78,limb.r0*0.7)),r1,lvl:lvl+1,u};limbs.push(child);grow(child,lvl+1);}};
-  mains.forEach(m=>{if(!m.pts||m.pts.length<2)return;const sm=m.pts.length>2?catmull(m.pts,5):m.pts.map(q=>q.slice());const L=plen(sm),r0=(+p.t0||0.3)*(m.ra||1);
-    const limb={pts:resample(sm,Math.max(2,Math.min(16,Math.round(L/Math.max(0.3,r0*2))+1))),r0,r1:Math.min(r0,Math.max(0.006,+p.t1||0.04)),lvl:0,main:true};limbs.push(limb);grow(limb,0);});
-  return limbs;}
-function limbMesh(b,l,p,col){const L=plen(l.pts),tp=Math.max(0.15,+p.taper||1),K=Math.max(3,(p.sides|0||6)-l.lvl);
-  const n=cl(Math.round(L/Math.max(0.18,(l.r0+l.r1)*1.6))+1,2,l.lvl?6:14),P=resample(l.pts,n),R=P.map((_,i)=>radAt(l,i/(n-1),tp));
-  const tip=l.r1<0.025;if(tip){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,Math.max(l.r1*2,0.04))));R.push(0);}
-  b.part(tube(P,R,K,{rot:l.lvl*0.6}),col);}
-function branch(p,src){const mains=[{pts:src.pts,ra:1}].concat((src.extra||[]).map(e=>({pts:e.pts,ra:e.ra||0.6})));const limbs=skeleton(p,mains),b=new MB();limbs.forEach(l=>limbMesh(b,l,p,null));
-  if(p.leaves&&p.leaves!=='none')leafOnLimbs(b,limbs,p);return b.out();}
+/* ================= NATURE (v1.8) =================
+   Trees and branches are built from a branch structure: a flat list of nodes, one per branch.
+   node = {id, par (parent id or null), u (where it grows on the parent, 0 base … 1 tip), base ([x,y,z], roots only),
+           pts (the drawn path as offsets from its own start; pts[0]=[0,0,0]), r0, r1 (start/end thickness as radius),
+           taper, seg (rings along it, 0 = auto), sides, ls (length ×), bend (curvature), bdir (bend direction for upright limbs, °),
+           yaw, tilt (direction change, °), form ('drawn'|'smooth'|'straight'), lv (leaves: true / false / undefined = automatic)}
+   A child's path is stored relative to the point where it grows, so editing a parent carries its children with it. */
+const BR_DEF={r0:0.3,r1:0.03,taper:1,seg:0,sides:6,ls:1,bend:0,bdir:0,yaw:0,tilt:0,form:'drawn'};
+const opsApply=(v,ops)=>{let q=v;for(let i=0;i<ops.length;i++)q=rotAx(q,ops[i][0],ops[i][1]);return q;};
+function cumLen(P){const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+dist(P[i],P[i-1]));return c;}
+/* point, direction and radius at fraction u along an evaluated branch */
+function sampleE(E,u){const P=E.P,C=E.C,L=C[C.length-1]||1e-9,t=cl(u,0,1)*L;let i=1;while(i<P.length-1&&C[i]<t)i++;const d=C[i]-C[i-1]||1e-9,k=cl((t-C[i-1])/d,0,1);
+  return {p:[0,1,2].map(j=>P[i-1][j]+(P[i][j]-P[i-1][j])*k),t:nrm(sub(P[i],P[i-1])),r:E.R[i-1]+(E.R[i]-E.R[i-1])*k};}
+function shapePts(n){const raw=(n.pts||[]).map(q=>q.slice());if(raw.length<2)return raw;
+  if(n.form==='straight')return [raw[0],raw[raw.length-1]];
+  if(n.form==='smooth'&&raw.length>3)return resample(raw,4);
+  /* thin out a freehand path so curves stay smooth but light */
+  if(raw.length>12){const L=plen(raw);return resample(raw,cl(Math.round(L/0.25)+1,4,12));}return raw;}
+function evalNodes(nodes){const ids=new Set(nodes.map(n=>n.id)),kids=new Map(),order=[],seen=new Set();
+  nodes.forEach(n=>{const k=n.par&&ids.has(n.par)?n.par:null;if(!kids.has(k))kids.set(k,[]);kids.get(k).push(n);});
+  const visit=(n0,par,lvl)=>{if(seen.has(n0.id)||order.length>900)return;seen.add(n0.id);const n=Object.assign({},BR_DEF,n0);let raw=shapePts(n);if(raw.length<2)return;
+    const ch=sub(raw[raw.length-1],raw[0]);let ax=cross(nrm(ch),[0,1,0]);ax=len(ax)<0.15?[1,0,0]:nrm(ax);
+    const own=[];if(+n.tilt)own.push([ax,(+n.tilt)*DEG]);if(+n.yaw)own.push([[0,1,0],(+n.yaw)*DEG]);const ops=own.concat(par?par.ops:[]);
+    let q=raw.map(p=>mul(opsApply(sub(p,raw[0]),ops),Math.max(0.02,+n.ls||1)));
+    const L0=plen(q);if(L0<1e-4)return;
+    if(+n.bend){const d=nrm(q[q.length-1]);let bv=sub([0,1,0],mul(d,d[1]));if(len(bv)<0.3){const a=(+n.bdir||0)*DEG,h=[Math.cos(a),0,Math.sin(a)];bv=sub(h,mul(d,dot(h,d)));}bv=nrm(bv);
+      const C=cumLen(q);q=q.map((p,i)=>{const t=C[i]/(C[C.length-1]||1);return add(p,mul(bv,(+n.bend)*L0*(+n.bend<0?0.6:0.45)*t*t));});}
+    const sm=q.length>2?catmull(q,4):q,L=plen(sm);
+    let S,parR=0,tp=Math.max(0.15,+n.taper||1);if(par){const a=sampleE(par,n.u==null?0.5:+n.u);S=a.p;parR=a.r;}else S=(n.base||[0,0,0]).slice();
+    const r0=Math.max(0.004,par?Math.min(+n.r0,parR*0.94):+n.r0),r1=Math.max(0.003,Math.min(+n.r1,r0));
+    const segs=(n.seg|0)>0?cl(n.seg|0,1,40):cl(Math.round(L/Math.max(0.25,(r0+r1)*1.6)),lvl?2:3,lvl?6:12);
+    const P=resample(sm,segs+1).map(p=>add(S,p)),R=P.map((_,i)=>r1+(r0-r1)*Math.pow(1-i/(P.length-1),tp));
+    const E={id:n.id,n,P,R,C:cumLen(P),L,lvl,ops,r0,r1,parR,par:par?par.id:null,kids:(kids.get(n.id)||[]).length};order.push(E);
+    (kids.get(n.id)||[]).forEach(c=>visit(c,E,lvl+1));};
+  (kids.get(null)||[]).forEach(n=>visit(n,null,0));return order;}
+function limbTube(b,E,col){const n=E.n,K=cl(n.sides|0||6,3,12),P=E.P.slice(),R=E.R.slice();
+  if(E.par!=null&&P.length>1){/* start inside the parent so the joint has no gap, with a small flare where it meets the bark */const d0=nrm(sub(P[1],P[0]));P.unshift(sub(P[0],mul(d0,Math.max(E.parR*0.75,R[0]*0.5))));R.unshift(R[0]*1.05);R[1]=R[1]*1.1;}
+  if(R[R.length-1]<0.025){const k=P.length,d=nrm(sub(P[k-1],P[k-2]));P.push(add(P[k-1],mul(d,Math.max(R[k-1]*2,0.04))));R.push(0);}
+  b.part(tube(P,R,K,{rot:E.lvl*0.6}),col);}
 /* leaves: 2D outline -> folded thin solid. Base at origin, length along +x, width along z, up +y */
 function leafOutline(shape,L,W){const pts=[];const N=shape==='round'?6:shape==='needle'?2:shape==='maple'?0:4;
   if(shape==='maple'){const lob=[[0,0],[0.25,0.18],[0.35,0.5],[0.55,0.3],[0.8,0.42],[0.75,0.18],[1,0]];lob.forEach(([x,z])=>pts.push([x*L,z*W]));for(let i=lob.length-2;i>0;i--)pts.push([lob[i][0]*L,-lob[i][1]*W]);return pts;}
-  pts.push([0,0]);const prof=x=>shape==='round'?Math.sin(Math.PI*x):shape==='heart'?Math.sin(Math.PI*Math.pow(x,0.7))*(1-0.25*x):shape==='needle'?0.25:Math.sin(Math.PI*Math.pow(x,0.75));
+  pts.push([0,0]);const prof=x=>shape==='round'?Math.sin(Math.PI*x):shape==='heart'?Math.sin(Math.PI*Math.pow(x,0.7))*(1-0.25*x):shape==='needle'?0.25:shape==='pointed'?Math.sin(Math.PI*Math.pow(x,0.55))*(1-0.35*x):Math.sin(Math.PI*Math.pow(x,0.75));
   const xs=[];for(let i=1;i<=N+1;i++)xs.push(i/(N+2));xs.forEach(x=>pts.push([x*L,prof(x)*W/2]));pts.push([L,0]);for(let i=xs.length-1;i>=0;i--)pts.push([xs[i]*L,-prof(xs[i])*W/2]);return pts;}
 function leafMesh(shape,L,W,fold,th){const o=leafOutline(shape,L,W),t=Math.max(0.004,th||0.015),n=o.length,verts=[],faces=[];
   const up=(x,z)=>fold*Math.abs(z)/(W/2||1)*W*0.35;/* folded halves rise from the midrib */
   o.forEach(([x,z])=>verts.push([x,up(x,z)+t/2,z]));o.forEach(([x,z])=>verts.push([x,up(x,z)-t/2,z]));
-  /* fan triangulation from midrib-ish: use outline polygon faces split along the midrib line */
   const top=[...Array(n).keys()],bot=top.map(i=>i+n).reverse();if(fold>0.01&&n>4){const half=Math.floor(n/2);const A=top.slice(0,half+1),B=top.slice(half).concat([0]);faces.push(A,B,A.map(i=>i+n).reverse(),B.map(i=>i+n).reverse());}else faces.push(top,bot);
   for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,i+n,j+n,j]);}return orient({verts,faces});}
-function leafOnLimbs(b,limbs,p){const r=rng((p.seed|0)+77),maxL=Math.max(...limbs.map(l=>l.lvl)),style=p.leaves,size=+p.leafSize||0.6,col=p.leafCol||'#5aa35a',cols=[col,shade(col,0.18),shade(col,-0.18)];
-  limbs.forEach(l=>{if(l.lvl<maxL&&!(maxL===0))return;const n=style==='clusters'?Math.max(1,Math.round(+p.leafDensity||1)):Math.max(2,Math.round((+p.leafDensity||1)*4));
-    for(let i=0;i<n;i++){const u=style==='clusters'?(n===1?1:0.55+0.45*i/(n-1)):0.35+0.65*(i+r()*0.5)/n,a=along(l.pts,u);
-      if(style==='clusters'){const s=size*(0.75+r()*0.5),m=ico(0);const sq=[1+(r()-0.5)*0.3,0.75+r()*0.2,1+(r()-0.5)*0.3];b.part(m,cols[(r()*3)|0],q=>add(a.p,[q[0]*s*sq[0],q[1]*s*sq[1]+s*0.15,q[2]*s*sq[2]]));}
-      else{const d=nrm(add(rotAx(perp(a.t),a.t,r()*TAU),mul([0,-1,0],0.3))),X=d,Z0=nrm(cross([0,1,0],X)),Z=len(Z0)<0.1?[0,0,1]:Z0,Y=nrm(cross(Z,X)),s=size*(0.8+r()*0.4);
-        b.part(leafMesh(p.leafShape||'oval',s,s*0.5,0.4,0.02),cols[(r()*3)|0],frameXf(a.p,X,Y,Z));}}});}
-function treeSetup(p,src){const r=rng(p.seed|0),H=Math.max(0.5,+p.height||6),shapeK=p.shape||'round';
-  const S={round:{angle:50,spread:0.55,len:0.55,lenFall:0.35,curve:0.3},tall:{angle:28,spread:0.5,len:0.42,lenFall:0.5,curve:0.4},wide:{angle:68,spread:0.5,len:0.8,lenFall:0.3,curve:0.12},
-    bush:{angle:52,spread:0.95,len:1.5,lenFall:0.35,curve:0.6},weeping:{angle:55,spread:0.5,len:0.6,lenFall:0.15,curve:-0.55},palm:{angle:80,spread:0.08,len:0.42,lenFall:0,curve:-0.7}}[shapeK]||{};
-  const th=shapeK==='bush'?H*0.22:H,lean=(r()-0.5)*(+p.rand||0)*H*0.12;const trunk=[[0,0,0],[lean*0.2,th*0.35,(r()-0.5)*(+p.rand||0)*0.3],[lean*0.6,th*0.7,(r()-0.5)*(+p.rand||0)*0.4],[lean,th,(r()-0.5)*(+p.rand||0)*0.3]];
-  const q=Object.assign({},p,S,{t0:+p.trunk||0.35,t1:Math.max(0.02,(+p.trunk||0.35)*0.12),count:shapeK==='palm'?Math.max(5,p.branches|0):p.branches,spread:S.spread*(shapeK==='palm'?1:(0.6+0.8*(+p.dist||0.5))),levels:shapeK==='palm'?1:p.levels,taper:+p.taper||1,leaves:p.leafStyle==='none'?'none':p.leafStyle||'clusters',leafSize:shapeK==='palm'?(+p.leafSize||0.9)*0.9:shapeK==='bush'?(+p.leafSize||0.9)*1.35:p.leafSize,leafDensity:shapeK==='bush'?Math.max(2,+p.leafDensity||1):p.leafDensity});
-  const mains=[{pts:trunk,ra:1}].concat(((src&&src.extra)||[]).map(e=>({pts:e.pts,ra:e.ra||0.6})));const limbs=skeleton(q,mains);limbs.forEach(l=>{if(l.lvl)l.pts.forEach(pt=>{if(pt[1]<0.15)pt[1]=0.15;});});return {q,r,shapeK,limbs};}
-function treeLimbs(p,src){if(p.shape==='pine'){const H=Math.max(0.5,+p.height||6);return [{pts:[[0,0,0],[0,H,0]],r0:+p.trunk||0.3,r1:0.02,lvl:0}];}return treeSetup(p,src).limbs;}
-function tree(p,src){if((p.shape||'round')==='pine')return pine(p);const {q,r,shapeK,limbs}=treeSetup(p,src),b=new MB();limbs.forEach(l=>limbMesh(b,l,q,null));if(q.leaves!=='none'){if(shapeK==='palm')palmFronds(b,limbs,q,r);else leafOnLimbs(b,limbs,q);}return b.out();}
-function palmFronds(b,limbs,p,r){const col=p.leafCol||'#5aa35a';limbs.filter(l=>l.lvl===1).forEach(l=>{const P=resample(l.pts,5),n=P.length;for(let i=0;i<n-1;i++){const d=nrm(sub(P[i+1],P[i])),Z=nrm(cross([0,1,0],d)),Y=nrm(cross(d,Z)),w=(+p.leafSize||0.8)*(1-i/(n-1))*0.9+0.08;
-  b.part(leafMesh('oval',dist(P[i],P[i+1])*1.1,w,0.6,0.02),i%2?col:shade(col,0.15),frameXf(P[i],d,Y,Z));}});}
-function pine(p){const r=rng(p.seed|0),H=Math.max(0.5,+p.height||6),K=Math.max(3,p.sides|0||6),b=new MB(),col=p.leafCol||'#3f7f4f';const tr=+p.trunk||0.3;
-  b.part(lathe([[0,0],[tr,0],[tr*0.6,H*0.85],[0,H*0.86]],K));const tiers=cl(p.branches|0||4,2,9),base=H*(0.15+0.35*(1-(+p.dist||0.5)));
-  for(let i=0;i<tiers;i++){const t=i/tiers,y0=base+(H-base)*t*0.92,h=(H-base)/tiers*1.7,w=(+p.leafSize||1)*1.6*(1-t*0.75)*(1+(r()-0.5)*(+p.rand||0)*0.3);
-    b.part(lathe([[0,y0],[w,y0],[w*0.15,y0+h*0.75],[0,y0+h]],K+1,r()*TAU),i%2?col:shade(col,0.12));}return b.out();}
+const LEAF_W={oval:0.5,pointed:0.42,round:0.85,heart:0.75,maple:0.95,needle:0.12};
+/* does this branch carry leaves? */
+function leafy(E,L){const v=E.n.lv;if(v===true)return true;if(v===false)return false;const w=L.leafWhere||'outer';return (w==='all'&&(E.lvl>0||!E.kids))||(w==='outer'&&!E.kids);}
+/* grow leaves on the branches of an evaluated structure.  L = leaf settings, custom = normalised custom leaf mesh (or null) */
+function leafPass(b,Es,L,custom){const style=L.leaf||'clumps';if(style==='none')return 0;const r=rng((L.seed|0)+77),size=Math.max(0.03,+L.leafSize||0.6),dens=Math.max(0.05,+L.leafDensity||1),from=cl(+L.leafFrom||0,0,0.95),sv=cl(+L.leafSizeVar||0,0,0.9),rv=cl(+L.leafRotVar||0,0,1),roll0=(+L.leafRot||0)*DEG,droop=+L.leafDroop||0,face=L.leafFace||'natural',att=L.leafAttach||'alt';
+  const col=L.leafCol||'#5aa35a',cols=[col,shade(col,0.16),shade(col,-0.16)],isObj=String(style).startsWith('obj:');let made=0;const cap=isObj&&custom?Math.max(60,Math.floor(60000/Math.max(1,custom.faces.length))):2400;
+  const mk=k=>{if(isObj){if(!custom)return null;const m={verts:custom.verts.map(v=>mul(v,k)),faces:custom.faces.map(f=>f.slice())};m.fcol=L.leafOwnCol===false?null:custom.fcol;return m;}return leafMesh(style,k,k*(LEAF_W[style]||0.5),0.3,Math.max(0.008,k*0.03));};
+  const place=(E,u,phi)=>{if(made>=cap)return;const a=sampleE(E,u),t=a.t,side=rotAx(perp(t),t,phi);let X;
+    if(face==='up'){X=[side[0],0,side[2]];if(len(X)<0.2)X=perp([0,1,0]);X=nrm(X);}else if(face==='random'){X=nrm([r()-0.5,r()-0.5,r()-0.5]);}else X=nrm(add(mul(side,0.78),mul(t,0.62)));
+    X=nrm(add(X,[0,-droop*0.9,0]));let Z=cross([0,1,0],X);Z=len(Z)<0.1?perp(X):nrm(Z);let Y=nrm(cross(X,Z));const roll=roll0+(r()-0.5)*rv*Math.PI*1.6;Y=rotAx(Y,X,roll);Z=nrm(cross(X,Y));
+    const k=size*(1-sv*r());let O=add(a.p,mul(side,a.r*0.85));
+    if(L.leafStem&&style!=='clumps'){const sl=k*0.28;b.part(tube([O,add(O,mul(X,sl))],[Math.max(0.006,k*0.035),Math.max(0.004,k*0.025)],3),shade(col,-0.35));O=add(O,mul(X,sl*0.9));}
+    const m=mk(k);if(!m)return;b.part(m,isObj&&m.fcol?null:cols[(r()*3)|0],frameXf(O,X,Y,Z));made++;};
+  Es.forEach(E=>{if(!leafy(E,L)||made>=cap)return;const span=1-from,len0=E.L*span;
+    if(style==='clumps'){const n=Math.max(1,Math.round(len0*dens/Math.max(0.2,size*1.3)));for(let i=0;i<n&&made<cap;i++){const u=n===1?1:from+span*(0.35+0.65*(i/(n-1))),a=sampleE(E,u),s=size*(0.75+r()*0.5)*(1-sv*r()*0.6),sq=[1+(r()-0.5)*0.3,0.72+r()*0.22,1+(r()-0.5)*0.3];
+        b.part(ico(0),cols[(r()*3)|0],q=>add(a.p,[q[0]*s*sq[0],q[1]*s*sq[1]+s*0.12,q[2]*s*sq[2]]));made++;}return;}
+    const gap=Math.max(0.03,size*0.75/dens);
+    if(att==='tip'){const n=cl(Math.round(3+dens*3),2,14);for(let i=0;i<n;i++)place(E,0.9+0.1*r()*(i%2),TAU*i/n+r()*0.4);return;}
+    const steps=Math.max(1,Math.floor(len0/(att==='whorl'?gap*2:att==='opp'?gap*1.4:gap)));
+    for(let i=0;i<steps&&made<cap;i++){const u=from+span*((i+0.5+(r()-0.5)*0.3*rv)/steps);
+      if(att==='opp'){const ph=(i%2)*Math.PI/2;place(E,u,ph);place(E,u,ph+Math.PI);}
+      else if(att==='whorl'){const k=3+(i%2);for(let j=0;j<k;j++)place(E,u,TAU*j/k+i*0.6);}
+      else place(E,u,i*2.39996+(r()-0.5)*rv);}
+    if(att!=='tip')place(E,0.995,r()*TAU);});
+  return made;}
+/* the whole structure as one mesh. bark = colour of the wood (null = the object's colour) */
+function structure(nodes,L,custom,bark){const Es=evalNodes(nodes||[]),b=new MB();Es.forEach(E=>limbTube(b,E,bark||null));if(L)leafPass(b,Es,L,custom);return {mesh:b.out(),Es};}
+
+/* ---------- Tree Generator: settings -> branch structure ---------- */
+const TREE_DEF={preset:'oak',form:'round',height:6,trunk:0.35,stems:1,stemSpread:25,stemSplit:0.3,trunkCurve:0.15,branches:8,bStart:0.4,bDist:0,bLen:0.42,bThick:0.55,bAngle:50,bSpread:1,bDir:0.2,levels:2,sub:3,rand:0.3,taper:1,sides:6,stemAdj:[],
+  leaf:'clumps',leafSize:0.9,leafDensity:1,leafFrom:0.3,leafAttach:'alt',leafFace:'natural',leafDroop:0.2,leafRot:0,leafSizeVar:0.3,leafRotVar:0.5,leafStem:false,leafCol:'#5aa35a',leafOwnCol:true,leafWhere:'outer'};
+const TREE_PRESETS={
+  oak:{form:'round',height:6,trunk:0.38,stems:1,trunkCurve:0.12,branches:8,bStart:0.4,bDist:0,bLen:0.42,bThick:0.55,bAngle:52,bSpread:1,bDir:0.2,levels:2,sub:3,rand:0.3,leaf:'clumps',leafSize:0.95,leafDensity:1,leafFrom:0.3,leafCol:'#5aa35a'},
+  poplar:{form:'column',height:9,trunk:0.3,stems:1,trunkCurve:0.05,branches:14,bStart:0.2,bDist:0,bLen:0.28,bThick:0.45,bAngle:24,bSpread:1,bDir:0.45,levels:2,sub:2,rand:0.2,leaf:'clumps',leafSize:0.75,leafDensity:1.3,leafFrom:0.2,leafCol:'#6aa84f'},
+  acacia:{form:'umbrella',height:5.5,trunk:0.3,stems:2,stemSpread:28,stemSplit:0.35,trunkCurve:0.25,branches:9,bStart:0.55,bDist:0.6,bLen:0.55,bThick:0.5,bAngle:72,bSpread:1,bDir:0.25,levels:2,sub:3,rand:0.35,leaf:'clumps',leafSize:1.05,leafDensity:1.5,leafFrom:0.45,leafCol:'#7a9a3a'},
+  pine:{form:'cone',height:8,trunk:0.3,stems:1,trunkCurve:0.03,branches:22,bStart:0.15,bDist:0,bLen:0.34,bThick:0.35,bAngle:84,bSpread:1,bDir:-0.15,levels:1,sub:2,rand:0.15,leaf:'clumps',leafSize:0.62,leafDensity:1.2,leafFrom:0.05,leafWhere:'all',leafCol:'#3f7f4f'},
+  birch:{form:'vase',height:7,trunk:0.2,stems:3,stemSpread:14,stemSplit:0,trunkCurve:0.2,branches:12,bStart:0.45,bDist:0.3,bLen:0.3,bThick:0.5,bAngle:38,bSpread:1,bDir:0.1,levels:2,sub:2,rand:0.35,leaf:'oval',leafSize:0.5,leafDensity:1.8,leafFrom:0.2,leafAttach:'alt',leafWhere:'all',leafCol:'#8cbf4f'},
+  willow:{form:'weeping',height:6,trunk:0.42,stems:1,trunkCurve:0.18,branches:11,bStart:0.55,bDist:0.3,bLen:0.55,bThick:0.45,bAngle:68,bSpread:1,bDir:-1,levels:2,sub:3,rand:0.3,leaf:'pointed',leafSize:0.5,leafDensity:2.2,leafFrom:0.1,leafAttach:'alt',leafDroop:0.8,leafWhere:'all',leafCol:'#7fae4a'},
+  palm:{form:'round',height:7,trunk:0.26,stems:1,trunkCurve:0.35,branches:9,bStart:0.985,bDist:0,bLen:0.85,bThick:0.22,bAngle:78,bSpread:1,bDir:-0.45,levels:1,sub:0,rand:0.2,leaf:'pointed',leafSize:0.9,leafDensity:1.8,leafFrom:0.1,leafAttach:'opp',leafFace:'up',leafDroop:0.15,leafWhere:'all',leafCol:'#5f9e3e'},
+  bush:{form:'round',height:1.8,trunk:0.12,stems:4,stemSpread:38,stemSplit:0,trunkCurve:0.25,branches:12,bStart:0.3,bDist:0.2,bLen:0.45,bThick:0.55,bAngle:48,bSpread:1,bDir:0.3,levels:2,sub:2,rand:0.4,leaf:'clumps',leafSize:0.45,leafDensity:1.5,leafFrom:0.2,leafCol:'#4f9a4a'},
+  twin:{form:'round',height:6.5,trunk:0.38,stems:2,stemSpread:22,stemSplit:0.3,trunkCurve:0.12,branches:10,bStart:0.35,bDist:0.2,bLen:0.38,bThick:0.5,bAngle:48,bSpread:0.8,bDir:0.2,levels:2,sub:3,rand:0.3,leaf:'clumps',leafSize:0.85,leafDensity:1,leafFrom:0.3,leafCol:'#5aa35a'},
+  bonsai:{form:'spread',height:2.6,trunk:0.28,stems:1,trunkCurve:0.9,branches:5,bStart:0.45,bDist:0.3,bLen:0.5,bThick:0.5,bAngle:70,bSpread:1,bDir:0.05,levels:2,sub:3,rand:0.45,leaf:'clumps',leafSize:0.55,leafDensity:1.3,leafFrom:0.45,leafCol:'#4f8f3f'}};
+function treeEnv(form,h){switch(form){case 'cone':return 1.15*(1-h)+0.06;case 'column':return 0.42+0.12*Math.sin(Math.PI*h);case 'spread':return 0.8+0.45*Math.sin(Math.PI*cl(0.3+0.7*h,0,1));case 'umbrella':return 0.3+0.85*Math.pow(h,1.3);case 'vase':return 0.45+0.6*h;case 'weeping':return 0.6+0.5*Math.sin(Math.PI*(0.2+0.8*h));default:return 0.35+0.75*Math.sin(Math.PI*(0.12+0.88*h));}}
+function treeNodes(p0){const p=Object.assign({},TREE_DEF,p0),r=rng(p.seed|0),V=cl(+p.rand,0,1),H=Math.max(0.3,+p.height),T=Math.max(0.02,+p.trunk),S=cl(p.stems|0,1,8),tp=Math.max(0.15,+p.taper||1),K=cl(p.sides|0,3,12),nodes=[];let nid=0;const id=()=>'n'+(nid++);
+  const pathOf=(dir,L,k,wob)=>{const pts=[[0,0,0]];let d=nrm(dir),c=[0,0,0];for(let i=1;i<=k;i++){d=nrm(add(d,mul([r()-0.5,(r()-0.5)*0.5,r()-0.5],wob)));c=add(c,mul(d,L/k));pts.push(c.map(v=>+v.toFixed(4)));}return pts;};
+  const radAt=(n,u)=>n.r1+(n.r0-n.r1)*Math.pow(1-u,tp);
+  const split=S>1?cl(+p.stemSplit,0,0.8):0;let trunk=null;
+  if(S>1&&split>0.02){trunk={id:id(),par:null,base:[0,0,0],pts:pathOf([(r()-0.5)*V*0.2,1,(r()-0.5)*V*0.2],H*split,2,V*0.08),r0:T,r1:T*0.85,taper:1,sides:K,bend:0,bdir:r()*360,role:'trunk'};nodes.push(trunk);}
+  const stems=[];
+  for(let i=0;i<S;i++){const a=Object.assign({h:1,lean:0,turn:0,t:1},(p.stemAdj||[])[i]||{}),az=TAU*i/S+r()*0.5*V+(+a.turn||0)*DEG+(S>1?0.4:0),lean=((S>1?+p.stemSpread:0)+(+a.lean||0)+(r()-0.5)*V*8)*DEG;
+    const dir=[Math.sin(lean)*Math.cos(az),Math.cos(lean),Math.sin(lean)*Math.sin(az)],Ls=H*(1-split)/Math.max(0.35,Math.cos(lean))*Math.max(0.1,+a.h||1)*(S>1?1-0.12*r()*V:1);
+    const r0=(S>1?T*(trunk?0.8:0.68):T)*Math.max(0.1,+a.t||1),n={id:id(),par:trunk?trunk.id:null,u:1,pts:pathOf(dir,Ls,4,V*0.12),r0,r1:Math.max(0.015,r0*0.12),taper:tp,sides:K,bend:+p.trunkCurve||0,bdir:az/DEG+(S>1?0:r()*360),role:'stem',az,h0:trunk?split:0,hs:Ls*Math.cos(lean)/H};
+    if(!trunk)n.base=S>1?[Math.cos(az)*T*0.45,0,Math.sin(az)*T*0.45]:[0,0,0];nodes.push(n);stems.push(n);}
+  /* side branches, shared between the stems by their length */
+  const tot=Math.max(0,p.branches|0),Lsum=stems.reduce((s,n)=>s+plen(n.pts),0)||1,golden=2.39996;let made=0;
+  const grow=(par,lvl,dirPar,parL,count)=>{if(lvl>(p.levels|0)||nodes.length>420)return;for(let j=0;j<count;j++){const u=cl(0.28+0.66*(j+0.5)/count+(r()-0.5)*V*0.12,0.08,0.97),a=(+p.bAngle||45)*DEG*0.9*(1+(r()-0.5)*V*0.5);
+      const side=rotAx(perp(dirPar),dirPar,j*golden+r()*V),d=nrm(add(mul(dirPar,Math.cos(a)),mul(side,Math.sin(a)))),L=parL*0.5*(1-0.35*u)*(1+(r()-0.5)*V*0.5);if(L<0.05)continue;
+      const r0=Math.max(0.006,radAt(par,u)*0.7),n={id:id(),par:par.id,u:+u.toFixed(3),pts:pathOf(d,L,2,V*0.22),r0,r1:Math.max(0.006,r0*0.15),taper:tp,sides:Math.max(3,K-lvl),bend:(+p.bDir||0)*0.8};nodes.push(n);
+      if(lvl<(p.levels|0))grow(n,lvl+1,d,L,Math.max(0,Math.round((+p.sub||0)*0.6)));}};
+  stems.forEach((st,si)=>{const sl=plen(st.pts),n=si===stems.length-1?tot-made:Math.round(tot*sl/Lsum);made+=n;if(n<=0)return;const sd=nrm(st.pts[st.pts.length-1]),k=Math.pow(2,-(+p.bDist||0)*1.5),b0=cl(+p.bStart,0,0.98);
+    for(let i=0;i<n;i++){const f=Math.pow((i+0.5)/n,k),u=cl(b0+(0.985-b0)*f+(r()-0.5)*V*(1-b0)/n,0.03,0.99),h=cl(st.h0+st.hs*u,0,1);
+      const az=(S>1?st.az-Math.PI*(+p.bSpread):0)+TAU*(+p.bSpread)*((i*0.381966)%1)+(r()-0.5)*V*1.2,a=(+p.bAngle||45)*DEG*(1+(r()-0.5)*V*0.5),hz=[Math.cos(az),0,Math.sin(az)];
+      const side=nrm(sub(hz,mul(sd,dot(hz,sd)))),d=nrm(add(mul(sd,Math.cos(a)),mul(side,Math.sin(a)))),L=(+p.bLen||0.4)*H*treeEnv(p.form,h)*(1+(r()-0.5)*V*0.5);if(L<0.05)continue;
+      const r0=Math.max(0.008,radAt(st,u)*cl(+p.bThick,0.1,0.95)),b={id:id(),par:st.id,u:+u.toFixed(3),pts:pathOf(d,L,3,V*0.2),r0,r1:Math.max(0.008,r0*0.14),taper:tp,sides:Math.max(3,K-1),bend:+p.bDir||0};nodes.push(b);
+      if((p.levels|0)>=2)grow(b,2,d,L,Math.max(0,Math.round(+p.sub||0)));}});
+  return nodes;}
+function tree(p,s,ctx){const q=Object.assign({},TREE_DEF,p);return structure(treeNodes(q),q,ctx&&ctx.leafMesh,null).mesh;}
+/* older saved branches (a drawn path plus extra drawn limbs) become a structure */
+function legacyNodes(s){const nodes=[],p=s.p||{};if(!s.pts||s.pts.length<2)return nodes;const c0=s.pts[0];
+  nodes.push({id:'n0',par:null,base:c0.slice(),pts:s.pts.map(q=>sub(q,c0)),r0:+p.t0||0.3,r1:+p.t1||0.03,taper:+p.taper||1,sides:p.sides|0||6});
+  (s.extra||[]).forEach((e,i)=>{if(!e.pts||e.pts.length<2)return;const q0=e.pts[0];nodes.push({id:'x'+i,par:null,base:q0.slice(),pts:e.pts.map(q=>sub(q,q0)),r0:(+p.t0||0.3)*(e.ra||0.6),r1:+p.t1||0.03,taper:+p.taper||1,sides:p.sides|0||6});});return nodes;}
+function branch(p,s,ctx){const nodes=s.nodes||legacyNodes(s);return structure(nodes,Object.assign({},TREE_DEF,{leaf:'none'},p),ctx&&ctx.leafMesh,null).mesh;}
+/* branches as simple limbs (for the Leaf Generator) */
+function limbsOf(nodes){return evalNodes(nodes).map(E=>({pts:E.P,r0:E.r0,r1:E.r1,lvl:E.lvl}));}
+function treeLimbs(p){return limbsOf(treeNodes(Object.assign({},TREE_DEF,p)));}
 function leaves(p,ctx){const r=rng(p.seed|0),b=new MB(),n=Math.max(1,p.count|0),s=+p.size||0.6,col=null;const shape=p.shape||'oval';
   const one=(O,dir,roll)=>{const X=nrm(dir),Z0=nrm(cross([0,1,0],X)),Z=len(Z0)<0.1?[0,0,1]:Z0,Y0=nrm(cross(Z,X)),Y=rotAx(Y0,X,roll||0),Z2=nrm(cross(X,Y));const k=s*(1-(+p.sizeVar||0.25)*r());b.part(leafMesh(shape,k,k*(shape==='needle'?0.12:shape==='round'?0.8:0.5),+p.fold||0.3,0.015),col,frameXf(O,X,Y,Z2));};
   if(ctx&&ctx.limbs){const maxL=Math.max(...ctx.limbs.map(l=>l.lvl));ctx.limbs.forEach(l=>{if(l.lvl<maxL&&maxL>0)return;for(let i=0;i<n;i++){const u=0.4+0.6*(i+r()*0.6)/n,a=along(l.pts,u),d=rotAx(perp(a.t),a.t,r()*TAU);one(a.p,add(mul(d,0.9),mul([0,-1,0],(+p.droop||0.3)*0.8)),(r()-0.5)*(+p.rotVar||0.5)*2);}});return b.out();}
@@ -3915,84 +4020,6 @@ function scatterItems(p,samples){const r=rng((p.seed|0)+5),b=new MB(),kind=p.ite
     else if(it==='leaves'){b.part(leafMesh('oval',0.3,0.15,0.3,0.012),r()<0.5?col:shade(col,-0.15),q=>xf([q[0]-0.1,q[1]+0.01,q[2]]));}
     else if(it==='pebbles'){const m=ico(0);const ss=0.08+r()*0.08;b.part(m,shade('#8a8580',(r()-0.5)*0.3),q=>xf([q[0]*ss,q[1]*ss*0.6+ss*0.4,q[2]*ss]));}
     else if(it==='bushes'){const m=ico(0),ss=0.35;b.part(m,r()<0.5?col:shade(col,0.15),q=>xf([q[0]*ss,q[1]*ss*0.8+ss*0.6,q[2]*ss]));}});
-  return b.out();}
-
-/* ================= ARCHITECTURE ================= */
-function offsetLines(P,closed,t,align){/* left/right outlines of a centre line in XZ (miter joints) */const n=P.length,L=[],R=[],off=align==='left'?[0,t]:align==='right'?[-t,0]:[-t/2,t/2];
-  for(let i=0;i<n;i++){const ends=!closed&&(i===0||i===n-1);const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n];let d1=ends&&i===0?nrm([c[0]-b[0],0,c[2]-b[2]]):nrm([b[0]-a[0],0,b[2]-a[2]]),d2=ends&&i===n-1?d1:nrm([c[0]-b[0],0,c[2]-b[2]]);if(ends&&i===0)d2=d1;
-    const n1=[-d1[2],0,d1[0]],n2=[-d2[2],0,d2[0]];let m=nrm(add(n1,n2));const k=1/Math.max(0.25,dot(m,n1));L.push(add(b,mul(m,off[1]*k)));R.push(add(b,mul(m,off[0]*k)));}return {L,R};}
-function wall(p,src){const P=(src.pts||[]).map(q=>[q[0],0,q[2]]),closed=!!src.closed&&P.length>2,n=P.length;if(n<2)return box(1,+p.height||3,+p.thick||0.3,[0,(+p.height||3)/2,0]);
-  const H=+p.height||3,t=Math.max(0.02,+p.thick||0.3),{L,R}=offsetLines(P,closed,t,p.align),verts=[],faces=[],segs=closed?n:n-1;
-  L.forEach(q=>verts.push([q[0],0,q[2]]));R.forEach(q=>verts.push([q[0],0,q[2]]));L.forEach(q=>verts.push([q[0],H,q[2]]));R.forEach(q=>verts.push([q[0],H,q[2]]));
-  const lb=i=>i,rb=i=>n+i,lt=i=>2*n+i,rt=i=>3*n+i;
-  for(let i=0;i<segs;i++){const j=(i+1)%n;faces.push([lt(i),lt(j),rt(j),rt(i)],[lb(i),rb(i),rb(j),lb(j)],[lb(i),lb(j),lt(j),lt(i)],[rb(i),rt(i),rt(j),rb(j)]);}
-  if(!closed){faces.push([lb(0),lt(0),rt(0),rb(0)],[lb(n-1),rb(n-1),rt(n-1),lt(n-1)]);}
-  const m=orient({verts,faces});const b=new MB().part(m);
-  if(p.trim){const tt=Math.min(0.25,H*0.08),o2=offsetLines(P,closed,t+0.12,p.align);const v2=[],f2=[];o2.L.forEach(q=>v2.push([q[0],H,q[2]]));o2.R.forEach(q=>v2.push([q[0],H,q[2]]));o2.L.forEach(q=>v2.push([q[0],H+tt,q[2]]));o2.R.forEach(q=>v2.push([q[0],H+tt,q[2]]));
-    for(let i=0;i<segs;i++){const j=(i+1)%n;f2.push([lt(i),lt(j),rt(j),rt(i)],[lb(i),rb(i),rb(j),lb(j)],[lb(i),lb(j),lt(j),lt(i)],[rb(i),rt(i),rt(j),rb(j)]);}if(!closed)f2.push([lb(0),lt(0),rt(0),rb(0)],[lb(n-1),rb(n-1),rt(n-1),lt(n-1)]);b.part({verts:v2,faces:f2},p.trimCol||'#e9e4da');}
-  return b.out();}
-function roof(p){const W=Math.max(0.2,+p.w||6),D=Math.max(0.2,+p.d||6),o=Math.max(0,+p.over||0.3),H=Math.max(0.05,+p.pitch||2),t=Math.max(0.03,+p.thick||0.2),X=W/2+o,Z=D/2+o,type=p.type||'gable',b=new MB(),col=null;
-  if(type==='flat'){b.part(box(2*X,t,2*Z,[0,t/2,0]),col);if(p.parapet){const ph=0.4,pt=0.15;[[2*X,ph,pt,[0,t+ph/2,Z-pt/2]],[2*X,ph,pt,[0,t+ph/2,-Z+pt/2]],[pt,ph,2*Z-2*pt,[X-pt/2,t+ph/2,0]],[pt,ph,2*Z-2*pt,[-X+pt/2,t+ph/2,0]]].forEach(a=>b.part(box(...a)));}return b.out();}
-  if(type==='shed'){b.part(extrudeProfile([[-Z,0],[Z,H],[Z,H+t],[-Z,t]],-X,X,(u,v,w)=>[w,v,u]),col);if(p.fill)b.part(extrudeProfile([[-D/2,0],[D/2,0],[D/2,H*(D/2+Z)/(2*Z)],[-D/2,H*(Z-D/2)/(2*Z)]],-W/2,W/2,(u,v,w)=>[w,v,u]),p.fillCol||null);return b.out();}
-  if(type==='gable'){const s=t*Math.hypot(Z,H)/Z;b.part(extrudeProfile([[-Z,0],[0,H],[0,H+s],[-Z,s]],-X,X,(u,v,w)=>[w,v,u]),col);b.part(extrudeProfile([[0,H],[Z,0],[Z,s],[0,H+s]],-X,X,(u,v,w)=>[w,v,u]),col);
-    if(p.fill){const hh=H*(Z-0)/Z,ht=H*(1-(D/2)/Z);b.part(extrudeProfile([[-D/2,0],[D/2,0],[D/2,H*(Z-D/2)/Z],[0,H],[-D/2,H*(Z-D/2)/Z]],-W/2,W/2,(u,v,w)=>[w,v,u]),p.fillCol||null);}return b.out();}
-  if(type==='dome'){const n=Math.max(6,p.sides|0||10),R=Math.min(X,Z),prof=[[0,0]];const rings=Math.max(2,Math.round(n/3));for(let i=0;i<=rings;i++){const a=(Math.PI/2)*i/rings;prof.push([Math.cos(a)*R,t+Math.sin(a)*H]);}prof[prof.length-1]=[0,t+H];prof.splice(1,0,[R,0]);
-    b.part(lathe(prof,n,Math.PI/n),col,q=>[q[0]*X/R,q[1],q[2]*Z/R]);return b.out();}
-  /* hip / pyramid: solid with eave slab */
-  const ridge=type==='pyramid'?0:Math.max(0,X-Z);const ax=X>=Z;const r1=ax?[-ridge,H+t,0]:[0,H+t,-Math.max(0,Z-X)],r2=ax?[ridge,H+t,0]:[0,H+t,Math.max(0,Z-X)];
-  const verts=[[-X,t,-Z],[X,t,-Z],[X,t,Z],[-X,t,Z],[-X,0,-Z],[X,0,-Z],[X,0,Z],[-X,0,Z]];let faces;
-  if(type==='pyramid'||dist(r1,r2)<1e-4){verts.push([0,H+t,0]);faces=[[0,1,8],[1,2,8],[2,3,8],[3,0,8]];}
-  else{verts.push(r1,r2);faces=ax?[[0,1,9,8],[2,3,8,9],[1,2,9],[3,0,8]]:[[1,2,9,8],[3,0,8,9],[0,1,8],[2,3,9]];}
-  faces.push([4,5,6,7],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]);b.part({verts,faces},col);return b.out();}
-function stairs(p){const n=cl(p.steps|0||8,1,80),W=+p.width||2,rise=+p.rise||0.25,run=+p.run||0.3,b=new MB(),type=p.type||'straight';
-  if(type==='spiral'){const R=+p.radius||1.6,turn=(+p.turn||270)*DEG,core=Math.max(0.08,R*0.12);for(let i=0;i<n;i++){const a0=turn*i/n,a1=turn*(i+1)/n+0.02,y=rise*i;const poly=[[Math.cos(a0)*core,Math.sin(a0)*core],[Math.cos(a0)*R,Math.sin(a0)*R],[Math.cos((a0+a1)/2)*R,Math.sin((a0+a1)/2)*R],[Math.cos(a1)*R,Math.sin(a1)*R],[Math.cos(a1)*core,Math.sin(a1)*core]];b.part(prism(poly,y+rise-Math.min(rise,0.12),y+rise));}
-    b.part(cyl(core,rise*n+0.3,8,0),p.railCol||null);if(p.rail){const pts=[];for(let i=0;i<=n*2;i++){const a=turn*i/(n*2);pts.push([Math.cos(a)*(R-0.05),rise*i/2+1,Math.sin(a)*(R-0.05)]);}b.part(tube(pts,pts.map(()=>0.035),5),p.railCol||'#5b6270');for(let i=0;i<n;i+=2){const a=turn*(i+0.5)/n;b.part(cyl(0.025,1,4,rise*(i+1)),p.railCol||'#5b6270',q=>[q[0]+Math.cos(a)*(R-0.05),q[1],q[2]+Math.sin(a)*(R-0.05)]);}}return b.out();}
-  const L=run*n,z0=-L/2;
-  if(p.solid!==false){const prof=[[z0,0]];for(let i=0;i<n;i++){prof.push([z0+run*i,rise*(i+1)],[z0+run*(i+1),rise*(i+1)]);}prof.push([z0+L,0]);b.part(extrudeProfileC(prof,-W/2,W/2));}
-  else{for(let i=0;i<n;i++){const th=Math.min(rise,0.08);b.part(box(W,th,run*1.05,[0,rise*(i+1)-th/2,z0+run*(i+0.5)]));}const s=Math.max(0.06,W*0.05),h=rise*n,th=Math.min(rise,0.08),bd=Math.max(0.2,rise*1.2),t0=rise-th,t1=h-th;[-1,1].forEach(sd=>b.part(extrudeProfileC([[z0,Math.max(0,t0-bd)],[z0+L,t1-bd],[z0+L,t1],[z0,t0]],sd*W/2-s/2,sd*W/2+s/2),p.railCol||null));}
-  if(p.rail){const rc=p.railCol||'#5b6270',h=1;[-1,1].forEach(sd=>{const x=sd*(W/2-0.05);for(let i=0;i<=n;i+=Math.max(1,Math.round(n/5))){const ii=Math.min(i,n-1),y=rise*(ii+1);b.part(cyl(0.03,h,5,y),rc,q=>[q[0]+x,q[1],q[2]+z0+run*(ii+0.5)]);}b.part(tube([[x,rise+h,z0+run*0.5],[x,rise*n+h,z0+run*(n-0.5)]],[0.04,0.04],5),rc);});}
-  return b.out();}
-/* concave profile extrude along x: profile (z,y) */
-function extrudeProfileC(prof,x0,x1){const n=prof.length,verts=[];prof.forEach(([z,y])=>verts.push([x0,y,z]));prof.forEach(([z,y])=>verts.push([x1,y,z]));const faces=[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n).reverse()];for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,j+n,i+n]);}return orient(fixSides({verts,faces},n));}
-function fixSides(m,n){/* side quads must agree with the first cap; flip caps/sides consistently via signed area in (z,y) */let a=0;for(let i=0;i<n;i++){const p=m.verts[i],q=m.verts[(i+1)%n];a+=p[2]*q[1]-q[2]*p[1];}if(a<0){m.faces=m.faces.map(f=>f.slice().reverse());}return m;}
-/* window/door frames: local x across, y up, z out of the wall. origin = centre of the opening */
-function frameRect(b,w,h,ft,fd,col,cy){cy=cy||0;b.part(box(w+2*ft,ft,fd,[0,cy+h/2+ft/2,0]),col);b.part(box(w+2*ft,ft,fd,[0,cy-h/2-ft/2,0]),col);b.part(box(ft,h,fd,[-w/2-ft/2,cy,0]),col);b.part(box(ft,h,fd,[w/2+ft/2,cy,0]),col);}
-function windowM(p){const w=+p.w||1.2,h=p.style==='round'?w:(+p.h||1.4),ft=+p.frame||0.1,fd=+p.depth||0.2,b=new MB(),glass=p.glassCol||'#9fd3e6',style=p.style||'double',mt=Math.max(0.03,ft*0.6);
-  if(style==='round'||style==='arched'){const n=Math.max(6,p.sides|0||10),R=w/2,arcY=style==='round'?0:h/2-R,pts=[];
-    if(style==='round'){for(let i=0;i<n;i++){const a=TAU*i/n;pts.push([Math.cos(a)*R,Math.sin(a)*R]);}}else{pts.push([-R,-h/2],[R,-h/2]);for(let i=0;i<=n/2;i++){const a=Math.PI*i/(n/2);pts.push([Math.cos(a)*R,arcY+Math.sin(a)*R]);}pts.splice(2,0);}
-    const outer=offset2D(pts,ft);
-    for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length,a=pts[i],c=pts[j],A=outer[i],C=outer[j];b.part(extrudeQuad([a,c,C,A],fd),null);}
-    b.part(prismXY(pts,-0.02,0.02),glass);if(style!=='round'&&p.style!=='single'){b.part(box(mt,h,fd*0.6,[0,0,0]),null);}}
-  else{frameRect(b,w,h,ft,fd,null);b.part(box(w,h,0.04,[0,0,0]),glass);
-    if(style==='double'||style==='quad')b.part(box(mt,h,fd*0.6,[0,0,0]));if(style==='quad'||style==='cross')b.part(box(w,mt,fd*0.6,[0,0,0]));if(style==='cross')b.part(box(mt,h,fd*0.6,[0,0,0]));
-    if(style==='grid'){const cx=Math.max(2,Math.round(w/0.45)),cy=Math.max(2,Math.round(h/0.45));for(let i=1;i<cx;i++)b.part(box(mt*0.7,h,fd*0.5,[-w/2+w*i/cx,0,0]));for(let j=1;j<cy;j++)b.part(box(w,mt*0.7,fd*0.5,[0,-h/2+h*j/cy,0]));}}
-  if(p.sill){b.part(box(w+2*ft+0.12,Math.max(0.05,ft*0.8),fd+0.18,[0,-h/2-ft-Math.max(0.05,ft*0.8)/2,0.09]));}
-  if(p.shutters){const sw=w/2,sc=p.shutterCol||'#3d6b8c';[-1,1].forEach(s=>b.part(box(sw,h+ft*2,0.05,[s*(w/2+ft+sw/2+0.02),0,fd/2+0.03]),sc));}
-  return b.out();}
-function offset2D(pts,d){/* grow a polygon outward by d (mitred) */let a=0;for(let i=0;i<pts.length;i++){const q=pts[i],r=pts[(i+1)%pts.length];a+=q[0]*r[1]-r[0]*q[1];}const s=a>0?1:-1,n=pts.length;
-  return pts.map((p,i)=>{const A=pts[(i-1+n)%n],B=pts[(i+1)%n],e1=[p[0]-A[0],p[1]-A[1]],e2=[B[0]-p[0],B[1]-p[1]],l1=Math.hypot(...e1)||1,l2=Math.hypot(...e2)||1,n1=[s*e1[1]/l1,-s*e1[0]/l1],n2=[s*e2[1]/l2,-s*e2[0]/l2];let m=[n1[0]+n2[0],n1[1]+n2[1]];const lm=Math.hypot(...m)||1;m=[m[0]/lm,m[1]/lm];const k=1/Math.max(0.3,m[0]*n1[0]+m[1]*n1[1]);return [p[0]+m[0]*d*k,p[1]+m[1]*d*k];});}
-function extrudeQuad(q,d){/* 2D quad in xy, extruded in z centred */const verts=[...q.map(([x,y])=>[x,y,-d/2]),...q.map(([x,y])=>[x,y,d/2])];return fixFaces({verts,faces:[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]});}
-function prismXY(pts,z0,z1){const n=pts.length,verts=[...pts.map(([x,y])=>[x,y,z0]),...pts.map(([x,y])=>[x,y,z1])],faces=[[...Array(n).keys()].reverse(),[...Array(n).keys()].map(i=>i+n)];for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,j+n,i+n]);}return fixFaces({verts,faces});}
-function door(p){const w=+p.w||1.1,h=+p.h||2.2,ft=+p.frame||0.12,fd=+p.depth||0.25,th=+p.thick||0.1,b=new MB(),fc=p.frameCol||'#e9e4da',style=p.style||'panels',cy=h/2;/* origin at the bottom centre */
-  b.part(box(w+2*ft,ft,fd,[0,h+ft/2,0]),fc);b.part(box(ft,h,fd,[-w/2-ft/2,cy,0]),fc);b.part(box(ft,h,fd,[w/2+ft/2,cy,0]),fc);
-  const leaf=(x0,x1)=>{const lw=x1-x0,cx=(x0+x1)/2;if(style==='arched'){const n=8,R=lw/2,pts=[[x0,0],[x1,0]];for(let i=0;i<=n;i++){const a=Math.PI*i/n;pts.push([cx+Math.cos(a)*R,h-R+Math.sin(a)*R]);}b.part(prismXY(pts,-th/2,th/2));}
-    else b.part(box(lw,h,th,[cx,cy,0]));
-    if(style==='panels'){const pw=lw*0.34,ph=h*0.3;[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sy])=>[1,-1].forEach(sz=>b.part(box(pw,ph,0.03,[cx+sx*lw*0.22,cy+sy*h*0.2,sz*(th/2+0.012)]),p.panelCol||null)));}
-    if(style==='glass'){[1,-1].forEach(sz=>b.part(box(lw*0.6,h*0.35,0.02,[cx,cy+h*0.18,sz*(th/2+0.006)]),'#9fd3e6'));}
-    if(style==='planks'){const k=Math.max(2,Math.round(lw/0.18));for(let i=1;i<k;i++)[1,-1].forEach(sz=>b.part(box(0.02,h*0.98,0.02,[x0+lw*i/k,cy,sz*(th/2+0.006)]),shade(p.col||'#9a6b43',-0.25)));}};
-  if(p.double){leaf(-w/2,-0.005);leaf(0.005,w/2);}else leaf(-w/2,w/2);
-  if(p.handle!==false){const hc=p.handleCol||'#c9a227',hx2=p.double?[-0.12,0.12]:[w/2-0.14];hx2.forEach(x=>[1,-1].forEach(sz=>b.part(box(0.04,0.18,0.05,[x,h*0.47,sz*(th/2+0.03)]),hc)));}
-  if(p.step){b.part(box(w+2*ft+0.3,0.12,fd+0.4,[0,-0.06,0.15]),fc);}
-  return b.out();}
-/* polygon helpers for floors */
-function clipHalf(poly,keep){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ka=keep(a),kb=keep(b);if(ka>=0)out.push(a);if((ka>=0)!==(kb>=0)){const t=ka/(ka-kb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return out;}
-function area2(p){let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1];}return a/2;}
-function floor(p,src){let poly=(src.poly&&src.poly.length>2)?src.poly.map(q=>q.slice()):[[-(+p.w||6)/2,-(+p.d||6)/2],[(+p.w||6)/2,-(+p.d||6)/2],[(+p.w||6)/2,(+p.d||6)/2],[-(+p.w||6)/2,(+p.d||6)/2]];
-  if(area2(poly)<0)poly.reverse();const t=Math.max(0.02,+p.thick||0.2),div=cl(p.div|0||1,1,24),b=new MB();let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;poly.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);});
-  if(div<=1){b.part(prism(poly,0,t));return b.out();}
-  const cs=Math.max(x1-x0,z1-z0)/div,nx=Math.max(1,Math.ceil((x1-x0)/cs-1e-6)),nz=Math.max(1,Math.ceil((z1-z0)/cs-1e-6)),col2=p.checker?(p.col2||'#5b6270'):null;
-  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=x0+i*cs,c=z0+j*cs;let q=clipHalf(poly,v=>v[0]-a);q=clipHalf(q,v=>a+cs-v[0]);q=clipHalf(q,v=>v[1]-c);q=clipHalf(q,v=>c+cs-v[1]);
-    q=q.filter((v,k)=>Math.hypot(v[0]-q[(k+1)%q.length][0],v[1]-q[(k+1)%q.length][1])>1e-6);if(q.length<3||Math.abs(area2(q))<1e-6)continue;b.part(prism(q,0,t),col2&&((i+j)%2)?col2:null);}
   return b.out();}
 
 /* ================= MECHANICAL ================= */
@@ -4093,42 +4120,8 @@ function cliff(p){const W=Math.max(1,+p.w||8),H=Math.max(0.5,+p.h||5),D=Math.max
   for(let j=0;j<rows;j++){faces.push([id(0,j),id(0,j+1),bid(0,j+1),bid(0,j)]);fc.push(lc[0]);faces.push([id(cols,j),bid(cols,j),bid(cols,j+1),id(cols,j+1)]);fc.push(lc[0]);}
   const m=orient({verts,faces});m.fcol=fc;return m;}
 
-/* ================= ORGANIC ================= */
-function blob(p){const s=+p.size||1,m=p.detail>=3?uvSphere(10,7):ico(cl((p.detail|0)-1,0,2)),lump=+p.lump||0.35,seed=p.seed|0,st=[+p.sx||1,+p.sy||1,+p.sz||1];
-  m.verts=m.verts.map(q=>{const x=p.sym?Math.abs(q[0]):q[0],k=1+fbm(x*1.3+5,q[1]*1.3,q[2]*1.3,seed,3)*lump*1.4;let y=q[1]*k;if(p.flat)y=Math.max(y,-0.55);return [q[0]*k*st[0]*s,y*st[1]*s,q[2]*k*st[2]*s];});let my=Infinity;m.verts.forEach(q=>my=Math.min(my,q[1]));m.verts.forEach(q=>q[1]-=my);return orient(m);}
-function limb(p,src){let P=(src.pts||[]).map(q=>q.slice());if(P.length<2)P=[[0,0,0],[0,1.5,0.3],[0,2.5,0]];if(p.smooth!==false&&P.length>2)P=catmull(P,4);const L=plen(P),n=cl(Math.round(L/Math.max(0.15,+p.seg||0.4))+1,2,40);
-  const orig=(src.pts||P);P=resample(P,n);const r0=Math.max(0.01,+p.t0||0.35),r1=Math.max(0.005,+p.t1||0.15),tp=Math.max(0.15,+p.taper||1),K=cl(p.sides|0||6,3,16),bulge=+p.bulge||0.2;
-  const R=P.map((q,i)=>{const u=i/(n-1);let r=r1+(r0-r1)*Math.pow(1-u,tp);let near=Infinity;for(let k=1;k<orig.length-1;k++)near=Math.min(near,dist(q,orig[k]));if(near<r0*1.5)r*=1+bulge*(1-near/(r0*1.5));return r;});
-  const tipK=p.tip||'round';if(tipK==='round'){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,R[n-1]*0.6)));R.push(R[n-1]*0.55);P.push(add(P[n-1],mul(d,R[n-1]*1.0)));R.push(0);}
-  else if(tipK==='point'){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,R[n-1]*2.5)));R.push(0);}
-  const b=new MB().part(tube(P,R,K));
-  if(tipK==='paw'){const e=P[n-1],d=nrm(sub(P[n-1],P[n-2])),f=r1*1.9;b.part(uvSphere(6,4),null,q=>add(e,[q[0]*f,q[1]*f*0.55,q[2]*f]));[-1,0,1].forEach(k=>{const side=nrm(cross(d,[0,1,0])),c=add(e,add(mul(side,k*f*0.55),mul(nrm([d[0],0,d[2]].some(v=>v)?[d[0],0,d[2]]:[0,0,1]),f*0.75)));b.part(uvSphere(5,3),null,q=>add(c,mul(q,f*0.32)));});}
-  if(p.startCap)b.part(uvSphere(K,Math.max(3,K/2|0)),null,q=>add(P[0],mul(q,r0*1.05)));return b.out();}
-function creature(p){const part=p.part||'head',s=+p.size||1,lx=+p.wide||1,ly=+p.tall||1,lz=+p.long||1,K=cl(p.sides|0||8,4,16),cu=+p.curl||0.4,b=new MB(),seed=p.seed|0;
-  const sph=(u,v,fn)=>{const m=uvSphere(u,v);m.verts=m.verts.map(fn);return orient(m);};
-  if(part==='head'){b.part(sph(K,Math.max(4,K*0.75|0),([x,y,z])=>{const front=z>0?1-z*0.25*(+p.taper||1):1;return [x*front*0.9*lx*s,(y<-0.35?-0.35+(y+0.35)*0.4:y)*0.85*ly*s+0.75*ly*s,z*1.05*lz*s];}));
-    if(p.snout){b.part(lathe([[0,0],[0.45*s,0],[0.35*s,0.55*s*lz],[0,0.6*s*lz]],K,Math.PI/K),null,q=>[q[0]*lx,q[2]*0.7+0.55*ly*s,q[1]+0.75*lz*s]);}
-    if(p.eyes!==false){[-1,1].forEach(k=>b.part(uvSphere(5,4),p.eyeCol||'#20202a',q=>[q[0]*0.13*s+k*0.42*lx*s,q[1]*0.13*s+1.0*ly*s,q[2]*0.1*s+0.78*lz*s]));}}
-  else if(part==='body'){b.part(sph(K,Math.max(4,K*0.75|0),([x,y,z])=>{const t=(z+1)/2,w=lerp(1-(+p.taper||0.3)*0.5,1,Math.sin(Math.PI*cl(t*1.1,0,1)));const belly=y<0?1+(+p.belly||0.2):1;return [x*w*lx*s,y*w*belly*0.85*ly*s+ly*s,z*1.6*lz*s];}));}
-  else if(part==='tail'||part==='horn'){const L=(part==='horn'?1.2:2.4)*lz*s,n=part==='horn'?6:9,P=[];for(let i=0;i<n;i++){const t=i/(n-1),a=t*cu*Math.PI*(part==='horn'?1.1:1.4);P.push([0,Math.sin(a)*L/(cu*Math.PI+1e-3)*(cu>0.02?1:0)+(cu<=0.02?0:0),cu<=0.02?t*L:(1-Math.cos(a))*0+Math.sin(a)*0]);}
-    const P2=[];for(let i=0;i<n;i++){const t=i/(n-1),a=t*cu*Math.PI*(part==='horn'?1.1:1.4),rr=L/Math.max(0.3,cu*Math.PI*(part==='horn'?1.1:1.4));P2.push(cu<0.02?[0,part==='horn'?t*L:0,part==='horn'?0:t*L]:part==='horn'?[0,Math.sin(a)*rr,(1-Math.cos(a))*rr]:[0,(1-Math.cos(a))*rr,Math.sin(a)*rr]);}
-    const r0=(part==='horn'?0.28:0.32)*s*lx,R=P2.map((_,i)=>r0*Math.pow(1-i/(n-1),part==='horn'?1:0.8)*(part==='tail'?ly:1));R[n-1]=0;b.part(tube(P2,R,K));}
-  else if(part==='ear'){const w=0.5*lx*s,h=1*ly*s,d=0.12*s;const verts=[[-w,0,0],[w,0,0],[0,h,-d*0.5],[-w*0.6,0,-d],[w*0.6,0,-d],[0,h*0.9,-d*0.9]];b.part(orient({verts,faces:[[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]]}));if(p.inner!==false){b.part(orient({verts:[[-w*0.55,0.05,0.01],[w*0.55,0.05,0.01],[0,h*0.75,-d*0.2],[0,0.05,-0.02]],faces:[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]}),p.innerCol||'#e8a0a8');}}
-  else if(part==='snout'){b.part(lathe([[0,0],[0.5*s,0],[0.4*s,0.7*s],[0.2*s,0.85*s],[0,0.85*s]],K,Math.PI/K),null,q=>[q[0]*lx,q[2]*ly*0.8+0.5*s,q[1]*lz]);if(p.eyes!==false)[-1,1].forEach(k=>b.part(uvSphere(5,3),p.eyeCol||'#20202a',q=>[q[0]*0.07*s+k*0.13*s*lx,q[1]*0.07*s+0.6*s*ly,q[2]*0.05*s+0.85*s*lz]));}
-  else if(part==='wing'){const sp=2.4*lx*s,ch=1.3*lz*s,th=0.07*s*ly,lift=+p.lift||0.25;const pts=[[0,0.15*ch],[sp*0.35,0.3*ch],[sp*0.75,0.22*ch],[sp,0.05*ch],[sp*0.82,-0.32*ch],[sp*0.62,-0.22*ch],[sp*0.5,-0.62*ch],[sp*0.32,-0.38*ch],[sp*0.18,-0.8*ch],[0,-0.55*ch]];
-    b.part(prism(pts,-th/2,th/2),null,q=>[q[0],q[1]+q[0]*lift,q[2]]);b.part(tube([[0,0,0.12*ch],[sp*0.35,sp*0.35*lift+0.02,0.27*ch],[sp*0.75,sp*0.75*lift+0.02,0.2*ch],[sp,sp*lift,0.05*ch]],[0.09*s,0.07*s,0.05*s,0.02*s],5),p.boneCol||null);}
-  else if(part==='leg'){const H=2*ly*s,kn=cu*0.6;const P=[[0,H,0],[0,H*0.55,kn*H*0.4],[0,0.15*s,0]];const r0=0.3*lx*s;b.part(tube(catmull(P,3),[r0,r0*0.9,r0*0.85,r0*0.75,r0*0.7,r0*0.65,r0*0.6].slice(0,7),K));b.part(box(r0*2.2,0.2*s,r0*3.2*lz,[0,0.1*s,r0*0.8*lz]));b.part(uvSphere(K,4),null,q=>[q[0]*r0*1.1,q[1]*r0*1.1+H,q[2]*r0*1.1]);}
-  const out=b.out();let my=Infinity;out.verts.forEach(q=>my=Math.min(my,q[1]));if(part!=='horn'&&part!=='tail'&&part!=='wing')out.verts.forEach(q=>q[1]-=my);return out;}
-/* symmetry: clip a mesh at local plane axis=0, keep one side */
-function clipMesh(m,axis,keepPos){const k=axis|0,sg=keepPos?1:-1,V=m.verts.map(p=>p.slice()),F=[],FC=[],key=new Map(),eps=1e-6;
-  const cut=(a,b)=>{const kk=a<b?a+'_'+b:b+'_'+a;let i=key.get(kk);if(i!=null)return i;const A=V[a],B=V[b],t=A[k]/(A[k]-B[k]);const q=[0,1,2].map(j=>A[j]+(B[j]-A[j])*t);q[k]=0;V.push(q);i=V.length-1;key.set(kk,i);return i;};
-  const sd=i=>{const v=V[i][k]*sg;return Math.abs(v)<eps?0:v;};
-  m.faces.forEach((f,fi)=>{const out=[];for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],da=sd(a),db=sd(b);if(da>=0)out.push(a);if((da>0&&db<0)||(da<0&&db>0))out.push(cut(a,b));}
-    const keep=out.filter((v,i)=>v!==out[(i+1)%out.length]);if(keep.length<3)return;if(keep.every(i=>Math.abs(V[i][k])<eps))return;F.push(keep);FC.push(m.fcol?m.fcol[fi]:null);});
-  V.forEach(p=>{if(Math.abs(p[k])<eps)p[k]=0;});const used=new Map(),NV=[];const NF=F.map(f=>f.map(i=>{if(!used.has(i)){used.set(i,NV.length);NV.push(V[i]);}return used.get(i);}));return {verts:NV,faces:NF,fcol:m.fcol?FC:null};}
-
-return {TAU,DEG,rng,fbm,shade,mixC,ico,uvSphere,box,cyl,tube,lathe,catmull,resample,plen,along,skeleton,
-  branch,tree,treeLimbs,leaves,grass,rock,scatterItems,wall,roof,stairs,windowM,door,floor,gear,pipe,bolt,spring,cylArray,connector,terrain,road,water,cliff,blob,limb,creature,clipMesh,orient,signedVol,heightField};
+return {TAU,DEG,rng,fbm,shade,mixC,ico,uvSphere,box,cyl,tube,lathe,catmull,resample,plen,along,
+  evalNodes,sampleE,structure,treeNodes,tree,branch,legacyNodes,limbsOf,treeLimbs,TREE_DEF,TREE_PRESETS,BR_DEF,leaves,grass,rock,scatterItems,gear,pipe,bolt,spring,cylArray,connector,terrain,road,water,cliff,orient,signedVol,heightField};
 })();
 
 /* ================= v1.7 — Modpacks: specialized tool collections =================
@@ -4138,22 +4131,14 @@ return {TAU,DEG,rng,fbm,shade,mixC,ico,uvSphere,box,cyl,tube,lathe,catmull,resam
 Object.assign(IC,{
   modpack:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><path d="M17.25 13.5v7.5M13.5 17.25H21"/>',
   pk_nature:'<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 14 10"/>',
-  pk_arch:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
   pk_mech:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
   pk_env:'<path d="M2 19 8 9l4 5 3-4 7 9z"/><circle cx="17" cy="6" r="2"/>',
-  pk_org:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3.5 0-6 3.5-6 6.5 0 2 1.5 3 3 3s2-1 3-1 1.5 1 3 1 3-1 3-3c0-3-2.5-6.5-6-6.5z"/>',
   mp_branch:'<path d="M12 21V11M12 14 7 9M7 9 4.5 6.5M7 9V5.5M12 11l5-5M17 6l3-1M17 6V3"/>',
   mp_tree:'<path d="M12 21v-6"/><path d="M12 3a6 6 0 0 0-5.6 8.2A4 4 0 0 0 9 18h6a4 4 0 0 0 2.6-6.8A6 6 0 0 0 12 3z"/>',
   mp_leaf:'<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 14 10"/>',
   mp_foliage:'<path d="M3 19h18"/><path d="M6 19c0-3 1-5 3-6M9 19c0-2-1-4-3-5M15 19c0-3 1-5 3-6M18 19c0-2-1-4-3-5"/><circle cx="12" cy="8" r="2"/><path d="M12 10v9"/>',
   mp_grass:'<path d="M3 20h18M6 20c0-5-2-9-3-11M9 20c0-6 1-10 3-13M13 20c0-5 2-8 5-10M17 20c0-3 1-5 3-6"/>',
   mp_rock:'<path d="M4 18 6 10l5-4 6 2 3 6-2 4z"/><path d="M6 10l5 3 6-5M11 13l-2 5M11 13l7 1"/>',
-  mp_wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
-  mp_roof:'<path d="M2 13 12 5l10 8"/><path d="M5 11v8h14v-8"/>',
-  mp_stairs:'<path d="M3 21v-4h5v-4h5V9h5V5h3"/><path d="M3 21h18V5"/>',
-  mp_window:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
-  mp_door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r="1"/>',
-  mp_floor:'<path d="M2 17 7 7h15l-5 10z"/><path d="M4.5 12h15M12 7l-5 10M17 7l-5 10"/>',
   mp_gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
   mp_pipe:'<path d="M3 6h8a6 6 0 0 1 6 6v9"/><path d="M3 11h8a1 1 0 0 1 1 1v9"/><path d="M3 4v9M10 21h9"/>',
   mp_bolt:'<path d="M8 3h8l2 3-2 3H8L6 6z"/><path d="M10 9v12h4V9M10 12l4-1M10 15l4-1M10 18l4-1"/>',
@@ -4165,38 +4150,48 @@ Object.assign(IC,{
   mp_water:'<path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/>',
   mp_cliff:'<path d="M3 21V9l3-2 2 3 3-6 3 4 2-2 5 4v11z"/><path d="M3 14h6l2 2h5l5-2"/>',
   mp_scatter:'<circle cx="6" cy="7" r="1.6"/><circle cx="14" cy="5" r="1.6"/><circle cx="18" cy="11" r="1.6"/><circle cx="9" cy="13" r="1.6"/><circle cx="15" cy="18" r="1.6"/><circle cx="5" cy="19" r="1.6"/>',
-  mp_symmetry:'<path d="M12 2.5v19" stroke-dasharray="2 2"/><path d="M9 7c-3 0-5 2.2-5 5s2 5 5 5z"/><path d="M15 7c3 0 5 2.2 5 5s-2 5-5 5z" stroke-dasharray="2.2 1.8"/>',
-  mp_inflate:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3m0 0-1.5-1.5M12 5.5l1.5-1.5M12 21.5v-3m0 0-1.5 1.5m1.5-1.5 1.5 1.5M2.5 12h3m0 0L4 10.5M5.5 12 4 13.5M21.5 12h-3m0 0 1.5-1.5M18.5 12l1.5 1.5"/>',
-  mp_blob:'<path d="M12 3c4 0 8 2.5 8 7 0 3-2 3.5-2 6s-2.5 5-6.5 5S4 18.5 4 14.5 7 11 6 8s2-5 6-5z"/>',
-  mp_limb:'<path d="M5 20c0-6 2-9 6-11s5-4 5-6"/><path d="M9.5 21c0-5 1.5-7 4.5-9S19 8 19 4"/>',
-  mp_creature:'<path d="M6 9 4 3l5 4M18 9l2-6-5 4"/><path d="M12 7c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7z"/><circle cx="9.5" cy="13" r="1" fill="currentColor"/><circle cx="14.5" cy="13" r="1" fill="currentColor"/>'
 });
 const MP_PACKS=[
-  {id:'nature',n:'Nature',ic:'pk_nature',c:'#6cc070',for:'Trees, plants, bushes, leaves, grass and rocks',d:'Grow branching trees, add leaves that follow the branches, cover ground in grass and flowers, and drop in rocks.',tools:['tree','branch','leaf','foliage','grass','rock']},
-  {id:'arch',n:'Architecture',ic:'pk_arch',c:'#f2a65a',for:'Buildings, houses and structures',d:'Draw walls, top them with a roof, add windows and doors straight into the walls, and build stairs and floors.',tools:['wall','roof','window','door','stairs','floor']},
+  {id:'nature',n:'Nature',ic:'pk_nature',c:'#6cc070',for:'Trees, branches, plants, leaves, grass and rocks',d:'Generate customizable trees, or build one branch by hand with the Branch Generator — then grow your own leaf shapes on it. Add grass, foliage and rocks.',tools:['tree','branch','leaf','foliage','grass','rock']},
   {id:'mech',n:'Mechanical',ic:'pk_mech',c:'#7aa7ff',for:'Machines, devices and manufactured parts',d:'Gears, pipes, bolts, screws and springs, rings of cylinders, and connectors that join two parts.',tools:['gear','pipe','bolt','spring','cylarr','connector']},
-  {id:'env',n:'Environment',ic:'pk_env',c:'#4fc3c8',for:'Low-poly landscapes and scenery',d:'Make terrain, lay roads and trails over it, add water and cliffs, and scatter your own objects across a surface.',tools:['terrain','path','water','cliff','scatter']},
-  {id:'org',n:'Organic Modeling',ic:'pk_org',c:'#e8718d',for:'Creatures, characters and organic forms',d:'Start creatures from editable parts, grow limbs along a path, puff shapes up and keep both sides symmetrical.',tools:['creature','limb','blob','inflate','symmetry']}
+  {id:'env',n:'Environment',ic:'pk_env',c:'#4fc3c8',for:'Low-poly landscapes and scenery',d:'Make terrain, lay roads and trails over it, add water and cliffs, and scatter your own objects across a surface.',tools:['terrain','path','water','cliff','scatter']}
 ];
 const MP_PK=Object.fromEntries(MP_PACKS.map(p=>[p.id,p]));
-/* param kinds: n slider · seg buttons · sel dropdown · chk checkbox · col colour.  adv = under “More settings”. */
+/* param kinds: n slider · seg buttons · sel dropdown · chk checkbox · col colour · hd heading.  adv = under “More settings”. */
 const NN=(k,l,min,max,step,v,x)=>Object.assign({k,l,t:'n',min,max,step,v},x||{});
 const SG=(k,l,o,v,x)=>Object.assign({k,l,t:'seg',o,v},x||{});
 const SE=(k,l,o,v,x)=>Object.assign({k,l,t:'sel',o,v},x||{});
 const CK=(k,l,v,x)=>Object.assign({k,l,t:'chk',v},x||{});
 const CO=(k,l,v,x)=>Object.assign({k,l,t:'col',v},x||{});
+const HD=(l,x)=>Object.assign({k:'_'+l,l,t:'hd'},x||{});
 const ADV={adv:true};
+/* leaf shapes: built-in low-poly leaves plus any model saved as a leaf */
+const MP_LEAF_PRESETS=[['clumps','Low-poly clumps'],['oval','Oval leaf'],['pointed','Pointed leaf'],['round','Round leaf'],['heart','Heart leaf'],['maple','Maple leaf'],['needle','Needle'],['none','No leaves']];
+function mpLeafOpts(){return MP_LEAF_PRESETS.concat(mpLeafAssets().map(o=>['obj:'+o.id,'★ '+o.name]));}
+const hasLeaf=p=>p.leaf!=='none',isLeafObj=p=>String(p.leaf||'').startsWith('obj:'),notClump=p=>p.leaf!=='none'&&p.leaf!=='clumps';
+function mpLeafParams(dflt,picked){const sel={k:'leaf',l:'Leaf shape',t:'sel',v:dflt,tip:'Built-in leaves, or ★ your own — select any model and save it as a leaf'};Object.defineProperty(sel,'o',{get:mpLeafOpts,enumerable:true});
+  return [sel,NN('leafSize','Leaf size',0.05,3,0.05,0.9,{if:hasLeaf}),NN('leafDensity','Leaf density',0.1,4,0.05,1,{if:hasLeaf,tip:'How closely leaves are packed along each branch'}),
+    NN('leafFrom','Leaf distribution',0,0.95,0.05,0.3,{if:hasLeaf,tip:'0: leaves along the whole branch. Higher: only toward the tips.'}),
+    SG('leafWhere','Grow leaves on',picked?[['outer','Outer branches'],['all','All branches'],['picked','Picked only']]:[['outer','Outer branches'],['all','All branches']],'outer',{if:hasLeaf}),
+    SG('leafAttach','How they attach',[['alt','Alternate'],['opp','In pairs'],['whorl','In rings'],['tip','Tip bunches']],'alt',{if:notClump}),
+    SG('leafFace','Orientation',[['natural','Natural'],['up','Face up'],['random','Random']],'natural',{if:notClump}),
+    NN('leafDroop','Droop',-1,1,0.05,0.2,{if:notClump,tip:'Point leaves up (negative) or let them hang (positive)'}),
+    CK('leafOwnCol','Keep the leaf’s own colours',true,{if:isLeafObj}),CO('leafCol','Leaf colour','#5aa35a',{if:p=>hasLeaf(p)&&(!isLeafObj(p)||p.leafOwnCol===false)}),
+    NN('leafRot','Leaf rotation',-180,180,5,0,Object.assign({if:notClump,tip:'Turn every leaf around its own length'},ADV)),NN('leafSizeVar','Size variation',0,0.9,0.05,0.3,Object.assign({if:hasLeaf},ADV)),NN('leafRotVar','Rotation variation',0,1,0.05,0.5,Object.assign({if:notClump},ADV)),CK('leafStem','Small leaf stems',false,Object.assign({if:notClump},ADV))];}
 const MPT={
  /* ---------- Nature ---------- */
- tree:{pack:'nature',n:'Tree Generator',nm:'Tree',kind:'place',col:'#7a5236',d:'Grow a whole tree from the Branch tool: a tapering trunk, branches that split and thin out, and leaves.',how:'Click the ground or any surface to plant a tree. Drag while clicking to set its height.',drag:['height',1.4,1,30],
-  P:[SE('shape','Overall shape',[['round','Round'],['tall','Tall'],['wide','Wide'],['pine','Pine'],['bush','Bush'],['weeping','Weeping'],['palm','Palm']],'round'),NN('height','Height',1,30,0.1,6),NN('trunk','Trunk thickness',0.05,2,0.01,0.35),NN('branches','Branch count',1,10,1,5),NN('dist','Branch distribution',0,1,0.05,0.5,{tip:'Low: branches only near the top. High: branches start low on the trunk.'}),NN('levels','Branching levels',1,3,1,2,{if:p=>p.shape!=='pine'&&p.shape!=='palm'}),
-   SG('leafStyle','Leaves',[['clusters','Clusters'],['leaves','Single leaves'],['none','None']],'clusters',{if:p=>p.shape!=='pine'}),NN('leafSize','Leaf size',0.1,3,0.05,0.9,{if:p=>p.leafStyle!=='none'||p.shape==='pine'}),CO('leafCol','Leaf colour','#5aa35a',{if:p=>p.leafStyle!=='none'||p.shape==='pine'}),NN('rand','Randomness',0,1,0.05,0.3),
-   NN('leafDensity','Leaf density',1,4,1,1,Object.assign({if:p=>p.leafStyle!=='none'&&p.shape!=='pine'},ADV)),NN('taper','Taper strength',0.2,3,0.05,1,ADV),NN('sides','Sides (low poly)',3,10,1,5,ADV)],
-  gen:(p,s)=>MPG.tree(p,s)},
- branch:{pack:'nature',n:'Branch',kind:'path',col:'#8a5a3b',plane:'up',d:'Draw a path and Vexel grows a branch along it — thick at the start, thinner toward the tip, splitting into smaller branches.',how:'Click to place points along the branch, then press Enter. Start on an existing branch or tree to grow a new limb from it.',
-  P:[NN('t0','Starting thickness',0.02,2,0.01,0.3),NN('t1','Ending thickness',0.005,0.5,0.005,0.03),NN('taper','Taper strength',0.2,3,0.05,1,{tip:'How quickly it thins out. Higher keeps it thick for longer, then thins near the tip.'}),NN('levels','Branching levels',0,4,1,2),NN('count','Branch count',0,8,1,3,{tip:'Side branches on each branch'}),NN('len','Branch length',0.1,1.2,0.05,0.55),NN('curve','Branch curvature',-1,1,0.05,0.3,{tip:'Bend side branches up (positive) or let them droop (negative)'}),NN('angle','Branch angle',5,90,1,40),NN('spread','Branch spread',0.1,1,0.05,0.6,{tip:'How much of each branch grows side branches'}),NN('rand','Randomness',0,1,0.05,0.3),
-   SG('leaves','Leaves',[['none','None'],['clusters','Clusters'],['leaves','Single leaves']],'none'),NN('leafSize','Leaf size',0.1,3,0.05,0.6,{if:p=>p.leaves!=='none'}),CO('leafCol','Leaf colour','#5aa35a',{if:p=>p.leaves!=='none'}),NN('sides','Sides (low poly)',3,10,1,6,ADV)],
-  gen:(p,s)=>MPG.branch(p,s)},
+ tree:{pack:'nature',n:'Tree Generator',nm:'Tree',kind:'place',col:'#7a5236',d:'Generate a whole tree — pick a starting shape, then set stems, branches and leaves. Preview it before you create it.',how:'Click the ground or any surface to preview a tree there. Change the settings, then press Create tree.',drag:['height',1.4,1,30],
+  P:[SE('preset','Starting shape',[['oak','Oak — round'],['poplar','Poplar — tall'],['acacia','Acacia — flat top'],['pine','Pine — cone'],['birch','Birch — three stems'],['willow','Willow — weeping'],['palm','Palm'],['bush','Bush'],['twin','Twin trunk'],['bonsai','Bonsai']],'oak',{tip:'A starting point — every setting below can still be changed'}),
+   HD('Tree'),SE('form','Overall tree shape',[['round','Round'],['cone','Cone'],['column','Column'],['spread','Spreading'],['umbrella','Flat top'],['vase','Vase'],['weeping','Weeping']],'round'),NN('height','Tree height',0.5,30,0.1,6),NN('trunk','Trunk thickness',0.03,2,0.01,0.38),NN('trunkCurve','Trunk curvature',-1,1,0.05,0.12),
+   NN('stems','Main stems',1,6,1,1,{tip:'One trunk, or several stems that each grow their own branches'}),NN('stemSpread','Stem spread (°)',0,60,1,25,{if:p=>p.stems>1}),NN('stemSplit','Split height',0,0.8,0.05,0.3,{if:p=>p.stems>1,tip:'Where the stems fork from one trunk. 0 = each stem grows from the ground'}),
+   HD('Branches'),NN('branches','Branch count',0,40,1,8,{tip:'Total main branches, shared between the stems'}),NN('bStart','Branches start at',0,0.98,0.01,0.4,{tip:'How far up each stem the first branches grow'}),NN('bDist','Vertical distribution',-1,1,0.05,0,{tip:'Negative: more branches low down. Positive: more near the top.'}),
+   NN('bLen','Branch length',0.05,1.2,0.01,0.42),NN('bThick','Branch thickness',0.1,0.95,0.01,0.55,{tip:'Compared with the stem where they grow'}),NN('bAngle','Branch angle',5,110,1,50),NN('bDir','Branch direction',-1,1,0.05,0.2,{tip:'Curve branches upward (positive) or let them droop (negative)'}),NN('bSpread','Branch spread',0.15,1,0.05,1,{tip:'How far around the trunk branches reach. Lower: they gather on one side.'}),
+   NN('levels','Branching levels',1,3,1,2),NN('sub','Branch density',0,8,1,3,{if:p=>p.levels>=2,tip:'Smaller branches on each branch'}),NN('rand','Amount of variation',0,1,0.05,0.3),
+   HD('Leaves'),...mpLeafParams('clumps',false),NN('taper','Taper strength',0.2,3,0.05,1,Object.assign({tip:'Higher thins branches out sooner'},ADV)),NN('sides','Sides (low poly)',3,10,1,6,ADV)],
+  gen:(p,s,c)=>MPG.tree(p,s,c)},
+ branch:{pack:'nature',n:'Branch Generator',nm:'Branch',kind:'build',col:'#8a5a3b',d:'Build a tree by hand: draw the main branch, then click where each branch, smaller branch and twig grows.',how:'Drag upward to draw the main branch. Then press on any branch and drag outward to grow a new one from exactly that spot.',
+  P:[...mpLeafParams('none',true)],
+  gen:(p,s,c)=>MPG.branch(p,s,c)},
  leaf:{pack:'nature',n:'Leaf Generator',nm:'Leaves',kind:'place',col:'#5aa35a',d:'Make single leaves or bunches of them. Click a branch or tree and the leaves grow along its branches.',how:'Click the ground to place leaves — or click a branch or tree to cover its branches with leaves that follow them.',
   P:[SE('shape','Leaf shape',[['oval','Oval'],['pointed','Pointed'],['round','Round'],['heart','Heart'],['maple','Maple'],['needle','Needle']],'oval'),SG('arrange','Arrangement',[['single','Single'],['cluster','Bunch'],['along','On a stem'],['spray','Spray']],'cluster'),NN('count','How many',1,40,1,6,{tip:'On a branch: leaves per branch tip'}),NN('size','Leaf size',0.05,3,0.05,0.6),NN('rot','Rotation',0,360,5,0),NN('rotVar','Random rotation',0,1,0.05,0.3),NN('droop','Droop',-1,1,0.05,0.3),NN('fold','Fold',0,1,0.05,0.3),
    NN('spread','Spread',0.2,3,0.05,1,{if:p=>p.arrange==='along'||p.arrange==='spray'}),CK('stem','Stem',true,{if:p=>p.arrange==='along'}),NN('sizeVar','Size variety',0,0.8,0.05,0.25,ADV)],
@@ -4212,27 +4207,6 @@ const MPT={
  rock:{pack:'nature',n:'Rock Generator',nm:'Rock',kind:'place',col:'#8a8580',d:'Chunky low-poly rocks and boulders — no two alike.',how:'Click to place a rock. Drag while clicking to set its size.',drag:['size',0.8,0.1,20],
   P:[NN('size','Size',0.1,20,0.05,1),SG('detail','Polygon detail',[[0,'Low'],[1,'Medium'],[2,'High']],1),NN('irr','Irregularity',0,1,0.05,0.35),NN('sx','Width',0.3,3,0.05,1.2),NN('sy','Height',0.3,3,0.05,0.7),NN('sz','Depth',0.3,3,0.05,1),NN('flat','Flat bottom',0,0.9,0.05,0.3)],
   gen:p=>MPG.rock(p)},
- /* ---------- Architecture ---------- */
- wall:{pack:'arch',n:'Wall Generator',nm:'Wall',kind:'path',col:'#e9e4da',plane:'flat',closable:true,snap:true,d:'Draw a path and walls rise along it — straight runs and angled corners join cleanly.',how:'Click corner points on the ground, then Enter. Click the first point again to close the room. Hold Shift to keep angles to 15° steps.',
-  P:[NN('height','Wall height',0.2,30,0.1,3),NN('thick','Wall thickness',0.05,3,0.01,0.3),SG('align','Path runs along',[['center','Middle'],['left','Inside'],['right','Outside']],'center',ADV),CK('trim','Trim along the top',false),CO('trimCol','Trim colour','#e9e4da',{if:p=>p.trim})],
-  gen:(p,s)=>MPG.wall(p,s)},
- roof:{pack:'arch',n:'Roof Generator',nm:'Roof',kind:'target',col:'#b5523b',d:'Put a roof on any building: flat, sloped, gabled, hipped, pyramid or dome. It sizes itself to fit.',how:'Click a building (or walls) to put a roof on top — it sizes itself. Or click the ground for a free-standing roof.',
-  P:[SE('type','Roof shape',[['gable','Gabled'],['hip','Hipped'],['flat','Flat'],['shed','Sloped (one side)'],['pyramid','Pyramid'],['dome','Dome']],'gable'),NN('pitch','Height',0.2,15,0.05,2,{if:p=>p.type!=='flat'}),NN('thick','Thickness',0.03,1,0.01,0.2),NN('over','Overhang',0,3,0.05,0.3),CK('fill','Fill in the ends',true,{if:p=>p.type==='gable'||p.type==='shed'}),CK('parapet','Low wall around the edge',false,{if:p=>p.type==='flat'}),CO('fillCol','End colour','#e9e4da',{if:p=>(p.type==='gable'||p.type==='shed')&&p.fill}),
-   NN('w','Width',0.5,80,0.1,6),NN('d','Depth',0.5,80,0.1,6),NN('sides','Dome sides',6,24,1,10,Object.assign({if:p=>p.type==='dome'},ADV))],
-  gen:p=>MPG.roof(p)},
- window:{pack:'arch',n:'Window Generator',nm:'Window',kind:'face',col:'#f4f1ea',d:'Click a wall to add a window — it lines up with the wall and can cut a real opening through it.',how:'Hover a wall to see the window, then click to add it. Turn off “Cut an opening” to just stick it on.',
-  P:[SE('style','Style',[['double','Two panes'],['single','One pane'],['quad','Four panes'],['grid','Grid'],['cross','Cross'],['arched','Arched'],['round','Round']],'double'),NN('w','Width',0.2,8,0.05,1.2),NN('h','Height',0.2,8,0.05,1.4,{if:p=>p.style!=='round'}),NN('frame','Frame thickness',0.02,0.5,0.01,0.1),NN('depth','Frame depth',0.05,1,0.01,0.2),CK('sill','Window sill',true),CK('shutters','Shutters',false),CO('glassCol','Glass colour','#9fd3e6'),
-   CK('cut','Cut an opening in the wall',true),CK('center','Snap to the middle of the wall face',false,ADV),CO('shutterCol','Shutter colour','#3d6b8c',Object.assign({if:p=>p.shutters},ADV)),NN('sides','Arch smoothness',6,24,1,10,Object.assign({if:p=>p.style==='arched'||p.style==='round'},ADV))],
-  gen:p=>MPG.windowM(p)},
- door:{pack:'arch',n:'Door Generator',nm:'Door',kind:'face',col:'#9a6b43',d:'Doors with frames, panels and handles. Click a wall and it stands on the floor with an opening cut behind it.',how:'Hover a wall and click to add a door — it lines up with the bottom of the wall. Click the ground for a free-standing door.',
-  P:[SE('style','Style',[['panels','Panels'],['plain','Plain'],['glass','Glass window'],['planks','Planks'],['arched','Arched']],'panels'),NN('w','Width',0.4,6,0.05,1.1),NN('h','Height',1,8,0.05,2.2),NN('thick','Thickness',0.03,0.4,0.01,0.1),NN('frame','Frame width',0.03,0.5,0.01,0.12),NN('depth','Frame depth',0.05,1,0.01,0.25),CK('double','Double door',false),CK('handle','Handles',true),CK('step','Door step',false),CO('frameCol','Frame colour','#e9e4da'),CK('cut','Cut an opening in the wall',true)],
-  gen:p=>MPG.door(p)},
- stairs:{pack:'arch',n:'Stair Generator',nm:'Stairs',kind:'place',col:'#b8b0a2',d:'Straight or spiral stairs built from steps you can count — with railings if you want them.',how:'Click to place the stairs. Turn them with [ and ] before you click.',
-  P:[SG('type','Type',[['straight','Straight'],['spiral','Spiral']],'straight'),NN('steps','Step count',1,60,1,8),NN('width','Width',0.3,10,0.05,2,{if:p=>p.type!=='spiral'}),NN('radius','Radius',0.5,10,0.05,1.6,{if:p=>p.type==='spiral'}),NN('rise','Step height',0.05,1,0.01,0.25),NN('run','Step depth',0.1,1.5,0.01,0.3,{if:p=>p.type!=='spiral'}),NN('turn','How far it turns (°)',90,720,15,270,{if:p=>p.type==='spiral'}),CK('solid','Solid underneath',true,{if:p=>p.type!=='spiral'}),CK('rail','Railings',false),CO('railCol','Railing colour','#5b6270',{if:p=>p.rail})],
-  gen:p=>MPG.stairs(p)},
- floor:{pack:'arch',n:'Floor Generator',nm:'Floor',kind:'target',col:'#c9b38f',d:'Make a floor from a drawn outline or from walls — or drag one out on the ground. Split it into tiles if you like.',how:'Click a closed drawing or a room of walls to fill it with a floor. Or drag on the ground to draw a rectangle.',drag:'rect',
-  P:[NN('thick','Thickness',0.02,2,0.01,0.2),NN('div','Subdivisions',1,24,1,1,{tip:'Split the floor into tiles'}),CK('checker','Checker tiles',false,{if:p=>p.div>1}),CO('col2','Second tile colour','#5b6270',{if:p=>p.div>1&&p.checker}),NN('w','Width',0.5,100,0.1,6,ADV),NN('d','Depth',0.5,100,0.1,6,ADV)],
-  gen:(p,s)=>MPG.floor(p,s)},
  /* ---------- Mechanical ---------- */
  gear:{pack:'mech',n:'Gear Generator',nm:'Gear',kind:'place',col:'#a0a7b4',d:'Gears with any number of teeth, a centre hole and a hub.',how:'Click to place a gear. Drag while clicking to set its size.',drag:['radius',1,0.2,20],
   P:[NN('teeth','Tooth count',4,64,1,12),NN('radius','Radius',0.2,20,0.05,1.5),NN('thick','Thickness',0.05,4,0.01,0.4),NN('depth','Tooth depth',0.05,3,0.01,0.25),NN('toothW','Tooth width',0.15,0.85,0.01,0.5),NN('hole','Centre hole',0,10,0.05,0.3),CK('hub','Hub',true),SG('face','Facing',[['front','Standing up'],['up','Lying flat']],'front'),NN('tip','Tooth tip width',0.2,1,0.05,0.7,ADV),NN('sides','Hub sides',6,32,1,12,ADV)],
@@ -4268,32 +4242,17 @@ const MPT={
   gen:p=>MPG.cliff(p)},
  scatter:{pack:'env',n:'Scatter Tool',nm:'Scatter',kind:'scatter',d:'Spread copies of your own objects — trees, rocks, bushes — across a surface or an area of ground.',how:'Pick the objects to scatter, then click a surface (or the ground) to spread copies over it.',
   P:[NN('count','How many',1,300,1,12),NN('radius','Area on the ground',0.5,150,0.5,8,{tip:'Used when you click the ground instead of an object'}),NN('smin','Smallest size',0.1,3,0.05,0.8),NN('smax','Largest size',0.1,4,0.05,1.25),CK('spin','Random turn',true),CK('align','Lean with the surface',false),NN('spacing','Keep apart by',0,20,0.1,0.8),CK('linked','Keep copies linked',false,{tip:'Linked copies share their shape and colour — but also one size'})]},
- /* ---------- Organic ---------- */
- creature:{pack:'org',n:'Creature Part Generator',nm:'Creature part',kind:'place',col:'#e8a87c',d:'Editable starting shapes for heads, bodies, tails, horns, ears, snouts, wings and legs.',how:'Pick a part, then click to place it. Stick parts together, then group them.',
-  P:[SE('part','Part',[['head','Head'],['body','Body'],['tail','Tail'],['horn','Horn'],['ear','Ear'],['snout','Snout'],['wing','Wing'],['leg','Leg']],'head'),NN('size','Size',0.1,10,0.05,1),NN('wide','Width',0.3,3,0.05,1),NN('tall','Height',0.3,3,0.05,1),NN('long','Length',0.3,3,0.05,1),NN('curl','Curl',0,1,0.05,0.4,{if:p=>['tail','horn','leg'].includes(p.part)}),NN('taper','Taper',0,1,0.05,0.4,{if:p=>p.part==='head'||p.part==='body'}),NN('belly','Belly',0,1,0.05,0.2,{if:p=>p.part==='body'}),CK('snout','Snout',false,{if:p=>p.part==='head'}),CK('eyes','Eyes',true,{if:p=>p.part==='head'||p.part==='snout'}),CO('eyeCol','Eye colour','#20202a',{if:p=>(p.part==='head'||p.part==='snout')&&p.eyes}),NN('lift','Wing lift',0,1,0.05,0.25,{if:p=>p.part==='wing'}),NN('sides','Sides (low poly)',4,16,1,8,ADV)],
-  gen:p=>MPG.creature(p)},
- limb:{pack:'org',n:'Low Poly Limb Generator',nm:'Limb',kind:'path',col:'#e8a87c',plane:'up',d:'Draw a path and a simple limb grows along it — tapering, with soft joints where the path bends.',how:'Click points from the shoulder to the hand or foot, then Enter.',
-  P:[NN('t0','Start thickness',0.02,3,0.01,0.35),NN('t1','End thickness',0.01,2,0.01,0.18),NN('taper','Taper strength',0.2,3,0.05,1),NN('bulge','Joint bulge',0,1,0.05,0.25),SE('tip','End',[['round','Rounded'],['point','Pointed'],['flat','Flat'],['paw','Paw']],'round'),NN('sides','Sides (low poly)',3,12,1,6),NN('seg','Segment length',0.1,2,0.05,0.4),CK('smooth','Smooth path',true),CK('startCap','Rounded start',true)],
-  gen:(p,s)=>MPG.limb(p,s)},
- blob:{pack:'org',n:'Organic Shape Generator',nm:'Organic shape',kind:'place',col:'#a38cf0',d:'Rounded, lumpy low-poly forms — a quick start for bodies, stones, clouds and blobs.',how:'Click to place a shape. Drag while clicking to set its size.',drag:['size',0.8,0.1,20],
-  P:[NN('size','Size',0.1,20,0.05,1),SG('detail','Detail',[[1,'Low'],[2,'Medium'],[3,'Smooth']],2),NN('lump','Lumpiness',0,1,0.05,0.35),NN('sx','Width',0.3,3,0.05,1),NN('sy','Height',0.3,3,0.05,1),NN('sz','Depth',0.3,3,0.05,1),CK('sym','Symmetrical',false),CK('flat','Flat bottom',false)],
-  gen:p=>MPG.blob(p)},
- inflate:{pack:'org',n:'Surface Inflate',kind:'op',d:'Puff out what you picked — or round it off — without adding faces, so it stays low poly.',how:'Pick an object (or some faces or points), then drag left and right on the model, or use the slider at the top. Enter applies.',
-  P:[NN('amount','Amount',-1,1,0.01,0.3),SG('mode','How',[['normals','Puff out'],['sphere','Round off']],'normals'),CK('soft','Soft edges',true,{tip:'When you picked part of a model, nearby points follow gently'})]},
- symmetry:{pack:'org',n:'Symmetry Generator',nm:'Symmetry',kind:'op',d:'Make a model symmetrical: keep one half, mirror it, and from then on editing one side updates the other.',how:'Click an object, choose the side to keep, then press Make symmetrical.',
-  P:[SG('axis','Mirror across',[[0,'Left / right'],[1,'Top / bottom'],[2,'Front / back']],0),SG('keep','Keep the',[[1,'+ side'],[0,'– side']],1),CK('live','Keep both sides in sync while editing',true)]}
 };
 const MP_IDS=Object.keys(MPT).map(k=>'mp_'+k);
 const mpKey=t=>String(t||'').startsWith('mp_')?t.slice(3):null;
 const mpIsTool=t=>!!MPT[mpKey(t)];
 const mpIsObj=s=>!!(s&&s.src&&s.src.type==='mp'&&MPT[s.src.g]);
 /* register with the tool system: search, side panel, subbar */
-Object.entries(MPT).forEach(([k,T])=>{const id='mp_'+k;ALLT.set(id,[id,T.n,T.d,'','Modpack:'+T.pack]);XTOOL_IDS.push(id);XMODES[id]=k==='inflate'?['object','vert','edge','face']:['object'];});
-Object.assign(SYN,{'Tree Generator':'forest oak pine palm bush plant nature leaves trunk','Branch':'tree limb twig wood nature','Leaf Generator':'leaves foliage plant nature','Foliage Scatter':'grass flowers plants cover ground nature spread','Grass Generator':'lawn field meadow nature','Rock Generator':'stone boulder pebble nature',
-  'Wall Generator':'house building room architecture','Roof Generator':'house building gable hip dome architecture','Window Generator':'house glass pane opening architecture','Door Generator':'house entrance opening architecture','Stair Generator':'stairs steps staircase spiral architecture','Floor Generator':'tiles slab ground building architecture',
+Object.entries(MPT).forEach(([k,T])=>{const id='mp_'+k;ALLT.set(id,[id,T.n,T.d,'','Modpack:'+T.pack]);XTOOL_IDS.push(id);XMODES[id]=['object'];});
+Object.assign(SYN,{'Tree Generator':'forest oak pine palm bush birch willow acacia plant nature leaves trunk stems preview','Branch Generator':'tree limb twig wood nature hand draw build hierarchy','Leaf Generator':'leaves foliage plant nature','Foliage Scatter':'grass flowers plants cover ground nature spread','Grass Generator':'lawn field meadow nature','Rock Generator':'stone boulder pebble nature',
   'Gear Generator':'cog wheel teeth machine mechanical','Pipe Generator':'tube plumbing machine mechanical','Bolt and Screw Generator':'nut fastener hardware mechanical','Spring Generator':'coil helix mechanical','Cylinder Array':'pistons pillars ring engine mechanical','Mechanical Connector':'rod beam piston chain join link mechanical',
   'Terrain Generator':'landscape ground hills mountain island environment','Path Generator':'road street trail walkway environment','Water Surface Generator':'lake pond sea ocean river environment','Cliff Generator':'rock wall ledge canyon environment','Scatter Tool':'distribute spread place copies forest environment',
-  'Creature Part Generator':'animal monster character head body tail horn ear wing leg organic','Low Poly Limb Generator':'arm leg tentacle organic','Organic Shape Generator':'blob cloud body organic','Surface Inflate':'puff round bulge organic sculpt','Symmetry Generator':'mirror symmetrical organic','Modpacks':'packs add-ons extensions tools collections nature architecture mechanical environment organic'});
+  'Modpacks':'packs add-ons extensions tools collections nature trees mechanical environment'});
 
 /* ---------- state ---------- */
 let mpS=Object.assign({cur:null,on:false,keep:false,seen:false},LS.get('vexel.mp',{}));
@@ -4303,7 +4262,7 @@ let mpDraft=null,mpGhost=null,mpGhostKey='',mpDrag=null,mpRot=0,mpOp=null,mpScat
 const mpGhostMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.62,depthWrite:false,roughness:.8,emissive:0x2a1a55,emissiveIntensity:.35});
 const mpGhostTop=mpGhostMat.clone();mpGhostTop.depthTest=false;mpGhostTop.opacity=.72;
 const mpLineMat=lineMat(0x8a5cff,2.5,{depthTest:false});
-function mpDefaults(k){const T=MPT[k],p={};T.P.forEach(q=>p[q.k]=q.v);p.seed=1+(Math.random()*9999|0);return Object.assign(p,clone(mpDefs[k]||{}),{seed:(mpDefs[k]&&mpDefs[k].seed)||p.seed});}
+function mpDefaults(k){const T=MPT[k],p={};T.P.forEach(q=>{if(q.t!=='hd')p[q.k]=clone(q.v);});p.seed=1+(Math.random()*9999|0);return Object.assign(p,clone(mpDefs[k]||{}),{seed:(mpDefs[k]&&mpDefs[k].seed)||p.seed});}
 const mpCur={};/* settings for the next thing each tool makes */
 function mpP(k){if(!mpCur[k])mpCur[k]=mpDefaults(k);return mpCur[k];}
 function mpRemember(k){const p=mpP(k);mpDefs[k]=clone(p);LS.set('vexel.mpDef',mpDefs);}
@@ -4311,11 +4270,14 @@ function mpRemember(k){const p=mpP(k);mpDefs[k]=clone(p);LS.set('vexel.mpDef',mp
 /* ---------- running a generator ---------- */
 function mpCtx(o,s,pos){const c={};
   if(s.follow){const par=byId(s.follow);const ps=par&&geoSrc(par);if(ps&&mpIsObj(ps)&&!ps.edited)c.limbs=mpLimbs(ps.src);else if(s.limbs)c.limbs=s.limbs;}
+  if(s.p&&isLeafObj(s.p)){const lo=byId(String(s.p.leaf).slice(4)),m=lo&&mpLeafMeshOf(lo);if(m){c.leafMesh=m;if(s.type==='mp')s.leafSnap=m;}else if(s.leafSnap)c.leafMesh=s.leafSnap;}
   if(s.g==='path'&&s.p.drape){const O=o?new THREE.Vector3(...o.pos):new THREE.Vector3(...(pos||[0,0,0])),skip=o?o.id:null,rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0),meshes=visibleMeshes().filter(m=>m.userData.id!==skip&&!(byId(m.userData.id)&&mpIsObj(geoSrc(byId(m.userData.id)))&&geoSrc(byId(m.userData.id)).src.g==='path'));
     c.drape=q=>{rc.set(new THREE.Vector3(q[0]+O.x,O.y+q[1]+60,q[2]+O.z),dn);const h=rc.intersectObjects(meshes,false)[0];return h?h.point.y-O.y:null;};}
   return c;}
-function mpLimbs(src){const p=src.p;if(src.g==='tree')return MPG.treeLimbs(p,src);if(src.g==='branch')return MPG.skeleton(p,[{pts:src.pts,ra:1}].concat((src.extra||[]).map(e=>({pts:e.pts,ra:e.ra||0.6}))));return null;}
-function mpGen(s,o,pos){const T=MPT[s.g];try{const m=T.gen(s.p,s,mpCtx(o,s,pos));if(m&&m.faces&&m.faces.length){if(T.kind==='place'&&!s.follow){let my=Infinity;m.verts.forEach(v=>{if(v[1]<my)my=v[1];});if(isFinite(my)&&Math.abs(my)>1e-6)m.verts=m.verts.map(v=>[v[0],v[1]-my,v[2]]);}return m;}}catch(e){console.error('Modpack',s.g,e);}return null;}
+function mpLimbs(src){const p=src.p;if(src.g==='tree')return MPG.treeLimbs(p);if(src.g==='branch')return MPG.limbsOf(src.nodes||MPG.legacyNodes(src));return null;}
+/* fill in settings added in newer versions so older saved objects keep working */
+function mpFill(s){const T=MPT[s.g];if(!T||!T.P||!s.p)return;if(s.g==='tree'&&s.p.leaf===undefined&&s.p.leafStyle)s.p.leaf=s.p.leafStyle==='none'?'none':s.p.leafStyle==='leaves'?'oval':'clumps';T.P.forEach(q=>{if(q.t!=='hd'&&s.p[q.k]===undefined)s.p[q.k]=clone(q.v);});}
+function mpGen(s,o,pos){const T=MPT[s.g];try{mpFill(s);const m=T.gen(s.p,s,mpCtx(o,s,pos));if(m&&m.faces&&m.faces.length){if(T.kind==='place'&&!s.follow){let my=Infinity;m.verts.forEach(v=>{if(v[1]<my)my=v[1];});if(isFinite(my)&&Math.abs(my)>1e-6)m.verts=m.verts.map(v=>[v[0],v[1]-my,v[2]]);}return m;}}catch(e){console.error('Modpack',s.g,e);}return null;}
 function mpMatFor(s){if(s.src.g!=='water')return;const k=s.src.p.mat;if(k==='flat'){delete s.mat;return;}const want=k==='ice'?'ice':'water';if(!s.mat||s.mat.p!==want){s.mat=presetMat(null,want,applyOpts());ensureRich();}}
 function mpRegen(o){const s=geoSrc(o);if(!mpIsObj(s)||s.edited)return;const m=mpGen(s.src,o);if(!m)return;s.verts=m.verts;s.faces=m.faces;s.fcol=m.fcol?m.fcol.slice():null;mpMatFor(s);rebuildFamily(o);
   objs().forEach(x=>{const xs=geoSrc(x);if(x!==o&&mpIsObj(xs)&&xs.src.follow===o.id&&!xs.edited){xs.src.limbs=null;const mm=mpGen(xs.src,x);if(mm){xs.verts=mm.verts;xs.faces=mm.faces;xs.fcol=mm.fcol||null;rebuildFamily(x);}}});}
@@ -4346,16 +4308,8 @@ function mpDrawDraft(hov){mpClearFx();if(!mpDraft)return;const g=new THREE.Group
   const c=centroidOf(pts),src={type:'mp',g:k,p:mpP(k),pts:pts.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]),closed:false};mpShowMesh(mpGen(src,null,c),mpSig(k,src.p,JSON.stringify(src.pts)),new THREE.Matrix4().makeTranslation(c[0],c[1],c[2]));}
 const centroidOf=V=>{const c=[0,0,0];V.forEach(p=>{c[0]+=p[0];c[1]+=p[1];c[2]+=p[2];});return c.map(v=>v/(V.length||1));};
 function mpFinishPath(closed){const d=mpDraft;if(!d)return;mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();if(d.pts.length<2){toast('Place at least two points');return;}const k=d.k;
-  if(d.attach){const o=byId(d.attach);if(!o)return;const s=geoSrc(o),inv=objMatrix(o).invert();s.src.extra=(s.src.extra||[]).concat([{pts:d.pts.map(q=>new THREE.Vector3(...q).applyMatrix4(inv).toArray()),ra:d.ra||0.6}]);mpRegen(o);select({id:o.id,type:'object'});xLabel='Grew a new branch';commit();toast('New branch added — its thickness follows the branch you started on','ok');return;}
-  let pts=d.pts;if(closed&&pts.length>2&&dist3(pts[0],pts[pts.length-1])<1e-6)pts=pts.slice(0,-1);const c=centroidOf(pts);if(['wall','path'].includes(k))c[1]=Math.min(...pts.map(q=>q[1]));
+  let pts=d.pts;if(closed&&pts.length>2&&dist3(pts[0],pts[pts.length-1])<1e-6)pts=pts.slice(0,-1);const c=centroidOf(pts);if(k==='path')c[1]=Math.min(...pts.map(q=>q[1]));
   const o=mpMake(k,mpP(k),{pts:pts.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]),closed:!!closed&&!!MPT[k].closable},c);mpFinish(o);}
-/* footprint of an object: its box in its own space, scaled, placed in the world */
-function mpFoot(o){const em=evalMesh(o),sc=geoSrc(o).scl||o.scl;let a=[Infinity,Infinity,Infinity],b=[-Infinity,-Infinity,-Infinity];em.verts.forEach(p=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],p[i]);b[i]=Math.max(b[i],p[i]);}});const M=objMatrix(o);
-  return {w:(b[0]-a[0])*Math.abs(sc[0]),d:(b[2]-a[2])*Math.abs(sc[2]),top:new THREE.Vector3((a[0]+b[0])/2,b[1],(a[2]+b[2])/2).applyMatrix4(M),bot:new THREE.Vector3((a[0]+b[0])/2,a[1],(a[2]+b[2])/2).applyMatrix4(M),quat:o.quat.slice()};}
-/* outline for a floor: closed drawing, closed generated wall, or a box footprint */
-function mpOutline(o){const s=geoSrc(o);if(o.kind==='shape2d'){if(!s.closed||s.pts.length<3||onSide(o))return null;const W=worldPts2D(o),c=centroidOf(W.map(v=>v.toArray()));return {poly:W.map(v=>[v.x-c[0],v.z-c[2]]),pos:c,quat:[0,0,0,1]};}
-  if(mpIsObj(s)&&s.src.g==='wall'&&s.src.closed&&!s.edited){const M=objMatrix(o),W=s.src.pts.map(q=>new THREE.Vector3(q[0],0,q[2]).applyMatrix4(M)),c=centroidOf(W.map(v=>v.toArray()));return {poly:W.map(v=>[v.x-c[0],v.z-c[2]]),pos:c,quat:[0,0,0,1]};}
-  const f=mpFoot(o);return {rect:[f.w,f.d],pos:f.bot.toArray(),quat:f.quat};}
 /* surface sampling (world space) for scatter tools */
 function mpSampleSurface(o,count,opts){opts=opts||{};const em=evalMesh(o),M=objMatrix(o),NM=new THREE.Matrix3().getNormalMatrix(M),r=MPG.rng(opts.seed|0),tris=[],cosMax=Math.cos((opts.slope==null?90:opts.slope)*Math.PI/180)-1e-6;let A=0;
   em.faces.forEach(f=>{for(let i=1;i<f.length-1;i++){const a=new THREE.Vector3(...em.verts[f[0]]).applyMatrix4(M),b=new THREE.Vector3(...em.verts[f[i]]).applyMatrix4(M),c=new THREE.Vector3(...em.verts[f[i+1]]).applyMatrix4(M),n=b.clone().sub(a).cross(c.clone().sub(a));const ar=n.length()/2;if(ar<1e-8)continue;n.normalize();if(n.y<cosMax)continue;A+=ar;tris.push({a,b,c,n,acc:A});}});
@@ -4371,70 +4325,41 @@ function mpLocalSamples(s){return (s.samples||[]).map(q=>({p:q.slice(0,3),n:q.sl
 function mpFoliageSamples(o,p){const r=mpSampleSurface(o,null,{density:p.density,slope:p.slope,seed:p.seed,max:1500});return r.pts;}
 function mpPackSamples(S,c){return S.map(q=>[+(q.p.x-c[0]).toFixed(3),+(q.p.y-c[1]).toFixed(3),+(q.p.z-c[2]).toFixed(3),+q.n.x.toFixed(3),+q.n.y.toFixed(3),+q.n.z.toFixed(3)]);}
 
-/* ---------- face tools: windows and doors ---------- */
-function mpFaceAt(ev){const h=pick(ev,'face');if(!h||h.kind!=='mesh')return null;const o=byId(h.id),s=geoSrc(o),em=evalMesh(o),f=em.faces[h.face];if(!f)return null;const M=objMatrix(o),NM=new THREE.Matrix3().getNormalMatrix(M);
-  const nl=V3a.norm(newell(em.verts,f)),n=new THREE.Vector3(...nl).applyMatrix3(NM).normalize(),W=f.map(i=>new THREE.Vector3(...em.verts[i]).applyMatrix4(M));let ymin=Infinity;W.forEach(v=>ymin=Math.min(ymin,v.y));const c=new THREE.Vector3();W.forEach(v=>c.add(v));c.multiplyScalar(1/W.length);
-  return {o,s,n,point:h.point.clone(),center:c,ymin};}
-function mpWallThick(o,point,n){const v=views.get(o.id);if(!v||!v.mesh)return 0.3;const rc=new THREE.Raycaster(point.clone().addScaledVector(n,-0.002),n.clone().negate(),0,50);const h=rc.intersectObject(v.mesh,false)[0];return h?Math.max(0.02,h.distance):0.3;}
-function mpFacePose(k,F,p){const Z=F.n.clone();let Y=new THREE.Vector3(0,1,0).addScaledVector(Z,-Z.y);if(Y.lengthSq()<1e-4)Y=new THREE.Vector3(0,0,-1).addScaledVector(Z,-Z.z);Y.normalize();const X=new THREE.Vector3().crossVectors(Y,Z).normalize();
-  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));let at=(p.center?F.center:F.point).clone();const vertical=Math.abs(Z.y)<0.5;
-  if(k==='door'&&vertical){at.y=F.ymin;}const thick=p.cut?mpWallThick(F.o,F.point,Z):0;const into=p.cut?Math.min(thick,3)/2:-(p.depth/2-0.02);at.addScaledVector(Z,-into);return {pos:at,quat:q,thick,vertical};}
-async function mpCutOpening(o,M,w,h,d){if(mpCutBusy)return false;mpCutBusy=true;try{const C=await loadCSG();if(!P||!byId(o.id))return false;const ev=new C.Evaluator();ev.useGroups=false;ev.attributes=['position','normal'];
-    const A=new C.Brush(polyToGeom(evalMesh(o),objMatrix(o)));A.updateMatrixWorld();const B=new C.Brush(polyToGeom(MPG.box(w,h,d),M));B.updateMatrixWorld();const res=ev.evaluate(A,B,C.SUBTRACTION);
-    const pc=geomToPoly(res.geometry);if(!pc.faces.length)return false;if(o.link)unlinkObj(o);const s=geoSrc(o),inv=objMatrix(o).invert(),v=new THREE.Vector3();s.verts=pc.verts.map(p=>v.set(p[0],p[1],p[2]).applyMatrix4(inv).toArray().map(x=>+x.toFixed(5)));s.faces=pc.faces;s.fcol=null;s.edited=true;delete o.mirror;rebuildFamily(o);return true;}
-  catch(e){console.error(e);toast('Couldn’t cut the opening — check your internet connection');return false;}finally{mpCutBusy=false;}}
-async function mpPlaceOnFace(k,F,ev){const p=clone(mpP(k));let pos,quat,thick=0,vert=true;
-  if(F){const pose=mpFacePose(k,F,p);pos=pose.pos.toArray();quat=pose.quat.toArray();thick=pose.thick;vert=pose.vertical;}
-  else{if(k==='window')return toast('Click a wall to add a window');const h=mpPlaceHit(ev);if(!h)return;const yaw=Math.atan2(camA().position.x-h.p.x,camA().position.z-h.p.z);pos=h.p.toArray();quat=mpYaw(Math.round(yaw/(Math.PI/2))*(Math.PI/2)).toArray();p.cut=false;}
-  const o=mpMake(k,p,null,pos,quat);if(!o)return;const wall=F&&F.o;
-  if(F&&p.cut&&vert&&wall&&wall.id!==o.id){const ft=p.frame||0.1,w=p.w+2*ft,h=k==='door'?p.h+ft:(p.style==='round'?p.w:p.h)+2*ft,cy=k==='door'?h/2-0.02:0;const M=new THREE.Matrix4().compose(new THREE.Vector3(...pos),new THREE.Quaternion(...quat),new THREE.Vector3(1,1,1)).multiply(new THREE.Matrix4().makeTranslation(0,cy,0));
-    toast('Cutting the opening…');const ok=await mpCutOpening(wall,M,w*0.999,h*0.999,Math.min(thick,3)+0.08);if(!P||!byId(o.id))return;if(ok)toast(`${o.name} added and the wall is open behind it`,'ok');}
-  mpFinish(o,'Added '+o.name);}
-
 /* ---------- interaction ---------- */
-function mpDown(ev){if(mpOp&&mpOp.type==='inflate'&&ev.button===0&&tool==='mp_inflate'){ctlA().enabled=false;mpDrag={kind:'inflate',sx:ev.clientX,a0:mpP('inflate').amount};gesture={kind:'mp'};return true;}
-  const k=mpKey(tool);if(!k||ev.button!==0)return false;const T=MPT[k];
+function mpDown(ev){const k=mpKey(tool);if(!k||ev.button!==0)return false;const T=MPT[k];
+  if(T.kind==='build')return bgDown(ev);
   if(T.kind==='place'){const h=mpPlaceHit(ev);if(!h)return true;ctlA().enabled=false;gesture={kind:'mp'};
     if(k==='leaf'&&h.o){const s=geoSrc(h.o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited){mpDrag={kind:'follow',o:h.o};return true;}}
     mpDrag={kind:'place',k,anchor:h.p.clone(),sx:ev.clientX,sy:ev.clientY,val:null};return true;}
   if(T.kind==='path'){const q=mpPathPoint(ev,k);if(!q)return true;ctlA().enabled=false;gesture={kind:'none'};
-    if(!mpDraft){mpDraft={k,pts:[],plane:mpS['plane_'+k]||T.plane};if(k==='branch'&&q.o){const s=geoSrc(q.o);if(mpIsObj(s)&&['branch','tree'].includes(s.src.g)&&!s.edited){mpDraft.attach=q.o.id;mpDraft.ra=mpAttachRatio(q.o,q.p);}}}
+    if(!mpDraft)mpDraft={k,pts:[],plane:mpS['plane_'+k]||T.plane};
     const L=mpDraft.pts;if(L.length>=2){const s1=scr(new THREE.Vector3(...L[L.length-1])),s0=scr(new THREE.Vector3(...L[0]));if(Math.hypot(s1.x-ev.clientX,s1.y-ev.clientY)<9){mpFinishPath(false);return true;}if(T.closable&&L.length>=3&&Math.hypot(s0.x-ev.clientX,s0.y-ev.clientY)<10){mpFinishPath(true);return true;}}
     L.push(q.p.toArray());mpDrawDraft();renderSubbar();updateHint();return true;}
-  if(T.kind==='face'){ctlA().enabled=false;gesture={kind:'none'};mpPlaceOnFace(k,mpFaceAt(ev),ev);return true;}
-  if(T.kind==='target'){const h=mpPlaceHit(ev);if(!h)return true;ctlA().enabled=false;gesture={kind:'mp'};mpDrag={kind:'target',k,o:h.o,anchor:h.p.clone(),sx:ev.clientX,sy:ev.clientY};return true;}
   if(T.kind==='surface'){const h=mpPlaceHit(ev);ctlA().enabled=false;gesture={kind:'none'};if(!h||!h.o){toast('Click a surface — terrain, a floor, a hill');return true;}mpFoliage(h.o);return true;}
   if(T.kind==='scatter'){const hp=pick(ev,'object');ctlA().enabled=false;gesture={kind:'none'};
     if(mpScat.mode==='pick'){if(!hp)return true;const id=hp.id;mpScat.items=mpScat.items.includes(id)?mpScat.items.filter(x=>x!==id):mpScat.items.concat([id]);mpScatSel();renderSubbar();renderSide();return true;}
     mpScatterAt(ev);return true;}
   if(T.kind==='pair'){const hp=pick(ev,'object');ctlA().enabled=false;gesture={kind:'none'};if(!hp){mpPair=null;select(null);renderSubbar();return true;}const o=byId(hp.id);if(!mpPair||mpPair===o.id){mpPair=o.id;select({id:o.id,type:'object'});renderSubbar();toast('Now click the object to connect it to');return true;}const a=byId(mpPair);mpPair=null;mpConnect(a,o);return true;}
-  if(T.kind==='op'){const hp=pick(ev,k==='inflate'?selMode:'object');ctlA().enabled=false;gesture={kind:'none'};if(!hp){select(null);mpOpEnd(false);return true;}const ns=selFromHit(hp,k==='inflate'?selMode:'object');if(ev.shiftKey&&ns.type!=='object')select(toggleEl(ns));else select(ns.type==='object'?(groupSel(ns.id)&&false||ns):ns);mpOpStart();return true;}
   return false;}
-function mpAttachRatio(o,wp){const s=geoSrc(o),L=mpLimbs(s.src);if(!L)return 0.6;const lp=wp.clone().applyMatrix4(objMatrix(o).invert()).toArray();let best=Infinity,r=0.2;L.forEach(l=>{for(let i=0;i<l.pts.length;i++){const d=dist3(l.pts[i],lp);if(d<best){best=d;const u=i/Math.max(1,l.pts.length-1);r=l.r1+(l.r0-l.r1)*Math.pow(1-u,s.src.p.taper||1);}}});const t0=s.src.g==='tree'?(s.src.p.trunk||0.35):(s.src.p.t0||0.3);return clamp(r*0.85/t0,0.05,1);}
 function mpMove(ev){mpLastEv=ev;
-  if(mpDrag&&gesture&&gesture.kind==='mp'){if(mpDrag.kind==='inflate'){const T=MPT.inflate,p=mpP('inflate');p.amount=clamp(+(mpDrag.a0+(ev.clientX-mpDrag.sx)/250).toFixed(2),-1,1);mpOpPreview();renderSubbar();return true;}
+  if(mpDrag&&gesture&&gesture.kind==='mp'){if(mpDrag.kind==='bg'){bgDrawMove(ev);return true;}
     if(mpDrag.kind==='place'){const T=MPT[mpDrag.k];if(!T.drag)return true;if(Math.hypot(ev.clientX-mpDrag.sx,ev.clientY-mpDrag.sy)<6)return true;setRay(ev);const q=rayPlane(mpDrag.anchor,new THREE.Vector3(0,1,0));if(!q)return true;const [key,f,mn,mx,also]=T.drag;mpDrag.val=clamp(+(q.distanceTo(mpDrag.anchor)*f).toFixed(2),mn,mx);const p=Object.assign({},mpP(mpDrag.k),{[key]:mpDrag.val});(also||[]).forEach(a=>p[a]=mpDrag.val);mpGhostPlace(mpDrag.k,p,mpDrag.anchor);return true;}
-    if(mpDrag.kind==='target'&&!mpDrag.o&&mpDrag.k==='floor'){setRay(ev);const q=rayPlane(mpDrag.anchor,new THREE.Vector3(0,1,0));if(!q||Math.hypot(ev.clientX-mpDrag.sx,ev.clientY-mpDrag.sy)<6)return true;const st=snapOn?snapStep():0;q.x=snapv(q.x,st);q.z=snapv(q.z,st);mpDrag.rect=[Math.max(st||0.1,Math.abs(q.x-mpDrag.anchor.x)),Math.max(st||0.1,Math.abs(q.z-mpDrag.anchor.z))];mpDrag.mid=new THREE.Vector3((q.x+mpDrag.anchor.x)/2,mpDrag.anchor.y,(q.z+mpDrag.anchor.z)/2);const p=Object.assign({},mpP('floor'),{w:mpDrag.rect[0],d:mpDrag.rect[1]});mpShowMesh(MPG.floor(p,{}),'fr'+mpDrag.rect,new THREE.Matrix4().makeTranslation(mpDrag.mid.x,mpDrag.mid.y,mpDrag.mid.z));return true;}
     return true;}
-  const k=mpKey(tool);if(!k&&!mpOp)return false;if(ev.target!==canvas||ev.buttons)return false;if(!k)return false;
+  const k=mpKey(tool);if(!k)return false;if(ev.target!==canvas||ev.buttons)return false;
   if(mpMove.r)return true;mpMove.r=requestAnimationFrame(()=>{mpMove.r=0;if(mpKey(tool)===k)mpHover(k,ev);});return true;}
 function mpGhostPlace(k,p,at){const m=mpGen({type:'mp',g:k,p},null,at.toArray());const M=new THREE.Matrix4().compose(at,mpYaw(mpRot),new THREE.Vector3(1,1,1));mpShowMesh(m,mpSig(k,p),M);}
 function mpHover(k,ev){const T=MPT[k];
-  if(T.kind==='place'){const h=mpPlaceHit(ev);if(!h){mpClearGhost();return;}if(k==='leaf'&&h.o){const s=geoSrc(h.o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited){const src={type:'mp',g:'leaf',p:mpP('leaf'),follow:h.o.id};mpShowMesh(mpGen(src,null),'lf'+h.o.id+JSON.stringify(src.p),objMatrix(h.o));return;}}mpGhostPlace(k,mpP(k),h.p);return;}
+  if(T.kind==='build'){bgHover(ev);return;}
+  if(T.kind==='place'){if(mpPend&&mpPend.k===k)return;const h=mpPlaceHit(ev);if(!h){mpClearGhost();return;}if(k==='leaf'&&h.o){const s=geoSrc(h.o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited){const src={type:'mp',g:'leaf',p:mpP('leaf'),follow:h.o.id};mpShowMesh(mpGen(src,null),'lf'+h.o.id+JSON.stringify(src.p),objMatrix(h.o));return;}}mpGhostPlace(k,mpP(k),h.p);return;}
   if(T.kind==='path'){if(!mpDraft){const q=mpPathPoint(ev,k);mpClearGhost();mpClearFx();if(q){const g=new THREE.Group();g.add(ptsOverlay(q.p.toArray(),0x8a5cff,12,false));fxGroup.add(g);mpFx=g;}return;}const q=mpPathPoint(ev,k);mpDrawDraft(q?q.p.toArray():null);return;}
-  if(T.kind==='face'){const F=mpFaceAt(ev);const p=mpP(k);if(!F){if(k==='door'){const h=mpPlaceHit(ev);if(h){mpGhostPlace('door',p,h.p);return;}}mpClearGhost();return;}const pose=mpFacePose(k,F,p);mpShowMesh(mpGen({type:'mp',g:k,p},null),mpSig(k,p),new THREE.Matrix4().compose(pose.pos,pose.quat,new THREE.Vector3(1,1,1)),true);return;}
-  if(T.kind==='target'){const h=mpPlaceHit(ev);if(!h){mpClearGhost();return;}const pl=mpTargetPlan(k,h);mpShowMesh(mpGen(pl.src,null,pl.pos),mpSig(k,pl.src.p,JSON.stringify(pl.src.poly||'')),new THREE.Matrix4().compose(new THREE.Vector3(...pl.pos),new THREE.Quaternion(...pl.quat),new THREE.Vector3(1,1,1)));return;}
-  if(T.kind==='surface'){const h=mpPlaceHit(ev);if(!h||!h.o){mpClearGhost();return;}const p=mpP(k),key='fs'+h.o.id+JSON.stringify(p);if(mpGhostKey===key)return;const S=mpFoliageSamples(h.o,p),c=[0,0,0];const m=MPG.scatterItems(p,S.map(q=>({p:q.p.toArray(),n:q.n.toArray()})));mpShowMesh(m,key,new THREE.Matrix4());return;}
+  if(T.kind==='surface'){const h=mpPlaceHit(ev);if(!h||!h.o){mpClearGhost();return;}const p=mpP(k),key='fs'+h.o.id+JSON.stringify(p);if(mpGhostKey===key)return;const S=mpFoliageSamples(h.o,p);const m=MPG.scatterItems(p,S.map(q=>({p:q.p.toArray(),n:q.n.toArray()})));mpShowMesh(m,key,new THREE.Matrix4());return;}
   if(T.kind==='scatter'&&mpScat.mode==='place'){mpScatPreview(ev);return;}}
-function mpTargetPlan(k,h){const p=clone(mpP(k));
-  if(k==='roof'){if(h.o&&h.o.kind==='mesh'){const f=mpFoot(h.o);p.w=+f.w.toFixed(2);p.d=+f.d.toFixed(2);p.fillCol=geoSrc(h.o).color;return {src:{type:'mp',g:'roof',p},pos:f.top.toArray(),quat:f.quat,on:h.o.id};}return {src:{type:'mp',g:'roof',p},pos:h.p.toArray(),quat:mpYaw(mpRot).toArray()};}
-  if(k==='floor'){if(h.o){const ol=mpOutline(h.o);if(ol){if(ol.poly)return {src:{type:'mp',g:'floor',p,poly:ol.poly},pos:ol.pos,quat:ol.quat,on:h.o.id};p.w=+ol.rect[0].toFixed(2);p.d=+ol.rect[1].toFixed(2);return {src:{type:'mp',g:'floor',p},pos:ol.pos,quat:ol.quat,on:h.o.id};}}return {src:{type:'mp',g:'floor',p},pos:h.p.toArray(),quat:mpYaw(mpRot).toArray()};}}
 function mpUp(ev){if(!mpDrag)return false;const d=mpDrag;mpDrag=null;if(gesture&&gesture.kind==='mp'){gesture=null;ctlA().enabled=true;}
-  if(d.kind==='inflate'){return true;}
+  if(d.kind==='bg'){bgDrawEnd(ev);return true;}
   if(d.kind==='follow'){mpLeavesOn(d.o);return true;}
-  if(d.kind==='place'){const T=MPT[d.k],p=clone(mpP(d.k));if(d.val!=null&&T.drag){p[T.drag[0]]=d.val;(T.drag[4]||[]).forEach(a=>p[a]=d.val);}const o=mpMake(d.k,p,null,d.anchor.toArray(),mpYaw(mpRot).toArray());if(!o)return toast('That didn’t make a shape — try other settings'),true;mpCur[d.k].seed=1+(Math.random()*9999|0);mpFinish(o);return true;}
-  if(d.kind==='target'){if(d.rect){const p=Object.assign(clone(mpP('floor')),{w:d.rect[0],d:d.rect[1]});mpFinish(mpMake('floor',p,null,d.mid.toArray(),[0,0,0,1]));return true;}
-    const pl=mpTargetPlan(d.k,{p:d.anchor,o:d.o});const o=mpMake(d.k,pl.src.p,pl.src.poly?{poly:pl.src.poly}:null,pl.pos,pl.quat);if(o&&pl.on){const t=byId(pl.on);if(t&&t.group&&d.k==='roof')o.group=t.group;}mpFinish(o);return true;}
+  if(d.kind==='place'){const T=MPT[d.k],p=d.k==='tree'?mpP('tree'):clone(mpP(d.k));if(d.val!=null&&T.drag){p[T.drag[0]]=d.val;(T.drag[4]||[]).forEach(a=>p[a]=d.val);}
+    if(d.k==='tree'){const first=!mpPend;mpPend={k:'tree',pos:d.anchor.toArray(),quat:mpYaw(mpRot).toArray()};mpClearGhost();mpPendShow();renderSubbar();renderSide();updateHint();if(first)toast('This is a preview — change the settings, then press Create tree (Enter)');return true;}
+    const o=mpMake(d.k,p,null,d.anchor.toArray(),mpYaw(mpRot).toArray());if(!o)return toast('That didn’t make a shape — try other settings'),true;mpCur[d.k].seed=1+(Math.random()*9999|0);mpFinish(o);return true;}
   return true;}
 function mpLeavesOn(par){const p=clone(mpP('leaf')),o=mpMake('leaf',p,{follow:par.id},par.pos.slice(),par.quat.slice());if(!o)return;o.scl=(geoSrc(par).scl||par.scl).slice();buildView(o);
   const g={id:uid(),name:nextGroupName(par.name.replace(/ \d+$/,'')),parent:par.group||null,closed:true};P.groups=(P.groups||[]).concat([g]);par.group=g.id;o.group=g.id;o.name=nextName(par.name.replace(/ \d+$/,'')+' leaves');
@@ -4463,136 +4388,114 @@ function mpScatterAt(ev){const pl=mpScatterPlan(ev);if(!pl)return toast('Pick th
     const c=placeCopy(o,smp.p.clone().add(new THREE.Vector3(0,base*k,0)).toArray(),ps.q.clone().multiply(new THREE.Quaternion(...o.quat)).toArray(),!!p.linked,o.name.replace(/ \d+$/,''));if(!p.linked){c.scl=(geoSrc(o).scl||o.scl).map(x=>+(x*k).toFixed(3));if(c.link)c.link=null;buildView(c);}made.push(c);});
   const g={id:uid(),name:nextGroupName('Scatter'),parent:null,closed:true};P.groups=(P.groups||[]).concat([g]);made.forEach(c=>c.group=g.id);mpClearGhost();mpCur.scatter.seed=1+(Math.random()*9999|0);markVox();xLabel=`Scattered ${made.length} copies`;commit();
   select(groupSel(made[0].id)||{id:made[0].id,type:'object'});toast(`Scattered ${made.length} ${plural(made.length,'copy','copies')} — grouped as ${g.name}. Click again for more.`,'ok');}
-/* ---------- operations: inflate and symmetry ---------- */
-function mpOpStart(){const k=mpKey(tool);if(k!=='inflate'&&k!=='symmetry')return;mpOpEnd(false,true);if(!sel)return renderSubbar();const o=byId(sel.id);if(!o||o.kind!=='mesh'){renderSubbar();return toast('Pick a 3D object');}const s=geoSrc(o);
-  if(k==='inflate'){let idx=null;if(sel.type==='face'){idx=new Set();sel.faces.forEach(fi=>(s.faces[fi]||[]).forEach(i=>idx.add(i)));}else if(sel.type==='edge'){idx=new Set();sel.edges.forEach(e=>e.forEach(i=>idx.add(i)));}else if(sel.type==='vert'){idx=new Set(sel.verts);}
-    mpOp={type:'inflate',id:o.id,orig:s.verts.map(p=>p.slice()),idx,N:vertNormals(s)};mpOpPreview();}
-  else{mpOp={type:'sym',id:o.id};mpSymPreview();}renderSubbar();renderSide();updateHint();}
-function mpOpPreview(){if(!mpOp||mpOp.type!=='inflate')return;const o=byId(mpOp.id);if(!o)return mpOpEnd(false);const s=geoSrc(o),p=mpP('inflate'),V=mpOp.orig,n=V.length;let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];V.forEach(q=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],q[i]);mx[i]=Math.max(mx[i],q[i]);}});
-  const size=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1,sel0=mpOp.idx,W=new Float32Array(n);if(!sel0)W.fill(1);else{sel0.forEach(i=>W[i]=1);if(p.soft){const R=size*0.25,ids=[...sel0];for(let i=0;i<n;i++){if(W[i])continue;let d=Infinity;for(const j of ids){const dd=dist3(V[i],V[j]);if(dd<d)d=dd;}if(d<R){const t=1-d/R;W[i]=t*t*(3-2*t);}}}}
-  let c=[0,0,0],cn=0;for(let i=0;i<n;i++)if(W[i]>=1){c[0]+=V[i][0];c[1]+=V[i][1];c[2]+=V[i][2];cn++;}c=c.map(v=>v/(cn||1));let R=0;for(let i=0;i<n;i++)if(W[i]>=1)R+=dist3(V[i],c);R/=cn||1;const amt=p.amount;
-  s.verts=V.map((q,i)=>{if(!W[i])return q.slice();if(p.mode==='sphere'){const d=V3a.sub(q,c),l=Math.hypot(...d)||1,tg=V3a.add(c,V3a.mul(d,(R*(1+Math.max(0,amt)*0.6))/l));return q.map((v,k)=>v+(tg[k]-v)*Math.min(1,Math.abs(amt))*Math.sign(amt||1)*W[i]);}
-    const N=mpOp.N;return [q[0]+N[i*3]*amt*size*0.25*W[i],q[1]+N[i*3+1]*amt*size*0.25*W[i],q[2]+N[i*3+2]*amt*size*0.25*W[i]];});rebuildFamily(o);}
-function mpSymPreview(){mpClearFx();if(!mpOp||mpOp.type!=='sym')return;const o=byId(mpOp.id);if(!o)return;const p=mpP('symmetry'),k=+p.axis,em=evalMesh(o);let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];em.verts.forEach(q=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],q[i]);mx[i]=Math.max(mx[i],q[i]);}});
-  const c=mn.map((v,i)=>(v+mx[i])/2),e=mx.map((v,i)=>(v-mn[i])/2*1.15+0.05),q=[0,1,2].filter(i=>i!==k),corner=(a,b)=>{const v=c.slice();v[k]=c[k];v[q[0]]=c[q[0]]+a*e[q[0]];v[q[1]]=c[q[1]]+b*e[q[1]];return v;};
-  const quad=[corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)],g=new THREE.Group(),geo=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([...quad[0],...quad[1],...quad[2],...quad[0],...quad[2],...quad[3]],3));
-  const pl=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x8a5cff,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));const ln=fatLines([...quad[0],...quad[1],...quad[1],...quad[2],...quad[2],...quad[3],...quad[3],...quad[0]],lineMat(0xa78bfa,2,{depthTest:false}));
-  const arrow=c.slice();arrow[k]+=(+p.keep?1:-1)*e[k]*0.8;const ar=ptsOverlay([...arrow],0x22c55e,14,false);g.add(pl,ln,ar);g.matrixAutoUpdate=false;g.matrix.copy(objMatrix(o));fxGroup.add(g);mpFx=g;}
-function mpOpEnd(apply,quiet){const op=mpOp;if(!op){if(!quiet)mpClearFx();return;}mpOp=null;mpClearFx();const o=byId(op.id);
-  if(op.type==='inflate'&&o){const s=geoSrc(o);if(apply){markEd(o);xLabel='Inflated '+o.name;commit();toast('Inflated — still the same number of faces','ok');}else{s.verts=op.orig;rebuildFamily(o);}}
-  if(op.type==='sym'&&o&&apply)mpSymApply(o);
-  if(!quiet){renderSubbar();renderSide();updateHint();}}
-function mpSymApply(o){const p=mpP('symmetry'),k=+p.axis,s=geoSrc(o);if(o.link)unlinkObj(o);const em=evalMesh(o);let mn=Infinity,mx=-Infinity;em.verts.forEach(q=>{mn=Math.min(mn,q[k]);mx=Math.max(mx,q[k]);});const c=(mn+mx)/2;
-  const shift=[0,0,0];shift[k]=c;const ws=new THREE.Vector3(...shift).multiply(new THREE.Vector3(...(s.scl||o.scl))).applyQuaternion(new THREE.Quaternion(...o.quat));o.pos=[o.pos[0]+ws.x,o.pos[1]+ws.y,o.pos[2]+ws.z];
-  const m=MPG.clipMesh({verts:em.verts.map(q=>{const v=q.slice();v[k]-=c;return v;}),faces:em.faces,fcol:em.fcol},k,!!+p.keep);if(!m.faces.length)return toast('Nothing left on that side');
-  s.verts=m.verts;s.faces=m.faces;s.fcol=m.fcol;s.edited=true;o.mirror={x:k===0,y:k===1,z:k===2,w:false};buildView(o);refreshSel();
-  if(p.live){xLabel='Made '+o.name+' symmetrical';commit();toast('Symmetrical — edit either side and the other follows. Apply the mirror in its panel when you’re done.','ok');}else{applyMirror(o);}renderSide();}
-
 /* ---------- keys, wheel, enter / leave ---------- */
 function mpKeyDown(e,k,mod){
+  if(bg&&mpKey(tool)==='branch'&&bgKey(e,k,mod))return true;
+  if(mpPend){if(k==='enter'){e.preventDefault();mpPendCreate();return true;}if(k==='escape'){mpPendCancel();return true;}}
   if(mpDraft){if(k==='enter'){e.preventDefault();mpFinishPath(false);return true;}if(k==='escape'){mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();return true;}if(k==='backspace'||k==='delete'||(mod&&k==='z')){e.preventDefault();mpDraft.pts.pop();if(!mpDraft.pts.length)mpDraft=null;mpDrawDraft();renderSubbar();return true;}}
-  if(mpOp){if(k==='enter'){e.preventDefault();mpOpEnd(true);return true;}if(k==='escape'||(mod&&k==='z')){e.preventDefault();mpOpEnd(false);return true;}}
   if(mpPair&&k==='escape'){mpPair=null;select(null);renderSubbar();return true;}
   if(mod)return false;
   if(k==='q'){mpShowBrowser();return true;}
-  const t=mpKey(tool);if(t&&(k==='['||k===']')&&['place','target'].includes(MPT[t].kind)){mpRot+=(k===']'?1:-1)*Math.PI/12;if(mpLastEv)mpHover(t,mpLastEv);toast('Turned to '+Math.round(((mpRot*180/Math.PI)%360+360)%360)+'°');return true;}
+  const t=mpKey(tool);if(t&&(k==='['||k===']')&&MPT[t].kind==='place'){mpRot+=(k===']'?1:-1)*Math.PI/12;if(mpPend){mpPend.quat=mpYaw(mpRot).toArray();mpPendShow();}else if(mpLastEv)mpHover(t,mpLastEv);toast('Turned to '+Math.round(((mpRot*180/Math.PI)%360+360)%360)+'°');return true;}
   return false;}
 function mpWheel(e){return false;}
-function mpLeave(next){if(mpDraft&&next!==tool){if(mpDraft.pts.length>=2&&!mpDraft.attach)mpFinishPath(false);else{mpDraft=null;}}mpClearFx();mpClearGhost();mpDrag=null;mpPair=null;if(mpOp)mpOpEnd(false,true);}
+function mpLeave(next){if(mpDraft&&next!==tool){if(mpDraft.pts.length>=2)mpFinishPath(false);else{mpDraft=null;}}if(mpPend)mpPendCancel(true);if(bg&&next!==tool)bgLeave();mpClearFx();mpClearGhost();mpDrag=null;mpPair=null;}
 function mpEnter(t){const k=mpKey(t);if(!k){mpRenderDock();return;}const T=MPT[k];if(mpS.cur!==T.pack||!mpS.on){mpS.cur=T.pack;mpS.on=true;mpSave();}
   if(k==='scatter'){const ids=selIds().filter(id=>byId(id)&&byId(id).kind==='mesh');mpScat={items:ids,mode:ids.length?'place':'pick'};}
-  if(k==='inflate'||k==='symmetry')setTimeout(()=>{if(mpKey(tool)===k&&sel)mpOpStart();},0);
+  if(k==='branch'){const go=mpBgOpen;mpBgOpen=null;setTimeout(()=>{if(mpKey(tool)!=='branch')return;bgStart(go?byId(go.id):null,go&&go.stage);},0);}
   mpRenderDock();updateHint();}
-function mpHint(){const k=mpKey(tool),T=MPT[k];if(!T)return '';if(mpOp)return mpOp.type==='inflate'?'Drag left and right on the model to puff it out or pull it in · Enter applies · Esc cancels':'The green dot shows the side you keep · Press Make symmetrical at the top · Esc cancels';
-  if(T.kind==='path')return mpDraft?(mpDraft.attach?'Growing a new limb from the branch · Click to add points · Enter to finish · Backspace removes a point':'Click to add points · Enter or click the last point to finish'+(T.closable?' · Click the first point to close the loop':'')+' · Backspace removes a point'):T.how;
-  if(T.kind==='place')return T.how+(T.drag?'':'')+' · [ ] turns it before you click';
+function mpHint(){const k=mpKey(tool),T=MPT[k];if(!T)return '';
+  if(T.kind==='build')return bgHint();
+  if(mpPend)return 'Previewing — change any setting on the right · New random look tries another shape · Enter creates it · Esc cancels · Click elsewhere to move it';
+  if(T.kind==='path')return mpDraft?'Click to add points · Enter or click the last point to finish'+(T.closable?' · Click the first point to close the loop':'')+' · Backspace removes a point':T.how;
+  if(T.kind==='place')return T.how+' · [ ] turns it before you click';
   if(T.kind==='scatter')return mpScat.mode==='pick'?'Click the objects you want to scatter, then press “Scatter them” at the top':'Hover a surface to preview · Click to scatter · Click the ground to scatter in a circle';
   if(T.kind==='pair')return mpPair?'Now click the second object':'Click the first object, then the second';
   return T.how;}
-
 /* ---------- top bar while a Modpack tool is active ---------- */
 function mpSubbarHtml(){const k=mpKey(tool),T=MPT[k],pk=MP_PK[T.pack];let h=`<span class="mpchip" style="--pc:${pk.c}">${ICON(IC[pk.ic])}${esc(pk.n)}</span><span class="lbl"><b style="color:var(--ink)">${esc(T.nm||T.n)}</b></span><span class="tsep2"></span>`;
-  if(T.kind==='path'){const pl=(mpDraft&&mpDraft.plane)||mpS['plane_'+k]||T.plane;if(k!=='wall'&&k!=='path')h+=`<div class="seg" id="mpPlane" data-tip="Drawing surface|Upright: draw up and down, facing you. Flat: draw along the ground."><button data-pl="up" class="${pl==='up'?'on':''}">Upright</button><button data-pl="flat" class="${pl==='flat'?'on':''}">Flat</button></div><span class="tsep2"></span>`;
-    const n=mpDraft?mpDraft.pts.length:0;h+=n?`<span class="lbl"><b style="color:var(--ink)">${n}</b> ${plural(n,'point')}</span><button class="btn sm primary" id="mpFin" ${n<2?'disabled':''}>Finish</button>${T.closable&&n>2&&!mpDraft.attach?'<button class="btn sm" id="mpClose">Close loop</button>':''}<button class="btn sm ghost" id="mpUndoPt">Undo point</button><button class="btn sm ghost" id="mpCancel">Cancel</button>`:`<span class="lbl">${k==='branch'?'Click to start — on a branch to grow a new limb':'Click to place the first point'}</span>`;return h;}
-  if(T.kind==='op'){if(k==='inflate'){const p=mpP('inflate');return h+(mpOp?`<span class="lbl">Amount</span><input type="range" id="mpInfA" min="-1" max="1" step="0.01" value="${p.amount}" style="width:110px"><b style="min-width:34px;font-variant-numeric:tabular-nums">${fmt(p.amount)}</b><div class="seg" id="mpInfM"><button data-im="normals" class="${p.mode==='normals'?'on':''}">Puff out</button><button data-im="sphere" class="${p.mode==='sphere'?'on':''}">Round off</button></div><span class="tsep2"></span><button class="btn sm primary" id="mpOpOk">Apply</button><button class="btn sm ghost" id="mpOpNo">Cancel</button>`:'<span class="lbl">Click an object — or press 2–4 and pick points, edges or faces</span>');}
-    const p=mpP('symmetry');return h+(mpOp?`<div class="seg" id="mpSymAx">${[[0,'X'],[1,'Y'],[2,'Z']].map(([a,n])=>`<button data-ax="${a}" class="${+p.axis===a?'on':''}">${n}</button>`).join('')}</div><div class="seg" id="mpSymK"><button data-kp="1" class="${+p.keep?'on':''}">Keep +</button><button data-kp="0" class="${+p.keep?'':'on'}">Keep –</button></div><span class="tsep2"></span><button class="btn sm primary" id="mpOpOk">Make symmetrical</button><button class="btn sm ghost" id="mpOpNo">Cancel</button>`:'<span class="lbl">Click the object to make symmetrical</span>');}
+  if(T.kind==='build')return `<span class="mpchip" style="--pc:${pk.c}">${ICON(IC.mp_branch)}Branch Generator</span><span class="tsep2"></span>`+bgSubbarHtml();
+  if(mpPend&&mpPend.k===k)return h+`<span class="lbl">Preview — not created yet</span><button class="btn sm" id="mpPendNew">${ICON(IC.sparkle)}New random look</button><button class="btn sm ghost" id="mpPendNo">Cancel</button><button class="btn sm primary" id="mpPendOk">${ICON(IC.check)}Create tree</button>`;
+  if(T.kind==='path'){const pl=(mpDraft&&mpDraft.plane)||mpS['plane_'+k]||T.plane;if(k!=='path')h+=`<div class="seg" id="mpPlane" data-tip="Drawing surface|Upright: draw up and down, facing you. Flat: draw along the ground."><button data-pl="up" class="${pl==='up'?'on':''}">Upright</button><button data-pl="flat" class="${pl==='flat'?'on':''}">Flat</button></div><span class="tsep2"></span>`;
+    const n=mpDraft?mpDraft.pts.length:0;h+=n?`<span class="lbl"><b style="color:var(--ink)">${n}</b> ${plural(n,'point')}</span><button class="btn sm primary" id="mpFin" ${n<2?'disabled':''}>Finish</button>${T.closable&&n>2?'<button class="btn sm" id="mpClose">Close loop</button>':''}<button class="btn sm ghost" id="mpUndoPt">Undo point</button><button class="btn sm ghost" id="mpCancel">Cancel</button>`:`<span class="lbl">Click to place the first point</span>`;return h;}
   if(T.kind==='scatter'){const n=mpScat.items.filter(id=>byId(id)).length;return h+`<div class="seg" id="mpScM"><button data-sm2="pick" class="${mpScat.mode==='pick'?'on':''}">1 · Pick objects${n?` (${n})`:''}</button><button data-sm2="place" class="${mpScat.mode==='place'?'on':''}" ${n?'':'disabled'}>2 · Scatter them</button></div>`;}
   if(T.kind==='pair'){const ids=selIds();return h+(ids.length===2?`<button class="btn sm primary" id="mpConn2">Connect the 2 picked objects</button>`:`<span class="lbl">${mpPair?'Now click the second object':'Click the first object'}</span>`);}
-  if(T.kind==='face')return h+`<span class="lbl">${k==='window'?'Hover a wall, click to add':'Hover a wall (or the ground), click to add'}</span>`+mpKeepHtml();
   if(T.kind==='surface')return h+`<span class="lbl">Click a surface to cover it</span>`+mpKeepHtml();
+  if(k==='tree')return h+`<span class="lbl">Click to preview a tree — or drag to set its height</span>`;
   return h+`<span class="lbl">${T.drag?'Click — or drag to size it':'Click to place'}</span>`+mpKeepHtml();}
 const mpKeepHtml=()=>`<span class="tsep2"></span><label class="chk" data-tip="Keep placing|Stay in this tool after adding one, to add more"><input type="checkbox" id="mpKeep" ${mpS.keep?'checked':''}> Keep placing</label>`;
-function mpBindSubbar(){if(!mpIsTool(tool))return;const k=mpKey(tool);onx('mpKeep','onchange',e=>{mpS.keep=e.target.checked;mpSave();});
+function mpBindSubbar(){if(!mpIsTool(tool))return;const k=mpKey(tool);if(MPT[k].kind==='build'){bgBindSubbar();return;}onx('mpKeep','onchange',e=>{mpS.keep=e.target.checked;mpSave();});
+  onx('mpPendOk','onclick',mpPendCreate);onx('mpPendNo','onclick',()=>mpPendCancel());onx('mpPendNew','onclick',()=>{mpP('tree').seed=1+(Math.random()*9999|0);mpPendShow();});
   onx('mpFin','onclick',()=>mpFinishPath(false));onx('mpClose','onclick',()=>mpFinishPath(true));onx('mpUndoPt','onclick',()=>{if(!mpDraft)return;mpDraft.pts.pop();if(!mpDraft.pts.length)mpDraft=null;mpDrawDraft();renderSubbar();});onx('mpCancel','onclick',()=>{mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();});
   const pl=xget('mpPlane');if(pl)pl.onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;mpS['plane_'+k]=b.dataset.pl;mpSave();if(mpDraft)mpDraft.plane=b.dataset.pl;renderSubbar();};
-  onx('mpOpOk','onclick',()=>mpOpEnd(true));onx('mpOpNo','onclick',()=>mpOpEnd(false));onx('mpInfA','oninput',e=>{mpP('inflate').amount=+e.target.value;const b=e.target.nextElementSibling;if(b)b.textContent=fmt(+e.target.value);mpOpPreview();});
-  const im=xget('mpInfM');if(im)im.onclick=e=>{const b=e.target.closest('[data-im]');if(!b)return;mpP('inflate').mode=b.dataset.im;mpOpPreview();renderSubbar();renderSide();};
-  const sa=xget('mpSymAx');if(sa)sa.onclick=e=>{const b=e.target.closest('[data-ax]');if(!b)return;mpP('symmetry').axis=+b.dataset.ax;mpSymPreview();renderSubbar();renderSide();};const sk=xget('mpSymK');if(sk)sk.onclick=e=>{const b=e.target.closest('[data-kp]');if(!b)return;mpP('symmetry').keep=+b.dataset.kp;mpSymPreview();renderSubbar();renderSide();};
   const sm=xget('mpScM');if(sm)sm.onclick=e=>{const b=e.target.closest('[data-sm2]');if(!b||b.disabled)return;mpScat.mode=b.dataset.sm2;mpClearGhost();renderSubbar();renderSide();updateHint();};
   onx('mpConn2','onclick',()=>{const ids=selIds();if(ids.length===2)mpConnect(byId(ids[0]),byId(ids[1]));});}
-
 /* ---------- settings panels ---------- */
 function mpParamRows(k,p,pre){const T=MPT[k];const row=q=>{if(q.if&&!q.if(p))return '';const id=pre+q.k,tip=q.tip?` data-tip="${esc(q.l)}|${esc(q.tip)}"`:'';
+    if(q.t==='hd')return `<div class="flbl mphd">${esc(q.l)}</div>`;
     if(q.t==='n')return `<div${tip}>`+sl(id,esc(q.l),p[q.k],q.min,q.max,q.step)+'</div>';
     if(q.t==='seg')return `<div class="fld"${tip}><label>${esc(q.l)}</label><div class="seg mpseg" data-mpk="${q.k}">${q.o.map(([v,l])=>`<button data-v="${esc(v)}" class="${String(p[q.k])===String(v)?'on':''}">${esc(l)}</button>`).join('')}</div></div>`;
-    if(q.t==='sel')return `<div class="fld"${tip}><label for="${id}">${esc(q.l)}</label><select id="${id}" data-mpk="${q.k}">${q.o.map(([v,l])=>`<option value="${esc(v)}"${String(p[q.k])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+    if(q.t==='sel')return `<div class="fld"${tip}><label for="${id}">${esc(q.l)}</label><select id="${id}" data-mpk="${q.k}">${q.o.map(([v,l])=>`<option value="${esc(v)}"${String(p[q.k])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select></div>`+(q.k==='leaf'?mpLeafLibHtml(p,pre):'');
     if(q.t==='chk')return `<label class="chk mpchk"${tip}><input type="checkbox" id="${id}" data-mpk="${q.k}" ${p[q.k]?'checked':''}> ${esc(q.l)}</label>`;
     if(q.t==='col')return `<div class="fld mpcol"${tip}><label>${esc(q.l)}</label><button class="cwchip" id="${id}" data-mpk="${q.k}" style="--c:${esc(p[q.k])}" aria-label="${esc(q.l)}"><i></i>${ICON(IC.chev)}</button></div>`;return '';};
-  const basic=T.P.filter(q=>!q.adv).map(row).join(''),adv=T.P.filter(q=>q.adv).map(row).join('');
+  let basic='';T.P.filter(q=>!q.adv).forEach(q=>{basic+=row(q);if(k==='tree'&&q.k==='stemSplit')basic+=mpStemRows(p,pre);});const adv=T.P.filter(q=>q.adv).map(row).join('');
   return `<div class="mpprm">${basic}</div>`+(adv?`<details class="mpadv"${mpAdvOpen?' open':''}><summary>More settings</summary><div class="mpprm">${adv}</div></details>`:'');}
 let mpAdvOpen=false;
 function mpBindParams(k,p,pre,root,onCh){const T=MPT[k];const rerender=()=>setTimeout(renderSide,0);
   T.P.forEach(q=>{if(q.if&&!q.if(p))return;const id=pre+q.k;
-    if(q.t==='n')bindSl(id,(v,done)=>{const was=JSON.stringify(T.P.map(x=>!x.if||x.if(p)));p[q.k]=q.step>=1?Math.round(v):v;onCh(q.k,done);if(done&&JSON.stringify(T.P.map(x=>!x.if||x.if(p)))!==was)rerender();});
+    if(q.t==='n')bindSl(id,(v,done)=>{const was=JSON.stringify(T.P.map(x=>!x.if||x.if(p)));p[q.k]=q.step>=1?Math.round(v):v;onCh(q.k,done);if(done&&(JSON.stringify(T.P.map(x=>!x.if||x.if(p)))!==was||(k==='tree'&&q.k==='stems')))rerender();});
     else if(q.t==='chk')onx(id,'onchange',e=>{p[q.k]=e.target.checked;onCh(q.k,true);rerender();});
-    else if(q.t==='sel')onx(id,'onchange',e=>{const v=e.target.value;p[q.k]=isFinite(+v)&&q.o.some(o=>typeof o[0]==='number')?+v:v;onCh(q.k,true);rerender();});
+    else if(q.t==='sel')onx(id,'onchange',e=>{const v=e.target.value;p[q.k]=isFinite(+v)&&q.o.some(o=>typeof o[0]==='number')?+v:v;if(k==='tree'&&q.k==='preset')mpApplyPreset(p);onCh(q.k,true);rerender();});
     else if(q.t==='col')onx(id,'onclick',e=>openColor(e.currentTarget,p[q.k],{title:q.l,live:h=>{p[q.k]=h;onCh(q.k,false);},done:h=>{p[q.k]=h;onCh(q.k,true);rerender();}}));});
   root.querySelectorAll('.mpseg[data-mpk]').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const q=T.P.find(x=>x.k===el.dataset.mpk);const v=b.dataset.v;p[q.k]=q.o.some(o=>typeof o[0]==='number')?+v:v;onCh(q.k,true);rerender();});
+  if(k==='tree')mpBindStems(p,pre,onCh);if(T.P.some(q=>q.k==='leaf'))mpBindLeafLib(p,pre,onCh);
   const ad=root.querySelector('.mpadv');if(ad)ad.ontoggle=()=>{mpAdvOpen=ad.open;};}
 function mpHeadHtml(k,small){const T=MPT[k],pk=MP_PK[T.pack];return `<h3 class="mph">${ICON(IC['mp_'+k])} ${esc(T.n)}<span class="pill mppill" style="--pc:${pk.c}">${esc(pk.n)}</span></h3>${small?'':`<p class="note">${esc(T.d)}</p>`}`;}
 /* the tool's own panel (new-object settings) */
-function mpToolPanel(o){const k=mpKey(tool),T=MPT[k];if(!T)return '';const p=mpP(k);let h=`<section class="sec mpsec" id="mpToolSec">${mpHeadHtml(k)}<p class="note mphow">${ICON(IC.sparkle).replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px;color:var(--acclt)"')} ${esc(T.how)}</p>`;
-  const os=o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited;
+function mpToolPanel(o){const k=mpKey(tool),T=MPT[k];if(!T)return '';if(T.kind==='build')return bgPanelHtml();const p=mpP(k);let h=`<section class="sec mpsec" id="mpToolSec">${mpHeadHtml(k)}<p class="note mphow">${ICON(IC.sparkle).replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px;color:var(--acclt)"')} ${esc(T.how)}</p>`;
+  const pend=mpPend&&mpPend.k===k,os=!pend&&o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited;
+  if(pend)h+=`<div class="mppend"><b>Preview</b><span>Not created yet — change anything below and watch it update.</span><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn sm primary" id="mpPendOk2">${ICON(IC.check)}Create tree</button><button class="btn sm" id="mpPendNew2">${ICON(IC.sparkle)}Regenerate</button><button class="btn sm ghost" id="mpPendNo2">Cancel</button></div></div>`;
   if(k==='leaf'&&o&&!editing){const s=geoSrc(o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited)h+=`<button class="btn sm primary wide" id="mpLeafOn" style="margin-top:10px">${ICON(IC.mp_leaf)}Grow leaves on ${esc(o.name)}</button>`;}
-  if(k==='roof'&&o&&!editing&&o.kind==='mesh')h+=`<button class="btn sm primary wide" id="mpRoofOn" style="margin-top:10px">${ICON(IC.mp_roof)}Put a roof on ${esc(o.name)}</button>`;
-  if(k==='floor'&&o&&!editing&&mpOutline(o))h+=`<button class="btn sm primary wide" id="mpFloorOn" style="margin-top:10px">${ICON(IC.mp_floor)}Make a floor from ${esc(o.name)}</button>`;
   if(k==='foliage'&&o&&!editing&&o.kind==='mesh')h+=`<button class="btn sm primary wide" id="mpFolOn" style="margin-top:10px">${ICON(IC.mp_foliage)}Cover ${esc(o.name)}</button>`;
   if(k==='scatter'){const n=mpScat.items.filter(id=>byId(id));h+=`<div class="fld" style="margin-top:12px"><label>Objects to scatter</label>${n.length?`<div class="mpitems">${n.map(id=>`<span class="pill">${esc(byId(id).name)}</span>`).join('')}</div>`:'<p class="note">None yet — click objects in the scene.</p>'}<div class="row" style="margin-top:8px"><button class="btn sm" id="mpScUse">Use what’s picked</button>${n.length?'<button class="btn sm ghost" id="mpScClr">Clear</button>':''}</div></div>`;}
-  if(T.kind==='op'){if(!mpOp)h+=`<p class="note" style="margin-top:10px"><b>Pick something first.</b> ${k==='inflate'?'Click an object, or press 2, 3 or 4 and pick some points, edges or faces.':'Click the object you want to make symmetrical.'}</p>`;}
-  h+=`<div class="flbl" style="margin-top:14px">${editing?'Settings — changing them updates '+esc(o.name):T.kind==='op'?'Settings':'Settings for the next one'}</div>`+mpParamRows(k,editing?os.src.p:p,'mpT_');
-  if(T.kind!=='op'&&k!=='scatter')h+=`<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px">${T.P.some(q=>q.k==='seed')||['tree','branch','leaf','grass','rock','foliage','terrain','water','cliff','blob','creature','path'].includes(k)?`<button class="btn sm" id="mpTSeed" data-tip="New random look|Same settings, a different random shape">${ICON(IC.sparkle)}New random look</button>`:''}<button class="btn sm ghost" id="mpTReset">Reset settings</button></div>`;
+  h+=`<div class="flbl" style="margin-top:14px">${editing?'Settings — changing them updates '+esc(o.name):pend?'Tree settings':'Settings for the next one'}</div>`+mpParamRows(k,editing?os.src.p:p,'mpT_');
+  if(k!=='scatter')h+=`<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px">${['tree','leaf','grass','rock','foliage','terrain','water','cliff','path'].includes(k)?`<button class="btn sm" id="mpTSeed" data-tip="New random look|Same settings, a different random shape">${ICON(IC.sparkle)}New random look</button>`:''}<button class="btn sm ghost" id="mpTReset">Reset settings</button></div>`;
   if(k==='scatter')h+=`<div class="row mprow" style="margin-top:12px"><button class="btn sm" id="mpTSeed">${ICON(IC.sparkle)}Shuffle</button><button class="btn sm ghost" id="mpTReset">Reset settings</button></div>`;
   h+=`</section>`;return h;}
-function mpBindTool(o){const k=mpKey(tool);if(!k)return;const T=MPT[k],sec=xget('mpToolSec');if(!sec)return;const os=o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited,p=editing?os.src.p:mpP(k);
-  mpBindParams(k,p,'mpT_',sec,(key,done)=>{if(editing){Object.assign(mpP(k),{[key]:p[key]});mpObjChanged(o,key,done);}else{mpClearGhost();if(mpLastEv&&mpKey(tool)===k)mpHover(k,mpLastEv);if(mpOp)mpOp.type==='inflate'?mpOpPreview():mpSymPreview();if(done)mpRemember(k);}if(done&&T.kind==='op')renderSubbar();});
-  onx('mpTSeed','onclick',()=>{if(editing){os.src.p.seed=1+(Math.random()*9999|0);if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}else{mpP(k).seed=1+(Math.random()*9999|0);mpClearGhost();if(mpLastEv)mpHover(k,mpLastEv);}});
-  onx('mpTReset','onclick',()=>{delete mpDefs[k];LS.set('vexel.mpDef',mpDefs);mpCur[k]=mpDefaults(k);if(editing){const keep=os.src.p.seed;os.src.p=Object.assign(clone(mpCur[k]),{seed:keep});if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='Reset settings';commit();}mpClearGhost();renderSide();toast('Settings reset');});
-  onx('mpLeafOn','onclick',()=>mpLeavesOn(o));onx('mpRoofOn','onclick',()=>{const pl=mpTargetPlan('roof',{p:new THREE.Vector3(),o});const r=mpMake('roof',pl.src.p,null,pl.pos,pl.quat);if(r&&o.group)r.group=o.group;mpFinish(r);});
-  onx('mpFloorOn','onclick',()=>{const pl=mpTargetPlan('floor',{p:new THREE.Vector3(),o});mpFinish(mpMake('floor',pl.src.p,pl.src.poly?{poly:pl.src.poly}:null,pl.pos,pl.quat));});onx('mpFolOn','onclick',()=>mpFoliage(o));
+function mpBindTool(o){const k=mpKey(tool);if(!k)return;const T=MPT[k];if(T.kind==='build'){bgBindPanel();return;}const sec=xget('mpToolSec');if(!sec)return;const pend=mpPend&&mpPend.k===k,os=!pend&&o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited,p=editing?os.src.p:mpP(k);
+  mpBindParams(k,p,'mpT_',sec,(key,done)=>{if(editing){mpP(k)[key]=clone(p[key]);if(key==='preset')Object.assign(mpP(k),clone(p));mpObjChanged(o,key,done);}else{if(pend)mpPendShow();else{mpClearGhost();if(mpLastEv&&mpKey(tool)===k)mpHover(k,mpLastEv);}if(done)mpRemember(k);}});
+  onx('mpPendOk2','onclick',mpPendCreate);onx('mpPendNo2','onclick',()=>mpPendCancel());onx('mpPendNew2','onclick',()=>{mpP('tree').seed=1+(Math.random()*9999|0);mpPendShow();});
+  onx('mpTSeed','onclick',()=>{if(editing){os.src.p.seed=1+(Math.random()*9999|0);if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}else{mpP(k).seed=1+(Math.random()*9999|0);if(pend)mpPendShow();else{mpClearGhost();if(mpLastEv)mpHover(k,mpLastEv);}}});
+  onx('mpTReset','onclick',()=>{delete mpDefs[k];LS.set('vexel.mpDef',mpDefs);mpCur[k]=mpDefaults(k);if(editing){const keep=os.src.p.seed;os.src.p=Object.assign(clone(mpCur[k]),{seed:keep});if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='Reset settings';commit();}if(pend)mpPendShow();else mpClearGhost();renderSide();toast('Settings reset');});
+  onx('mpLeafOn','onclick',()=>mpLeavesOn(o));onx('mpFolOn','onclick',()=>mpFoliage(o));
   onx('mpScUse','onclick',()=>{const ids=selIds().filter(id=>byId(id).kind==='mesh');if(!ids.length)return toast('Pick objects first — Shift-click to pick several');mpScat.items=ids;mpScat.mode='place';renderSubbar();renderSide();updateHint();toast(`Ready — click a surface to scatter ${ids.length} ${plural(ids.length,'object')}`);});
   onx('mpScClr','onclick',()=>{mpScat.items=[];mpScat.mode='pick';select(null);renderSubbar();renderSide();});}
 /* a generated object's own settings (when another tool, like Select, is active) */
-function mpObjHtml(o){const s=geoSrc(o);if(!mpIsObj(s))return '';const k=s.src.g,T=MPT[k];if(mpKey(tool)===k&&!s.edited)return '';
+function mpObjHtml(o){const s=geoSrc(o);if(!mpIsObj(s))return '';mpFill(s.src);const k=s.src.g,T=MPT[k];if(mpKey(tool)===k&&!s.edited)return '';
   if(s.edited)return `<section class="sec mpsec" id="mpObjSec">${mpHeadHtml(k,true)}<p class="note">You’ve reshaped this by hand, so its ${esc(T.n)} settings are paused — your edits are kept.</p><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px"><button class="btn sm" id="mpObjRegen" data-tip="Back to the generated shape|Throws away the hand edits and brings the settings back">Back to the generated shape</button></div></section>`;
-  let extra='';if(k==='connector')extra=`<button class="btn sm" id="mpObjRecon" data-tip="Reconnect|Join the two objects again where they are now">Reconnect</button>`;if(k==='foliage')extra=`<button class="btn sm" id="mpObjRefol" data-tip="Regrow|Spread again over the surface where it is now">Regrow on surface</button>`;
-  if(k==='tree'||k==='branch')extra=`<button class="btn sm" id="mpObjLeaves">${ICON(IC.mp_leaf)}Add leaves</button>`+(s.src.extra&&s.src.extra.length?`<button class="btn sm ghost" id="mpObjDrop" data-tip="Remove drawn limbs|Take away the limbs you drew onto this">Remove drawn limbs</button>`:'');
-  return `<section class="sec mpsec" id="mpObjSec">${mpHeadHtml(k,true)}${mpParamRows(k,s.src.p,'mpO_')}<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px"><button class="btn sm" id="mpObjSeed">${ICON(IC.sparkle)}New random look</button>${extra}<button class="btn sm ghost" id="mpObjDef" data-tip="Use for new ones|New ${esc((T.nm||T.n).toLowerCase())}s start with these settings">Use for new ones</button><button class="btn sm ghost" id="mpObjBake" data-tip="Make it a regular shape|Keeps it exactly as it is and removes the settings">Make it a regular shape</button></div></section>`;}
+  if((k==='tree'||k==='branch')&&mpLeafStale(o,s))setTimeout(()=>{if(byId(o.id))mpRegen(o);},0);
+  let extra='',top='';if(k==='connector')extra=`<button class="btn sm" id="mpObjRecon" data-tip="Reconnect|Join the two objects again where they are now">Reconnect</button>`;if(k==='foliage')extra=`<button class="btn sm" id="mpObjRefol" data-tip="Regrow|Spread again over the surface where it is now">Regrow on surface</button>`;
+  if(k==='tree')top=`<button class="btn sm wide" id="mpObjBg" style="margin:4px 0 10px" data-tip="Edit branches by hand|Opens this tree in the Branch Generator: add, move or delete single branches and twigs, and put leaves on chosen branches. Its generator settings are replaced by the hand-built branches.">${ICON(IC.mp_branch)}Edit branches by hand</button>`;
+  if(k==='branch'){const n=(s.src.nodes||MPG.legacyNodes(s.src)).length;top=`<p class="note">${n} ${plural(n,'branch','branches')}, built by hand.</p><div class="row" style="margin:8px 0 10px;gap:6px;flex-wrap:wrap"><button class="btn sm primary" id="mpObjBg">${ICON(IC.mp_branch)}Edit in Branch Generator</button><button class="btn sm" id="mpObjBgLeaf">${ICON(IC.mp_leaf)}Pick leafy branches</button></div><div class="flbl">Leaves</div>`;}
+  return `<section class="sec mpsec" id="mpObjSec">${mpHeadHtml(k,true)}${top}${mpParamRows(k,s.src.p,'mpO_')}<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px">${k!=='branch'?`<button class="btn sm" id="mpObjSeed">${ICON(IC.sparkle)}New random look</button>`:''}${extra}<button class="btn sm ghost" id="mpObjDef" data-tip="Use for new ones|New ${esc((T.nm||T.n).toLowerCase())}s start with these settings">Use for new ones</button><button class="btn sm ghost" id="mpObjBake" data-tip="Make it a regular shape|Keeps it exactly as it is and removes the settings">Make it a regular shape</button></div></section>`;}
 function mpObjChanged(o,key,done){const s=geoSrc(o);if(s.src.g==='foliage'&&['density','slope','seed'].includes(key))mpReFoliage(o);if(s.src.g==='path'&&key==='style')s.color=MPT.path.colFor(s.src.p);mpRegen(o);if(done){xLabel='Changed '+o.name;commit();}}
 function mpBindObj(o){const sec=xget('mpObjSec');if(!sec||!o)return;const s=geoSrc(o);if(!mpIsObj(s))return;const k=s.src.g;
   if(!s.edited)mpBindParams(k,s.src.p,'mpO_',sec,(key,done)=>mpObjChanged(o,key,done));
   onx('mpObjSeed','onclick',()=>{s.src.p.seed=1+(Math.random()*9999|0);if(k==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();});
   onx('mpObjDef','onclick',()=>{mpCur[k]=Object.assign(clone(s.src.p));mpRemember(k);toast('New ones will start with these settings','ok');});
   onx('mpObjBake','onclick',()=>{s.src={type:'mpmesh',g:k};s.edited=true;xLabel='Made '+o.name+' a regular shape';commit();renderSide();toast('It’s a regular shape now — edit points, edges and faces freely');});
-  onx('mpObjRegen','onclick',()=>{s.edited=false;if(!o.mirror||true){}mpRegen(o);xLabel='Back to generated shape';commit();renderSide();});
+  onx('mpObjRegen','onclick',()=>{s.edited=false;mpRegen(o);xLabel='Back to generated shape';commit();renderSide();});
   onx('mpObjRecon','onclick',()=>mpReconnect(o));onx('mpObjRefol','onclick',()=>{if(!mpReFoliage(o))return toast('The surface it grew on is gone');mpRegen(o);xLabel='Regrew '+o.name;commit();});
-  onx('mpObjLeaves','onclick',()=>mpLeavesOn(o));onx('mpObjDrop','onclick',()=>{s.src.extra=[];mpRegen(o);xLabel='Removed drawn limbs';commit();renderSide();});}
+  onx('mpObjBg','onclick',()=>mpOpenInBg(o));onx('mpObjBgLeaf','onclick',()=>mpOpenInBg(o,'leaves'));}
 function mpSidePanel(o){return mpToolPanel(o);}
 function mpBindSide(o){mpBindTool(o);mpBindObj(o);}
-function mpSmart(o,s){if(s.edited)return null;const k=s.src.g;const it=[['Settings',IC['mp_'+k],()=>focusSide('mpObjSec')],['New random look',IC.sparkle,()=>{s.src.p.seed=1+(Math.random()*9999|0);if(k==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}]];
-  if((k==='tree'&&s.src.p.leafStyle==='none')||(k==='branch'&&s.src.p.leaves==='none'))it.push(['Add leaves',IC.mp_leaf,()=>mpLeavesOn(o)]);if(k==='wall')it.push(['Add a roof',IC.mp_roof,()=>{setTool('mp_roof');select({id:o.id,type:'object'});}],['Add a window',IC.mp_window,()=>setTool('mp_window')]);it.push(['Duplicate',IC.copy,duplicateSel]);return {sig:'mp'+k,items:it};}
-
+function mpSmart(o,s){if(s.edited)return null;const k=s.src.g;const it=[['Settings',IC['mp_'+k],()=>focusSide('mpObjSec')]];
+  if(k!=='branch')it.push(['New random look',IC.sparkle,()=>{s.src.p.seed=1+(Math.random()*9999|0);if(k==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}]);
+  if(k==='tree'||k==='branch')it.push([k==='tree'?'Edit branches by hand':'Edit branches',IC.mp_branch,()=>mpOpenInBg(o)]);
+  if((k==='tree'||k==='branch')&&s.src.p.leaf==='none')it.push(['Add leaves',IC.mp_leaf,()=>k==='branch'?mpOpenInBg(o,'leaves'):(s.src.p.leaf='clumps',mpRegen(o),xLabel='Added leaves',commit(),renderSide())]);
+  it.push(['Duplicate',IC.copy,duplicateSel]);return {sig:'mp'+k,items:it};}
 /* ---------- the Modpack toolbar (beside the model) ---------- */
-function mpRailBtn(){const pk=mpS.on&&MP_PK[mpS.cur];return `<button class="tool mpbtn${mpOpenM?' on':''}" id="mpBtn" data-tip="Modpacks|Extra tool collections — trees, buildings, machines, scenery and creatures|Q" aria-label="Modpacks">${ICON(IC.modpack)}${pk?`<i class="mpdot" style="background:${pk.c}"></i>`:mpS.seen?'':'<i class="mpnew">NEW</i>'}</button>`;}
+function mpRailBtn(){const pk=mpS.on&&MP_PK[mpS.cur];return `<button class="tool mpbtn${mpOpenM?' on':''}" id="mpBtn" data-tip="Modpacks|Extra tool collections — trees, machines and scenery|Q" aria-label="Modpacks">${ICON(IC.modpack)}${pk?`<i class="mpdot" style="background:${pk.c}"></i>`:mpS.seen?'':'<i class="mpnew">NEW</i>'}</button>`;}
 let mpOpenM=false;
 function mpRenderDock(){const rb=xget('mpBtn');if(rb&&!mpRenderDock.busy){const t=document.createElement('div');t.innerHTML=mpRailBtn();rb.replaceWith(t.firstElementChild);}let d=xget('mpDock');if(!d){d=document.createElement('div');d.id='mpDock';d.setAttribute('role','toolbar');stage.appendChild(d);d.addEventListener('click',mpDockClick);}
   const pk=P&&mpS.on&&MP_PK[mpS.cur];if(!pk){d.classList.add('hidden');return;}d.classList.remove('hidden');d.style.setProperty('--pc',pk.c);
@@ -4603,7 +4506,7 @@ function mpActivate(id,toolKey){if(!MP_PK[id])return;mpS.cur=id;mpS.on=true;mpSa
 function mpHide(){mpS.on=false;mpSave();if(mpIsTool(tool))setTool('select');renderTools();toast('Modpack toolbar hidden — open Modpacks (Q) to bring it back');}
 /* ---------- the Modpacks browser ---------- */
 function mpShowBrowser(focus){if(!P)return;mpS.seen=true;mpSave();mpOpenM=true;renderTools();closePop&&closePop();let view0=focus||null;
-  showModal(`<div class="mhead"><h2 class="mpt">${ICON(IC.modpack)} Modpacks</h2><button class="iconbtn" data-close aria-label="Close">${ICON(IC.close)}</button></div><div class="mbody"><p>Collections of special tools for one kind of model. Turn one on and its tools appear in a small toolbar beside your model — your project and the main tools don’t change, and you can switch any time.</p><label class="search mpsearch">${ICON(IC.search)}<input type="text" id="mpQ" placeholder="Search every Modpack tool — try “roof”, “gear” or “grass”" autocomplete="off"></label><div id="mpBody"></div></div>`,'wide mpm');
+  showModal(`<div class="mhead"><h2 class="mpt">${ICON(IC.modpack)} Modpacks</h2><button class="iconbtn" data-close aria-label="Close">${ICON(IC.close)}</button></div><div class="mbody"><p>Collections of special tools for one kind of model. Turn one on and its tools appear in a small toolbar beside your model — your project and the main tools don’t change, and you can switch any time.</p><label class="search mpsearch">${ICON(IC.search)}<input type="text" id="mpQ" placeholder="Search every Modpack tool — try “tree”, “gear” or “grass”" autocomplete="off"></label><div id="mpBody"></div></div>`,'wide mpm');
   const body=$('#mpBody'),q=$('#mpQ');const draw=()=>{const s=q.value.trim().toLowerCase();
     if(s){const hits=[];MP_PACKS.forEach(pk=>pk.tools.forEach(t=>{const T=MPT[t],txt=(T.n+' '+T.d+' '+pk.n+' '+(SYN[T.n]||'')).toLowerCase();if(s.split(/\s+/).every(w=>txt.includes(w)))hits.push([pk,t]);}));
       body.innerHTML=hits.length?`<div class="mptl">${hits.map(([pk,t])=>mpToolRow(pk,t)).join('')}</div>`:'<p class="note" style="padding:14px 2px">No tools match — try another word.</p>';return;}
@@ -4613,8 +4516,199 @@ function mpShowBrowser(focus){if(!P)return;mpS.seen=true;mpSave();mpOpenM=true;r
   q.oninput=draw;q.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')closeModal();if(e.key==='Enter'){const f=body.querySelector('[data-use]');if(f)f.click();}};draw();setTimeout(()=>q.focus(),30);
   const w=$('#modalWrap'),obs=new MutationObserver(()=>{if(w.classList.contains('hidden')||!w.querySelector('.mpm')){mpOpenM=false;renderTools();obs.disconnect();}});obs.observe(w,{attributes:true,childList:true});}
 const mpToolRow=(pk,t)=>{const T=MPT[t];return `<div class="mptr" style="--pc:${pk.c}"><span class="mpti">${ICON(IC['mp_'+t])}</span><span class="mptx"><b>${esc(T.n)}</b><span>${esc(T.d)}</span></span><span class="pill mppill">${esc(pk.n)}</span><button class="btn sm" data-use="${pk.id}:${t}">Use</button></div>`;};
-function mpOpenProject(){mpDraft=null;mpDrag=null;mpOp=null;mpPair=null;mpScat={items:[],mode:'pick'};mpClearFx();mpClearGhost();mpRenderDock();}
-function mpCloseProject(){mpDraft=null;mpDrag=null;mpOp=null;mpPair=null;mpClearFx();mpClearGhost();const d=xget('mpDock');if(d)d.classList.add('hidden');}
+function mpOpenProject(){mpDraft=null;mpDrag=null;mpPend=null;bg=null;mpPair=null;mpScat={items:[],mode:'pick'};mpClearFx();mpClearGhost();mpRenderDock();}
+function mpCloseProject(){if(bg)bgEnd(false,true);mpDraft=null;mpDrag=null;mpPend=null;mpPair=null;mpClearFx();mpClearGhost();const d=xget('mpDock');if(d)d.classList.add('hidden');}
+/* ================= v1.8 — custom leaves =================
+   Any model (or closed drawing) can be saved as a leaf. It stays a normal, editable object in the scene;
+   trees and branches that use it read its current shape whenever they rebuild. */
+function mpLeafAssets(){return P?objs().filter(o=>o.leafAsset&&(o.kind==='mesh'||(o.kind==='shape2d'&&geoSrc(o).closed))):[];}
+function mpLeafMeshOf(o){if(!o||!o.leafAsset)return null;const s=geoSrc(o);let em;
+  try{if(o.kind==='shape2d'){if(!s.closed||!s.pts||s.pts.length<3)return null;const m=extrudeMesh(s.pts,true,0.02,0);em={verts:m.verts,faces:m.faces,fcol:null};}else em=evalMesh(o);}catch(e){return null;}
+  if(!em||!em.verts||!em.verts.length||!em.faces.length)return null;const sc=s.scl||o.scl||[1,1,1];let V=em.verts.map(v=>[v[0]*sc[0],v[1]*sc[1],v[2]*sc[2]]);
+  const mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];V.forEach(v=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],v[i]);mx[i]=Math.max(mx[i],v[i]);}});
+  const ext=[0,1,2].map(i=>mx[i]-mn[i]),ord=[0,1,2].sort((a,b)=>ext[b]-ext[a]),ax=ord[0],az=ord[1],ay=ord[2],L=ext[ax]||1,flip=!!o.leafAsset.flip;
+  const cz=(mn[az]+mx[az])/2,cy=(mn[ay]+mx[ay])/2;V=V.map(v=>[+((flip?mx[ax]-v[ax]:v[ax]-mn[ax])/L).toFixed(4),+((v[ay]-cy)/L).toFixed(4),+((v[az]-cz)/L).toFixed(4)]);
+  /* mapping the axes can mirror the shape; keep faces pointing outward */
+  const perm=[ax,ay,az];let inv=0;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(perm[i]>perm[j])inv++;const mirrored=((inv%2)===1)!==flip;
+  const faces=em.faces.map(f=>mirrored?f.slice().reverse():f.slice()),base=o.color||'#5aa35a',fcol=em.faces.map((_,i)=>{const c=em.fcol&&em.fcol[i];return (c&&fcC(c))||base;});
+  return {verts:V,faces,fcol};}
+const mpLeafHash=m=>{if(!m)return '';let h=m.faces.length*31+m.verts.length;m.verts.forEach((v,i)=>{h=(h*33+Math.round((v[0]*7+v[1]*13+v[2]*17)*1000)+i)|0;});(m.fcol||[]).forEach(c=>{h=(h*31+String(c).charCodeAt(2))|0;});return String(h);};
+/* has the saved leaf model changed since this tree was built? */
+function mpLeafStale(o,s){if(!isLeafObj(s.src.p))return false;const lo=byId(String(s.src.p.leaf).slice(4));if(!lo)return false;const h=mpLeafHash(mpLeafMeshOf(lo));if(s.src.leafHash===h)return false;const first=s.src.leafHash==null;s.src.leafHash=h;return !first;}
+function mpSaveLeaf(o){if(!o)return;if(o.kind==='shape2d'&&!geoSrc(o).closed)return toast('Close the drawing first — a leaf needs a closed outline');const s=geoSrc(o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g))return toast('Pick the model of a single leaf');
+  o.leafAsset={flip:false};xLabel='Saved '+o.name+' as a leaf';commit();
+  const k=mpKey(tool);if(k==='tree'){mpP('tree').leaf='obj:'+o.id;if(mpPend)mpPendShow();}else if(k==='branch'&&bg){bgSet(()=>{bg.leaf.leaf='obj:'+o.id;});}
+  renderSide();toast(`“${o.name}” is now a leaf — pick ★ ${o.name} under Leaf shape. It stays editable: change it and the trees follow.`,'ok');}
+function mpLeafLibHtml(p,pre){const L=mpLeafAssets(),o=sel&&sel.type==='object'&&byId(sel.id),s=o&&geoSrc(o),can=o&&!o.leafAsset&&(o.kind==='mesh'||(o.kind==='shape2d'&&s.closed))&&!(mpIsObj(s)&&['tree','branch'].includes(s.src.g))&&!(bg&&bg.obj===o.id);
+  let h=`<div class="mpleaflib">`;if(L.length)h+=L.map(a=>`<span class="pill mpleafchip${p.leaf==='obj:'+a.id?' on':''}"><button class="linkbtn" data-leafuse="${a.id}" data-tip="Use this leaf|Grow ${esc(a.name)} on the branches">★ ${esc(a.name)}</button><button class="iconbtn" data-leafflip="${a.id}" data-tip="Flip|Swap which end attaches to the branch" aria-label="Flip leaf">⇄</button><button class="iconbtn" data-leafdel="${a.id}" data-tip="Stop using as a leaf|The model stays in your scene" aria-label="Remove leaf">${ICON(IC.close)}</button></span>`).join('');
+  h+=can?`<button class="btn sm" id="${pre}leafSave" data-tip="Save as leaf|Use the model you picked as a leaf shape">${ICON(IC.plus)}Use “${esc(o.name)}” as a leaf</button>`:`<span class="note">${L.length?'':'Your own leaf: '}model or draw a leaf, pick it, then choose “Use as a leaf” (right-click it).</span>`;return h+'</div>';}
+function mpBindLeafLib(p,pre,onCh){const root=document.querySelector('.mpleaflib');document.querySelectorAll('.mpleaflib').forEach(el=>el.onclick=e=>{const u=e.target.closest('[data-leafuse]'),f=e.target.closest('[data-leafflip]'),d=e.target.closest('[data-leafdel]');
+    if(u){p.leaf='obj:'+u.dataset.leafuse;onCh('leaf',true);setTimeout(renderSide,0);}
+    else if(f){const o=byId(f.dataset.leafflip);if(!o)return;o.leafAsset.flip=!o.leafAsset.flip;onCh('leaf',true);if(!bg){xLabel='Flipped leaf';commit();}}
+    else if(d){const o=byId(d.dataset.leafdel);if(!o)return;delete o.leafAsset;if(p.leaf==='obj:'+o.id){p.leaf='oval';onCh('leaf',true);}xLabel=o.name+' is no longer a leaf';commit();setTimeout(renderSide,0);}});
+  onx(pre+'leafSave','onclick',()=>{const o=sel&&byId(sel.id);if(!o)return;mpSaveLeaf(o);p.leaf='obj:'+o.id;onCh('leaf',true);setTimeout(renderSide,0);});}
+
+/* ================= v1.8 — Tree Generator: presets, stems, preview ================= */
+function mpApplyPreset(p){const pr=MPG.TREE_PRESETS[p.preset];if(!pr)return;const keepLeaf=isLeafObj(p)?p.leaf:null,seed=p.seed,preset=p.preset;Object.assign(p,clone(MPG.TREE_DEF),clone(pr),{seed,preset,stemAdj:[]});if(keepLeaf)p.leaf=keepLeaf;}
+function mpStemRows(p,pre){const n=p.stems|0;if(n<2)return '';const A=p.stemAdj||[];let h=`<details class="mpstems"${mpStemsOpen?' open':''}><summary>Adjust each stem</summary>`;
+  for(let i=0;i<n;i++){const a=Object.assign({h:1,lean:0,turn:0,t:1},A[i]||{});h+=`<div class="mpstem"><div class="flbl">Stem ${i+1}</div>${sl(pre+'st'+i+'h','Height ×',a.h,0.2,2,0.05)}${sl(pre+'st'+i+'t','Thickness ×',a.t,0.3,2,0.05)}${sl(pre+'st'+i+'lean','Lean (°)',a.lean,-45,45,1)}${sl(pre+'st'+i+'turn','Turn (°)',a.turn,-180,180,5)}</div>`;}
+  return h+`<button class="btn sm ghost" id="${pre}stReset" style="margin-top:6px">Reset stems</button></details>`;}
+let mpStemsOpen=false;
+function mpBindStems(p,pre,onCh){const n=p.stems|0;if(n<2)return;const d=document.querySelector('.mpstems');if(d)d.ontoggle=()=>{mpStemsOpen=d.open;};
+  for(let i=0;i<n;i++)['h','t','lean','turn'].forEach(k=>bindSl(pre+'st'+i+k,(v,done)=>{p.stemAdj=(p.stemAdj||[]).slice();while(p.stemAdj.length<=i)p.stemAdj.push({});p.stemAdj[i]=Object.assign({},p.stemAdj[i],{[k]:v});onCh('stemAdj',done);}));
+  onx(pre+'stReset','onclick',()=>{p.stemAdj=[];onCh('stemAdj',true);setTimeout(renderSide,0);});}
+let mpPend=null,mpBgOpen=null;
+function mpPendShow(){if(!mpPend)return;const p=mpP(mpPend.k),M=new THREE.Matrix4().compose(new THREE.Vector3(...mpPend.pos),new THREE.Quaternion(...mpPend.quat),new THREE.Vector3(1,1,1));mpShowMesh(mpGen({type:'mp',g:mpPend.k,p},null,mpPend.pos),'pend'+mpSig(mpPend.k,p),M);}
+function mpPendCreate(){const d=mpPend;if(!d)return;mpPend=null;mpClearGhost();const p=clone(mpP(d.k)),o=mpMake(d.k,p,null,d.pos,d.quat);mpRemember(d.k);mpP(d.k).seed=1+(Math.random()*9999|0);renderSubbar();updateHint();if(!o){renderSide();return toast('That didn’t make a tree — try other settings');}mpFinish(o,'Created '+o.name);}
+function mpPendCancel(quiet){if(!mpPend)return;mpPend=null;mpClearGhost();renderSubbar();renderSide();updateHint();if(!quiet)toast('Tree preview cancelled');}
+function mpOpenInBg(o,stage){if(!o)return;mpBgOpen={id:o.id,stage};if(tool==='mp_branch'){mpBgOpen=null;bgStart(o,stage);}else setTool('mp_branch');}
+
+/* ================= v1.8 — Branch Generator: a hand-built, multi-stage branching tool =================
+   1 · draw the main branch   2 · press on it and drag out branches   3 · press on branches for smaller branches and twigs   4 · leaves.
+   Everything stays a draft (with its own undo) until you press Create — then it becomes one editable model. */
+const BG_TIER_DEF={main:{r0:0.32,r1:0.06,taper:1,seg:0,sides:7,bend:0},branch:{k:0.62,r1:0.025,taper:1,seg:0,sides:5,bend:0.15},small:{k:0.6,r1:0.012,taper:1,seg:0,sides:4,bend:0.1}};
+let bgDefs=(()=>{const s=LS.get('vexel.bgDef',{})||{},o={};Object.keys(BG_TIER_DEF).forEach(k=>o[k]=Object.assign({},BG_TIER_DEF[k],s[k]||{}));return o;})();
+const BG_STAGES=[['main','Main branch'],['branch','Branches'],['small','Smaller branches'],['leaves','Leaves']],BG_SHORT=['Main','Branches','Smaller','Leaves'];
+let bg=null;
+const bgSelLine=lineMat(0xb79bff,3.5,{depthTest:false}),bgParLine=lineMat(0xf2a65a,3,{depthTest:false}),bgGrpLine=lineMat(0xd8ccff,2,{depthTest:false,transparent:true,opacity:.75});
+const bgMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0});
+const bgNode=id=>bg&&bg.nodes.find(n=>n.id===id);
+const bgKids=id=>bg.nodes.filter(n=>n.par===id);
+function bgDesc(id){const out=[],st=[id];while(st.length){const c=st.pop();bg.nodes.forEach(n=>{if(n.par===c&&!out.includes(n.id)){out.push(n.id);st.push(n.id);}});}return out;}
+function bgLevel(id){let l=0,n=bgNode(id),g=0;while(n&&n.par&&g++<60){n=bgNode(n.par);l++;}return l;}
+const bgTier=l=>l<=0?'main':l===1?'branch':'small';
+function bgNames(){const m=new Map(),cnt={};const lab=l=>l===0?'Stem':l===1?'Branch':l===2?'Smaller branch':'Twig';const walk=(id,l)=>{bg.nodes.filter(n=>(n.par||null)===id).forEach(n=>{const k=lab(l);cnt[k]=(cnt[k]||0)+1;m.set(n.id,{name:l===0&&cnt[k]===1?'Main trunk':k+' '+(l===0?cnt[k]:cnt[k]),lvl:l});walk(n.id,l+1);});};walk(null,0);return m;}
+const bgSnap=()=>JSON.stringify({n:bg.nodes,l:bg.leaf});
+function bgPush(){const cur=bgSnap();if(cur===bg.last)return;bg.hist.push(bg.last);if(bg.hist.length>120)bg.hist.shift();bg.fut=[];bg.last=cur;bg.dirty=true;}
+function bgRestore(str){const s=JSON.parse(str);bg.nodes=s.n;bg.leaf=s.l;bg.last=str;if(bg.sel&&!bgNode(bg.sel))bg.sel=null;if(bg.pend&&!bgNode(bg.pend.par))bg.pend=null;if(!bg.nodes.length)bg.stage='main';bgRender();renderSide();renderSubbar();updateHint();}
+function bgUndo(){if(!bg.hist.length)return toast('Nothing to undo');bg.fut.push(bgSnap());bgRestore(bg.hist.pop());bg.dirty=true;}
+function bgRedo(){if(!bg.fut.length)return toast('Nothing to redo');bg.hist.push(bgSnap());bgRestore(bg.fut.pop());bg.dirty=true;}
+/* change something as one undo step */
+function bgSet(f,quiet){f();bgPush();bgRender();if(!quiet){renderSide();renderSubbar();updateHint();}}
+function bgStart(o,stage){if(bg)bgEnd(false,true);mpClearGhost();mpClearFx();let nodes=[],leaf=Object.assign(clone(mpP('branch'))),M=new THREE.Matrix4(),obj=null,col=MPT.branch.col;
+  if(o){const s=geoSrc(o);if(!mpIsObj(s)||!['tree','branch'].includes(s.src.g)||s.edited){o=null;}else{mpFill(s.src);if(s.src.g==='tree'){nodes=MPG.treeNodes(Object.assign({},MPG.TREE_DEF,s.src.p));Object.keys(s.src.p).forEach(k=>{if(k.startsWith('leaf'))leaf[k]=clone(s.src.p[k]);});leaf.seed=s.src.p.seed;}else{nodes=clone(s.src.nodes||MPG.legacyNodes(s.src));leaf=Object.assign(leaf,clone(s.src.p));}
+    nodes.forEach(n=>{delete n.role;delete n.az;delete n.h0;delete n.hs;});M=objMatrix(o);obj=o.id;col=o.color;const v=views.get(o.id);if(v)v.group.visible=false;}}
+  bg={obj,M,Minv:M.clone().invert(),nodes,leaf,col,stage:stage||(nodes.length?'branch':'main'),sel:null,pend:null,draw:null,hov:null,hist:[],fut:[],group:false,mesh:null,fx:null,E:[],Emap:new Map(),dirty:false,cancelArm:0};
+  if(bg.stage==='leaves'&&bg.leaf.leaf==='none')bg.leaf.leaf='clumps';
+  bg.last=bgSnap();select(null);bgRender();renderSubbar();renderSide();updateHint();
+  if(o)toast(`Editing ${o.name} — click any branch to change it, or press on one and drag to grow more`,'ok');}
+function bgClearVis(){if(!bg)return;if(bg.mesh){fxGroup.remove(bg.mesh);bg.mesh.geometry.dispose();bg.mesh=null;}if(bg.fx){fxGroup.remove(bg.fx);bg.fx.traverse(c=>{if(c.geometry)c.geometry.dispose();});bg.fx=null;}}
+function bgLeafMesh(){if(!isLeafObj(bg.leaf))return null;return mpLeafMeshOf(byId(String(bg.leaf.leaf).slice(4)));}
+function bgRender(extra){if(!bg)return;const nodes=extra?bg.nodes.concat([extra]):bg.nodes;const r=MPG.structure(nodes,bg.leaf,bgLeafMesh(),null);bg.E=r.Es;bg.Emap=new Map(r.Es.map(E=>[E.id,E]));
+  if(bg.mesh){fxGroup.remove(bg.mesh);bg.mesh.geometry.dispose();bg.mesh=null;}
+  if(r.mesh.faces.length){const g=meshGeometry(r.mesh.verts,r.mesh.faces,bg.col||'#8a5a3b',true,false,{fcol:r.mesh.fcol}).geom;bg.mesh=new THREE.Mesh(g,bgMat);bg.mesh.matrixAutoUpdate=false;bg.mesh.matrix.copy(bg.M);bg.mesh.renderOrder=2;fxGroup.add(bg.mesh);}
+  bgFx();}
+function bgFx(){if(!bg)return;if(bg.fx){fxGroup.remove(bg.fx);bg.fx.traverse(c=>{if(c.geometry)c.geometry.dispose();});bg.fx=null;}const g=new THREE.Group();g.matrixAutoUpdate=false;g.matrix.copy(bg.M);
+  const line=(E,mat)=>{if(!E)return;const pos=[];for(let i=1;i<E.P.length;i++)pos.push(...E.P[i-1],...E.P[i]);const l=fatLines(pos,mat);l.renderOrder=11;l.matrixAutoUpdate=false;g.add(l);};
+  const S=bg.sel&&bg.Emap.get(bg.sel);
+  if(S){if(bg.group)bgDesc(S.id).forEach(id=>line(bg.Emap.get(id),bgGrpLine));if(S.par)line(bg.Emap.get(S.par),bgParLine);line(S,bgSelLine);g.add(ptsOverlay(S.P[0],0xf2a65a,11,false));}
+  if(bg.pend){const E=bg.Emap.get(bg.pend.par);if(E){const a=MPG.sampleE(E,bg.pend.u);g.add(ptsOverlay(a.p,0xffffff,15,false));g.add(ptsOverlay(a.p,0x8a5cff,9,false));}}
+  if(bg.hov&&!bg.draw&&!mpDrag){const E=bg.Emap.get(bg.hov.par);if(E){const a=MPG.sampleE(E,bg.hov.u);g.add(ptsOverlay(a.p,bg.stage==='leaves'?0x6cc070:0x8a5cff,13,false));if(bg.stage!=='leaves'&&bg.stage!=='main'&&bg.hov.par!==bg.sel)line(E,bgGrpLine);}}
+  if(bg.draw&&bg.draw.pts.length>1){const pos=[];const L=bg.draw.pts.map(q=>new THREE.Vector3(...q).applyMatrix4(bg.Minv).toArray());for(let i=1;i<L.length;i++)pos.push(...L[i-1],...L[i]);const l=fatLines(pos,mpLineMat);l.renderOrder=12;g.add(l);}
+  fxGroup.add(g);bg.fx=g;}
+/* which branch is under the pointer, and where along it */
+function bgPick(ev){if(!bg||!bg.E.length)return null;setRay(ev);const R=ray.ray.clone().applyMatrix4(bg.Minv),cam=camA(),rect=canvas.getBoundingClientRect();const sc=new THREE.Vector3();bg.M.decompose(new THREE.Vector3(),new THREE.Quaternion(),sc);const SC=Math.max(sc.x,sc.y,sc.z)||1;
+  const v0=new THREE.Vector3(),v1=new THREE.Vector3(),pr=new THREE.Vector3(),ps=new THREE.Vector3();let best=null;
+  bg.E.forEach(E=>{if(E.id==='draft')return;for(let i=1;i<E.P.length;i++){v0.fromArray(E.P[i-1]);v1.fromArray(E.P[i]);const d2=R.distanceSqToSegment(v0,v1,pr,ps),wp=ps.clone().applyMatrix4(bg.M),D=wp.distanceTo(cam.position);
+    const px=(cam.isPerspectiveCamera?2*D*Math.tan(cam.fov*Math.PI/360):(cam.top-cam.bottom)/(cam.zoom||1))/Math.max(1,rect.height)/SC,rad=Math.max(E.R[i-1],E.R[i])+px*8;
+    if(d2<=rad*rad){const t=pr.distanceTo(R.origin);if(!best||t<best.t-1e-6){const seg=v0.distanceTo(v1)||1e-9,k=ps.distanceTo(v0)/seg,u=(E.C[i-1]+k*(E.C[i]-E.C[i-1]))/(E.C[E.C.length-1]||1);best={t,E,u:clamp(u,0,1),p:ps.toArray()};}}}});
+  return best;}
+function bgPlanePoint(ev,anchorW,upright){setRay(ev);const n=camA().getWorldDirection(new THREE.Vector3());if(upright){n.y=0;if(n.lengthSq()<1e-6)n.set(0,0,1);}n.normalize();return rayPlane(anchorW,n);}
+function bgDown(ev){if(!bg)bgStart(null);ctlA().enabled=false;gesture={kind:'none'};const st=bg.stage,h=bgPick(ev);
+  if(st==='leaves'){if(!h){bgSelectNode(null);return true;}bgToggleLeaf(h.E.id,ev.shiftKey);return true;}
+  if(st==='main'){if(h){bgSelectNode(h.E.id);return true;}const hit=mpPlaceHit(ev);if(!hit)return true;const w=hit.p.clone();
+    if(!bg.nodes.length&&!bg.obj){bg.M=new THREE.Matrix4().makeTranslation(w.x,w.y,w.z);bg.Minv=bg.M.clone().invert();}
+    bg.draw={root:true,anchorW:w,pts:[w.toArray()],lx:ev.clientX,ly:ev.clientY,moved:false};bg.pend=null;gesture={kind:'mp'};mpDrag={kind:'bg'};bgFx();return true;}
+  if(!bg.nodes.length){bg.stage='main';renderSubbar();renderSide();return bgDown(ev);}
+  let par=null,u=0,from=null;if(h){par=h.E.id;u=h.u;from=h.p;}else if(bg.pend&&bg.Emap.get(bg.pend.par)){par=bg.pend.par;u=bg.pend.u;from=MPG.sampleE(bg.Emap.get(par),u).p;}
+  if(!par){bgSelectNode(null);bg.pend=null;bgFx();return true;}
+  const w=new THREE.Vector3(...from).applyMatrix4(bg.M);bg.draw={par,u,anchorW:w,pts:[w.toArray()],lx:ev.clientX,ly:ev.clientY,moved:false,onHit:!!h};gesture={kind:'mp'};mpDrag={kind:'bg'};return true;}
+function bgDraftNode(dd){const d=dd||bg.draw;if(!d||d.pts.length<2)return null;const L=d.pts.map(q=>new THREE.Vector3(...q).applyMatrix4(bg.Minv).toArray()),o=L[0],len=MPG.plen(L);
+  let pts=L.map(q=>[q[0]-o[0],q[1]-o[1],q[2]-o[2]]);if(pts.length>14)pts=MPG.resample(pts,Math.max(4,Math.min(14,Math.round(len/0.3)+1)));pts=pts.map(q=>q.map(v=>+v.toFixed(3)));
+  if(d.root){const t=bgDefs.main;return {id:'draft',par:null,base:o.map(v=>+v.toFixed(3)),pts,r0:t.r0,r1:t.r1,taper:t.taper,seg:t.seg,sides:t.sides,bend:t.bend,form:'drawn'};}
+  const E=bg.Emap.get(d.par);if(!E)return null;const lvl=bgLevel(d.par)+1,t=bgDefs[bgTier(lvl)],pr=MPG.sampleE(E,d.u).r,r0=+Math.max(0.006,pr*t.k).toFixed(3);
+  return {id:'draft',par:d.par,u:+d.u.toFixed(3),pts,r0,r1:+Math.min(r0,t.r1).toFixed(3),taper:t.taper,seg:t.seg,sides:t.sides,bend:t.bend,form:'drawn'};}
+function bgDrawMove(ev){const d=bg&&bg.draw;if(!d)return;if(Math.hypot(ev.clientX-d.lx,ev.clientY-d.ly)<7)return;const q=bgPlanePoint(ev,d.anchorW,!!d.root);if(!q)return;d.lx=ev.clientX;d.ly=ev.clientY;d.pts.push(q.toArray());d.moved=true;
+  if(!bgDrawMove.r)bgDrawMove.r=requestAnimationFrame(()=>{bgDrawMove.r=0;if(bg&&bg.draw)bgRender(bgDraftNode());});}
+function bgDrawEnd(ev){const d=bg&&bg.draw;if(!d)return;bg.draw=null;const n=d.moved?bgDraftNode(d):null,len=n?MPG.plen(n.pts):0;
+  if(!n||len<0.08){bgRender();if(d.root){toast('Hold the mouse down and drag upward to draw the main branch');return;}
+    /* a click: pick that branch and remember the spot, so a drag from anywhere grows from here */
+    if(d.onHit){bg.pend={par:d.par,u:d.u};bgSelectNode(d.par);}return;}
+  n.id=uid();bg.nodes.push(n);bg.sel=n.id;bg.pend=null;bgPush();bgRender();renderSide();renderSubbar();updateHint();
+  if(d.root&&bg.nodes.filter(x=>!x.par).length===1)toast('Main branch drawn — shape it on the right, then press Confirm main branch','ok');}
+function bgHover(ev){if(!bg)return;if(bg.stage==='main'&&bg.nodes.length===0){bg.hov=null;bgFx();return;}const h=bgPick(ev);const nh=h?{par:h.E.id,u:h.u}:null;bg.hov=nh;canvas.style.cursor=h?'crosshair':'';bgFx();}
+function bgSelectNode(id){if(!bg)return;bg.sel=id;bgFx();renderSide();renderSubbar();updateHint();}
+function bgIsLeafy(id){const n=bgNode(id),E=bg.Emap.get(id);if(!n||!E)return false;if(n.lv===true)return true;if(n.lv===false)return false;const w=bg.leaf.leafWhere||'outer';return (w==='all'&&(E.lvl>0||!E.kids))||(w==='outer'&&!E.kids);}
+function bgToggleLeaf(id,group){const on=!bgIsLeafy(id);bgSet(()=>{if(bg.leaf.leaf==='none')bg.leaf.leaf='clumps';[id].concat(group?bgDesc(id):[]).forEach(i=>{const n=bgNode(i);if(n)n.lv=on;});});bg.sel=id;bgFx();toast(on?(group?'Leaves on this branch and everything growing from it':'Leaves on'):(group?'Leaves off for this whole group':'Leaves off'));}
+function bgStage(st){if(!bg)return;if(st!=='main'&&!bg.nodes.length)return toast('Draw the main branch first');bg.stage=st;bg.pend=null;if(st==='leaves'&&bg.leaf.leaf==='none'){bgSet(()=>{bg.leaf.leaf='clumps';},true);}bgFx();renderSubbar();renderSide();updateHint();}
+function bgDelete(id){const n=bgNode(id);if(!n)return;const kill=new Set([id].concat(bgDesc(id)));bgSet(()=>{bg.nodes=bg.nodes.filter(x=>!kill.has(x.id));if(bg.sel&&kill.has(bg.sel))bg.sel=n.par||null;if(bg.pend&&kill.has(bg.pend.par))bg.pend=null;if(!bg.nodes.length)bg.stage='main';});toast(kill.size>1?`Deleted ${kill.size} branches`:'Branch deleted');}
+function bgDuplicate(id){const n=bgNode(id);if(!n)return;const ids=[id].concat(bgDesc(id)),map=new Map(ids.map(i=>[i,uid()]));bgSet(()=>{ids.forEach(i=>{const c=clone(bgNode(i));c.id=map.get(i);if(i===id){if(c.par){c.u=+clamp((+c.u||0.5)+((+c.u||0.5)>0.7?-0.15:0.15),0.05,1).toFixed(3);c.yaw=((+c.yaw||0)+137)%360;if(c.yaw>180)c.yaw-=360;}else c.base=[(c.base||[0,0,0])[0]+Math.max(0.6,(+c.r0||0.3)*5),(c.base||[0,0,0])[1],(c.base||[0,0,0])[2]];}else c.par=map.get(c.par);bg.nodes.push(c);});bg.sel=map.get(id);});toast('Duplicated — it grows from a new spot on the same parent');}
+function bgEnd(apply,quiet){if(!bg)return;const b=bg;bgClearVis();bg=null;canvas.style.cursor='';const ov=b.obj&&byId(b.obj);if(ov){const v=views.get(ov.id);if(v)v.group.visible=true;}
+  const nodes=b.nodes.filter(n=>n.id!=='draft').map(n=>{const c=clone(n);Object.keys(c).forEach(k=>{if(c[k]===undefined)delete c[k];});return c;}),leaf=clone(b.leaf);
+  if(apply&&nodes.length){if(ov){const s=geoSrc(ov);s.src={type:'mp',g:'branch',p:leaf,nodes};s.edited=false;mpRegen(ov);select({id:ov.id,type:'object'});xLabel='Edited the branches of '+ov.name;commit();if(!quiet)toast(`${ov.name} updated — select it any time and press Edit in Branch Generator`,'ok');}
+    else{const e=new THREE.Vector3();e.setFromMatrixPosition(b.M);const o=mpMake('branch',leaf,{nodes},e.toArray(),[0,0,0,1]);if(o){o.name=nextName('Tree');mpFinish(o,'Built '+o.name);}}}
+  else if(apply&&!nodes.length&&!quiet)toast('Nothing to create yet — draw the main branch first');
+  if(!quiet){renderSubbar();renderSide();updateHint();}}
+function bgLeave(){if(!bg)return;if(bg.dirty&&bg.nodes.length){bgEnd(true,true);toast('Your branches were kept — select them and press Edit in Branch Generator to keep going','ok');}else bgEnd(false,true);}
+function bgFinish(){if(!bg)return;if(!bg.nodes.length)return toast('Draw the main branch first');const keep=mpS.keep;bgEnd(true);if(mpKey(tool)==='branch'&&!keep)setTool('select');}
+function bgCancel(){if(!bg)return;if(bg.dirty&&Date.now()-bg.cancelArm>2500){bg.cancelArm=Date.now();return toast('Press Cancel again to throw these branches away');}const was=bg.obj;bgEnd(false);if(was)select({id:was,type:'object'});setTool('select');toast(was?'Changes thrown away':'Cancelled');}
+function bgKey(e,k,mod){if(mod&&k==='z'){e.preventDefault();e.shiftKey?bgRedo():bgUndo();return true;}if(mod&&k==='y'){e.preventDefault();bgRedo();return true;}if(mod)return false;
+  if(k==='enter'){e.preventDefault();bgFinish();return true;}
+  if(k==='escape'){if(bg.draw){bg.draw=null;mpDrag=null;bgRender();return true;}if(bg.pend){bg.pend=null;bgFx();return true;}if(bg.sel){bgSelectNode(null);return true;}return true;}
+  if((k==='delete'||k==='backspace')&&bg.sel){e.preventDefault();bgDelete(bg.sel);return true;}
+  if(['1','2','3','4'].includes(k)){bgStage(BG_STAGES[+k-1][0]);return true;}
+  return false;}
+function bgHint(){if(!bg)return 'Drag upward from the ground to draw the main branch';if(bg.draw)return bg.draw.root?'Keep dragging upward — let go to finish the main branch':'Drag out the new branch — let go to grow it';
+  const st=bg.stage;if(st==='main')return bg.nodes.length?'Drag up from the ground again to add another stem · Click a stem to shape it · Press Confirm when ready · Ctrl+Z undoes':'Hold the mouse down on the ground and drag upward to draw the main branch';
+  if(st==='leaves')return 'Click a branch to give it leaves or take them away · Shift-click does a branch and everything growing from it';
+  return (st==='branch'?'Press on the trunk and drag outward to grow a branch':'Press on a branch and drag outward to grow a smaller branch or twig')+' · Click a branch to select it · Delete removes it · Enter creates the tree';}
+function bgSubbarHtml(){const has=bg&&bg.nodes.length,st=bg?bg.stage:'main';
+  return `<div class="seg bgsteps" id="bgSteps">${BG_STAGES.map(([k,l],i)=>`<button data-bgst="${k}" class="${st===k?'on':''}" ${k!=='main'&&!has?'disabled':''} data-tip="Step ${i+1}: ${l}|${['Draw the trunk or main stems','Click the trunk and drag to add branches','Click branches to add smaller branches and twigs','Choose leaves and which branches carry them'][i]} · Key ${i+1}"><b>${i+1}</b> ${BG_SHORT[i]}</button>`).join('')}</div><span class="tsep2"></span>
+  <button class="iconbtn" id="bgUndo" data-tip="Undo|Ctrl+Z" aria-label="Undo" ${bg&&bg.hist.length?'':'disabled'}>↶</button><button class="iconbtn" id="bgRedo" data-tip="Redo|Ctrl+Shift+Z" aria-label="Redo" ${bg&&bg.fut.length?'':'disabled'}>↷</button><span class="tsep2"></span>
+  <button class="btn sm ghost" id="bgCancel">Cancel</button><button class="btn sm primary" id="bgDone" ${has?'':'disabled'}>${ICON(IC.check)}${bg&&bg.obj?'Apply':'Create'}</button>`;}
+function bgBindSubbar(){const s=xget('bgSteps');if(s)s.onclick=e=>{const b=e.target.closest('[data-bgst]');if(!b||b.disabled)return;bgStage(b.dataset.bgst);};onx('bgUndo','onclick',()=>bg&&bgUndo());onx('bgRedo','onclick',()=>bg&&bgRedo());onx('bgCancel','onclick',bgCancel);onx('bgDone','onclick',bgFinish);}
+/* ---------- the side panel: stage settings, the selected branch, the hierarchy ---------- */
+function bgTierRows(t,lbl){const d=bgDefs[t],pre='bgD_'+t+'_';return `<div class="flbl" style="margin-top:12px">${lbl}</div><div class="mpprm">`+(t==='main'?sl(pre+'r0','Starting thickness',d.r0,0.02,2,0.01):`<div data-tip="Starting thickness|Compared with the branch it grows from">`+sl(pre+'k','Starting thickness (×parent)',d.k,0.15,0.95,0.01)+'</div>')+sl(pre+'r1','Ending thickness',d.r1,0.003,0.6,0.001)+sl(pre+'taper','Taper strength',d.taper,0.2,3,0.05)+sl(pre+'bend','Curvature',d.bend,-1,1,0.05)+sl(pre+'seg','Segments (0 = auto)',d.seg,0,20,1)+sl(pre+'sides','Sides (low poly)',d.sides,3,12,1)+'</div>';}
+function bgSelHtml(){const n=bgNode(bg.sel),E=bg.Emap.get(bg.sel);if(!n||!E)return '';const names=bgNames(),me=names.get(n.id)||{name:'Branch',lvl:0},par=n.par&&names.get(n.par),pre='bgS_',root=!n.par,lv=n.lv===true?'on':n.lv===false?'off':'auto';
+  let h=`<section class="sec mpsec bgsel" id="bgSelSec"><h3 class="mph"><i class="bgdot t${Math.min(me.lvl,3)}"></i>${esc(me.name)}<span class="pill">${['Main stem','Branch','Smaller branch','Twig'][Math.min(me.lvl,3)]}</span></h3>${par?`<p class="note">Grows from <a href="#" class="linkbtn" id="bgSelPar">${esc(par.name)}</a> · ${bgKids(n.id).length} growing from it</p>`:`<p class="note">${bgKids(n.id).length} ${plural(bgKids(n.id).length,'branch','branches')} growing from it</p>`}<div class="mpprm">`;
+  h+=sl(pre+'len',root?'Height (length)':'Length',+E.L.toFixed(2),0.05,Math.max(20,+(E.L*3).toFixed(1)),0.01)+sl(pre+'r0','Starting thickness',+(+n.r0).toFixed(3),0.004,2,0.001)+sl(pre+'r1','Ending thickness',+(+n.r1).toFixed(3),0.003,1,0.001)+sl(pre+'taper','Taper strength',+n.taper||1,0.2,3,0.05)+sl(pre+'bend','Curvature',+n.bend||0,-1,1,0.05);
+  h+=`<div class="flbl">Direction</div>`+sl(pre+'yaw','Turn (°)',+n.yaw||0,-180,180,1)+sl(pre+'tilt','Tilt (°)',+n.tilt||0,-90,90,1)+(root?'':`<div data-tip="Position|Slide where it grows along ${esc(par?par.name:'its parent')}">`+sl(pre+'u','Position on parent',+n.u||0.5,0.02,1,0.01)+'</div>');
+  h+=`<div class="fld"><label>Overall shape</label><div class="seg" id="bgSelForm">${[['drawn','As drawn'],['smooth','Smooth'],['straight','Straight']].map(([v,l])=>`<button data-v="${v}" class="${(n.form||'drawn')===v?'on':''}">${l}</button>`).join('')}</div></div>`;
+  h+=sl(pre+'seg','Segments (0 = auto)',n.seg|0,0,20,1)+sl(pre+'sides','Sides (low poly)',n.sides|0||6,3,12,1);
+  h+=`<div class="fld"><label>Leaves on this branch</label><div class="seg" id="bgSelLv">${[['auto','Automatic'],['on','On'],['off','Off']].map(([v,l])=>`<button data-v="${v}" class="${lv===v?'on':''}">${l}</button>`).join('')}</div></div>`;
+  h+=`<label class="chk mpchk" data-tip="Whole group|Thickness, length, taper and shape changes also apply to every branch growing from this one. Turning and tilting always carry them along."><input type="checkbox" id="bgGroup" ${bg.group?'checked':''}> Change its smaller branches too</label></div>`;
+  h+=`<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn sm" id="bgDup">${ICON(IC.copy)}Duplicate</button><button class="btn sm ghost danger" id="bgDel">${ICON(IC.trash)}Delete</button><button class="btn sm ghost" id="bgDesel">Done</button></div></section>`;return h;}
+function bgTreeHtml(){const names=bgNames();if(!bg.nodes.length)return '';const rows=[];const walk=(id,d)=>{bg.nodes.filter(n=>(n.par||null)===id).forEach(n=>{const m=names.get(n.id)||{name:'?',lvl:d},lf=bgIsLeafy(n.id);rows.push(`<button class="bgrow${bg.sel===n.id?' on':''}${bg.sel&&bgNode(bg.sel)&&bgNode(bg.sel).par===n.id?' par':''}" data-bgn="${n.id}" style="padding-left:${8+d*14}px"><i class="bgdot t${Math.min(d,3)}"></i><span>${esc(m.name)}</span>${lf?`<em data-tip="Has leaves">${ICON(IC.mp_leaf)}</em>`:''}${bgKids(n.id).length?`<small>${bgKids(n.id).length}</small>`:''}</button>`);if(rows.length<400)walk(n.id,d+1);});};walk(null,0);
+  return `<section class="sec mpsec"><h3>Branch hierarchy <span class="pill">${bg.nodes.length}</span></h3><p class="note">Click a branch to select it. Purple: selected · orange: its parent.</p><div class="bgtree" id="bgTree">${rows.join('')}</div></section>`;}
+function bgPanelHtml(){if(!bg)return `<section class="sec mpsec">${mpHeadHtml('branch')}<p class="note">Getting ready…</p></section>`;const st=bg.stage,i=BG_STAGES.findIndex(s=>s[0]===st),has=bg.nodes.length,roots=bg.nodes.filter(n=>!n.par).length;
+  let h=`<section class="sec mpsec" id="bgStageSec">${mpHeadHtml('branch',true)}<div class="bgstage"><b>Step ${i+1} of 4 · ${BG_STAGES[i][1]}</b>`;
+  if(st==='main'){h+=`<span>${has?'Click a stem to shape it below. Drag up from the ground again for another stem.':'Hold the mouse down on the ground and <b>drag upward</b>. It starts thick at the bottom and thins toward the top.'}</span></div>`;
+    if(has)h+=`<button class="btn sm primary wide" id="bgConfirm" style="margin-top:10px">${ICON(IC.check)}Confirm main branch${roots>1?'es':''} — add branches</button>`;
+    else{const o=sel&&byId(sel.id),s=o&&geoSrc(o);if(s&&mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited)h+=`<button class="btn sm wide" id="bgEditSel" style="margin-top:10px">${ICON(IC.mp_branch)}Edit “${esc(o.name)}” instead</button>`;}
+    h+=bgTierRows('main',roots?'Settings for the next stem you draw':'Main branch settings');}
+  else if(st==='branch'||st==='small'){h+=`<span>${st==='branch'?'<b>Press on the trunk</b> right where a branch should grow, then <b>drag outward</b> to draw it.':'<b>Press on any branch</b> and <b>drag outward</b> for a smaller branch — then on those for twigs.'} A click just selects a branch and marks the spot.</span></div>`;
+    h+=bgTierRows(st,st==='branch'?'New branch settings':'New smaller branch & twig settings');
+    h+=`<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">${st==='branch'?'<button class="btn sm" id="bgNext">Next: smaller branches →</button>':'<button class="btn sm" id="bgNext">Next: leaves →</button>'}</div>`;}
+  else{h+=`<span><b>Click branches</b> to give them leaves or take them away. Shift-click does a whole group.</span></div><div class="row" style="margin:10px 0 4px;gap:6px;flex-wrap:wrap"><button class="btn sm" id="bgLfAll">Leaves on all outer branches</button><button class="btn sm ghost" id="bgLfClr">Clear my picks</button></div>`+mpParamRows('branch',bg.leaf,'bgL_');}
+  h+=`<div class="bgkeys note">Ctrl+Z undo · Ctrl+Shift+Z redo · Enter ${bg.obj?'applies':'creates'} · Esc deselects</div></section>`;
+  if(bg.sel)h+=bgSelHtml();h+=bgTreeHtml();return h;}
+function bgBindPanel(){if(!bg)return;const st=bg.stage;
+  onx('bgConfirm','onclick',()=>{bgStage('branch');toast('Now press on the trunk and drag out your first branch');});onx('bgNext','onclick',()=>bgStage(st==='branch'?'small':'leaves'));
+  onx('bgEditSel','onclick',()=>{const o=sel&&byId(sel.id);if(o)bgStart(o);});
+  if(st!=='leaves'){const t=st==='main'?'main':st;['r0','k','r1','taper','bend','seg','sides'].forEach(k=>bindSl('bgD_'+t+'_'+k,(v,done)=>{bgDefs[t][k]=k==='seg'||k==='sides'?Math.round(v):v;if(done)LS.set('vexel.bgDef',bgDefs);}));}
+  else{const sec=xget('bgStageSec');if(sec)mpBindParams('branch',bg.leaf,'bgL_',sec,(key,done)=>{bgRender();if(done){bgPush();renderSubbar();}});
+    onx('bgLfAll','onclick',()=>bgSet(()=>{bg.leaf.leafWhere='outer';if(bg.leaf.leaf==='none')bg.leaf.leaf='clumps';bg.nodes.forEach(n=>delete n.lv);}));onx('bgLfClr','onclick',()=>bgSet(()=>{bg.nodes.forEach(n=>delete n.lv);}));}
+  const tr=xget('bgTree');if(tr){tr.onclick=e=>{const b=e.target.closest('[data-bgn]');if(!b)return;bgSelectNode(bg.sel===b.dataset.bgn?null:b.dataset.bgn);};const on=tr.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});}
+  const n=bgNode(bg.sel);if(!n)return;const pre='bgS_',grp=()=>bg.group?bgDesc(n.id).map(bgNode).filter(Boolean):[];
+  const live=(f,done)=>{f();bgRender();if(done){bgPush();renderSubbar();setTimeout(renderSide,0);}};
+  bindSl(pre+'len',(v,done)=>live(()=>{const E=bg.Emap.get(n.id);if(!E||E.L<1e-6)return;const k=Math.max(0.01,v)/E.L;n.ls=+Math.max(0.02,(+n.ls||1)*k).toFixed(4);grp().forEach(c=>c.ls=+Math.max(0.02,(+c.ls||1)*k).toFixed(4));},done));
+  ['r0','r1'].forEach(key=>bindSl(pre+key,(v,done)=>live(()=>{const old=+n[key]||0.01,k=v/old;n[key]=+v.toFixed(4);if(key==='r0'&&n.r1>n.r0)n.r1=n.r0;grp().forEach(c=>{c[key]=+Math.max(0.003,(+c[key]||0.01)*k).toFixed(4);});},done)));
+  ['taper','bend','seg','sides'].forEach(key=>bindSl(pre+key,(v,done)=>live(()=>{const val=key==='seg'||key==='sides'?Math.round(v):v;n[key]=val;grp().forEach(c=>c[key]=val);},done)));
+  ['yaw','tilt','u'].forEach(key=>bindSl(pre+key,(v,done)=>live(()=>{n[key]=key==='u'?+v.toFixed(3):v;},done)));
+  const f=xget('bgSelForm');if(f)f.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;bgSet(()=>{n.form=b.dataset.v;grp().forEach(c=>c.form=b.dataset.v);});};
+  const lv=xget('bgSelLv');if(lv)lv.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;bgSet(()=>{if(b.dataset.v==='auto')delete n.lv;else n.lv=b.dataset.v==='on';if(n.lv&&bg.leaf.leaf==='none')bg.leaf.leaf='clumps';});};
+  onx('bgGroup','onchange',e=>{bg.group=e.target.checked;bgFx();});onx('bgDup','onclick',()=>bgDuplicate(n.id));onx('bgDel','onclick',()=>bgDelete(n.id));onx('bgDesel','onclick',()=>bgSelectNode(null));
+  onx('bgSelPar','onclick',e=>{e.preventDefault();bgSelectNode(n.par);});}
 
 /* ---------- boot ---------- */
 $('#bootErr').classList.add('hidden');$('#dash').classList.remove('hidden');renderDash();cloudInit();
