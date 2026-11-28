@@ -394,7 +394,7 @@ input.tgl:checked::after{transform:translateX(18px)}
       <div id="viewbtns">
         <button class="iconbtn" id="zoomIn" data-tip="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="iconbtn" id="zoomOut" data-tip="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <button class="iconbtn" id="fitBtn" data-tip="Show everything|Frame all objects|F"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+        <button class="iconbtn" id="fitBtn" data-tip="Show everything|Frame all objects|Home"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
       </div>
     </div>
     <aside id="side">
@@ -632,11 +632,95 @@ function zipBytes(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
     cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length;}
   const cds=cd.reduce((s,a)=>s+a.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
   return [...parts,...cd,new Uint8Array(e.buffer)];}
+/* ---------- topology editing: divide, bevel, fill, delete ---------- */
+const ekey=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const dist3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function areaVec(V,f){let x=0,y=0,z=0;for(let i=0;i<f.length;i++){const a=V[f[i]],b=V[f[(i+1)%f.length]];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}return [x/2,y/2,z/2];}
+function edgeMap(F){const m=new Map();F.forEach((f,fi)=>f.forEach((a,i)=>{const b=f[(i+1)%f.length],k=ekey(a,b);let e=m.get(k);if(!e)m.set(k,e={a,b,f:[]});e.f.push(fi);}));return m;}
+function compactMesh(V,F){const re=new Int32Array(V.length).fill(-1),nv=[],nf=[];F.forEach(f=>{const g=f.filter((v,i)=>v!==f[(i+1)%f.length]);if(g.length>=3)nf.push(g);});nf.forEach(f=>f.forEach(i=>{if(re[i]<0){re[i]=nv.length;nv.push(V[i].slice());}}));return {verts:nv,faces:nf.map(f=>f.map(i=>re[i]))};}
+/* split one face into a grid (quads), a triangle grid (triangles) or a web (other shapes) */
+function subFace(V,f,n,split){const m=n+1,add=p=>{V.push(p);return V.length-1;},out=[];
+  if(f.length===4){const B=split(f[0],f[1]),R=split(f[1],f[2]),T=split(f[3],f[2]),L=split(f[0],f[3]);const P0=V[f[0]],P1=V[f[1]],P2=V[f[2]],P3=V[f[3]],G=[];
+    for(let j=0;j<=m;j++){G.push([]);for(let i=0;i<=m;i++){let id;if(j===0)id=B[i];else if(j===m)id=T[i];else if(i===0)id=L[j];else if(i===m)id=R[j];else{const u=i/m,v=j/m;id=add([0,1,2].map(k=>(1-v)*V[B[i]][k]+v*V[T[i]][k]+(1-u)*V[L[j]][k]+u*V[R[j]][k]-((1-u)*(1-v)*P0[k]+u*(1-v)*P1[k]+u*v*P2[k]+(1-u)*v*P3[k])));}G[j].push(id);}}
+    for(let j=0;j<m;j++)for(let i=0;i<m;i++)out.push([G[j][i],G[j][i+1],G[j+1][i+1],G[j+1][i]]);return out;}
+  if(f.length===3){const A=split(f[0],f[1]),C=split(f[0],f[2]),E=split(f[1],f[2]),P0=V[f[0]],P1=V[f[1]],P2=V[f[2]],G=new Map();
+    const get=(i,j)=>{const k=i+','+j;if(G.has(k))return G.get(k);let id=j===0?A[i]:i===0?C[j]:i+j===m?E[j]:null;if(id==null)id=add([0,1,2].map(q=>P0[q]+i/m*(P1[q]-P0[q])+j/m*(P2[q]-P0[q])));G.set(k,id);return id;};
+    for(let j=0;j<m;j++)for(let i=0;i+j<m;i++){out.push([get(i,j),get(i+1,j),get(i,j+1)]);if(i+j<m-1)out.push([get(i+1,j),get(i+1,j+1),get(i,j+1)]);}return out;}
+  const Bd=[];f.forEach((a,i)=>Bd.push(...split(a,f[(i+1)%f.length]).slice(0,-1)));const c=faceCenter(V,f),K=Bd.length,rings=[];
+  for(let r=1;r<=n;r++)rings.push(Bd.map(b=>add(lerp3(c,V[b],r/m))));rings.push(Bd);const ci=add(c);
+  for(let j=0;j<K;j++){const j2=(j+1)%K;out.push([ci,rings[0][j],rings[0][j2]]);for(let r=0;r<rings.length-1;r++)out.push([rings[r][j],rings[r+1][j],rings[r+1][j2],rings[r][j2]]);}return out;}
+/* divide faces and/or edges with n cuts; neighbours get the new points too so nothing tears */
+function subdivideMesh(m,faces,edges,cuts){const V=m.verts.map(p=>p.slice()),n=Math.max(1,Math.min(16,cuts|0)),cache=new Map();
+  const split=(a,b)=>{const k=ekey(a,b);let mid=cache.get(k);if(!mid){mid=[];const lo=Math.min(a,b),hi=Math.max(a,b);for(let i=1;i<=n;i++){V.push(lerp3(V[lo],V[hi],i/(n+1)));mid.push(V.length-1);}cache.set(k,mid);}return a<b?[a,...mid,b]:[a,...mid.slice().reverse(),b];};
+  const fs=new Set(faces||[]),newEdges=[];
+  (edges||[]).forEach(([a,b])=>{const s=split(a,b);for(let i=0;i+1<s.length;i++)newEdges.push([s[i],s[i+1]]);});
+  const out=[],mark=[];
+  m.faces.forEach((f,fi)=>{if(fs.has(fi)&&f.length>=3){f.forEach((a,i)=>split(a,f[(i+1)%f.length]));subFace(V,f,n,split).forEach(g=>{out.push(g);mark.push(1);});}else{out.push(f.slice());mark.push(0);}});
+  const res=out.map(f=>{const g=[];f.forEach((a,i)=>{const b=f[(i+1)%f.length];g.push(a);if(cache.has(ekey(a,b)))g.push(...split(a,b).slice(1,-1));});return g;});
+  return {mesh:{verts:V,faces:res},newFaces:mark.map((x,i)=>x?i:-1).filter(i=>i>=0),newEdges};}
+/* bevel edges: w = width, segs = number of faces across the bevel. returns null if it can't. */
+function bevelMesh(m,edges,w,segs){const V=m.verts.map(p=>p.slice()),F=m.faces,s=Math.max(1,Math.min(24,segs|0)),EM=edgeMap(F),B=new Set();
+  const dir=new Map();F.forEach((f,fi)=>f.forEach((a,i)=>dir.set(a+'>'+f[(i+1)%f.length],fi)));
+  for(const [a,b] of edges){const k=ekey(a,b),e=EM.get(k);if(e&&e.f.length===2&&dir.has(e.a+'>'+e.b)&&dir.has(e.b+'>'+e.a))B.add(k);}
+  if(!B.size)return null;
+  const bv=new Set();B.forEach(k=>{const e=EM.get(k);bv.add(e.a);bv.add(e.b);});
+  let lim=Infinity;EM.forEach(e=>{if(bv.has(e.a)||bv.has(e.b))lim=Math.min(lim,dist3(V[e.a],V[e.b]));});
+  w=Math.min(w,lim*0.49);if(!(w>1e-6))return null;
+  const reg=new Map(),pt=p=>{const k=p.map(x=>Math.round(x*1e6)).join(',');let i=reg.get(k);if(i==null){i=V.length;V.push(p);reg.set(k,i);}return i;};
+  const unit=(a,b)=>V3a.norm(V3a.sub(V[b],V[a])),N0=V.length,slides=new Map(),slid=(a,b,i)=>{const k=ekey(a,b);let l=slides.get(k);if(!l)slides.set(k,l=new Set());l.add(i);return i;};
+  const corner=F.map(f=>f.map((v,k)=>{const u=f[(k-1+f.length)%f.length],x=f[(k+1)%f.length],bp=B.has(ekey(u,v)),bn=B.has(ekey(v,x));if(!bp&&!bn)return v;
+    const du=unit(v,u),dx=unit(v,x),sn=Math.max(0.08,Math.hypot(...V3a.cross(du,dx)));
+    if(bn&&!bp)return slid(v,u,pt(V3a.add(V[v],V3a.mul(du,Math.min(w/sn,dist3(V[v],V[u])*0.49)))));
+    if(bp&&!bn)return slid(v,x,pt(V3a.add(V[v],V3a.mul(dx,Math.min(w/sn,dist3(V[v],V[x])*0.49)))));
+    return pt(V3a.add(V[v],V3a.mul(V3a.add(du,dx),w/sn)));}));
+  const pos=(fi,v)=>corner[fi][F[fi].indexOf(v)];
+  const arc=(p0,c,p2,t)=>{const a1=V3a.sub(p0,c),a2=V3a.sub(p2,c),l1=Math.hypot(...a1),l2=Math.hypot(...a2);const al=l1&&l2?Math.acos(Math.max(-1,Math.min(1,V3a.dot(a1,a2)/(l1*l2)))):Math.PI;const wt=Math.sin(al/2),b0=(1-t)*(1-t),b1=2*t*(1-t)*wt,b2=t*t,d=b0+b1+b2;return [0,1,2].map(k=>(b0*p0[k]+b1*c[k]+b2*p2[k])/d);};
+  const prof=new Map(),strips=[];
+  B.forEach(k=>{const e=EM.get(k),a=e.a,b=e.b,f1=dir.get(a+'>'+b),f2=dir.get(b+'>'+a);
+    const mk=v=>{const p0=pos(f1,v),p2=pos(f2,v),L=[p0];for(let i=1;i<s;i++)L.push(pt(arc(V[p0],V[v],V[p2],i/s)));L.push(p2);return L;};
+    const A=mk(a),Bp=mk(b);prof.set(k+'@'+a,A);prof.set(k+'@'+b,Bp);for(let i=0;i<s;i++)strips.push([Bp[i],A[i],A[i+1],Bp[i+1]]);});
+  const vf=new Map();F.forEach((f,fi)=>f.forEach(v=>{if(bv.has(v)){let l=vf.get(v);if(!l)vf.set(v,l=[]);l.push(fi);}}));
+  const extra=[],splice=new Map(),sd=new Set();strips.forEach(f=>f.forEach((a,i)=>sd.add(a+'>'+f[(i+1)%f.length])));
+  for(const v of bv){const start=vf.get(v)[0],fan=[];let fi=start,g=0;
+    do{const f=F[fi],x=f[(f.indexOf(v)+1)%f.length];fan.push({fi,x});const nf=dir.get(x+'>'+v);if(nf==null)return null;fi=nf;}while(fi!==start&&g++<128);
+    if(fi!==start)return null;
+    const cyc=[];fan.forEach(({fi,x})=>{cyc.push(pos(fi,v));const k=ekey(v,x);if(B.has(k)){const e=EM.get(k);let L=prof.get(k+'@'+v).slice();if(e.a!==v)L.reverse();cyc.push(...L.slice(1,-1));}});
+    const h=cyc.filter((q,i)=>q!==cyc[(i+1)%cyc.length]);if(h.length<3)continue;
+    const av=areaVec(V,h);if(Math.hypot(...av)<1e-4*w*w)continue;
+    const orig=fan.filter(({fi})=>pos(fi,v)===v).map(o=>o.fi);
+    if(orig.length===1&&h.includes(v)){const fj=orig[0],nn=newell(V,F[fj]),d0=V3a.dot(nn,V[v]);
+      if(h.every(q=>Math.abs(V3a.dot(nn,V[q])-d0)<1e-4*(1+w))){const i=h.indexOf(v);let ch=h.slice(i+1).concat(h.slice(0,i));const f=F[fj],k=f.indexOf(v),u=f[(k-1+f.length)%f.length];
+        const lineD=(p,a,b)=>{const ab=V3a.sub(V[b],V[a]),ap=V3a.sub(V[p],V[a]);const t=V3a.dot(ap,ab)/(V3a.dot(ab,ab)||1);return dist3(V[p],V3a.add(V[a],V3a.mul(ab,t)));};
+        if(lineD(ch[0],v,u)>lineD(ch[ch.length-1],v,u))ch.reverse();splice.set(fj+':'+v,ch);continue;}}
+    let fw=0,rv=0;h.forEach((p,i)=>{const q=h[(i+1)%h.length];if(sd.has(p+'>'+q))fw++;if(sd.has(q+'>'+p))rv++;});
+    let flip=fw>rv;if(!fw&&!rv){let sum=[0,0,0];fan.forEach(({fi})=>{sum=V3a.add(sum,newell(V,F[fi]));});flip=V3a.dot(av,sum)<0;}const poly=flip?h.slice().reverse():h;
+    const nn=V3a.norm(av),c=centroid3(poly.map(i=>V[i])),flat=poly.every(q=>Math.abs(V3a.dot(nn,V3a.sub(V[q],c)))<0.02*w);
+    if(flat||poly.length<=4)extra.push(poly);else{const ci=pt(lerp3(c,V[v],0.37));poly.forEach((q,i)=>extra.push([ci,q,poly[(i+1)%poly.length]]));}}
+  const faces=corner.map((f,fi)=>f.flatMap((q,k)=>{const sp=splice.get(fi+':'+F[fi][k]);return sp&&q===F[fi][k]?sp:[q];}));
+  const fixT=f=>{const o=[];f.forEach((a,i)=>{const b=f[(i+1)%f.length];o.push(a);if(a<N0&&b<N0){const L=slides.get(ekey(a,b));if(L)o.push(...[...L].filter(q=>!f.includes(q)).sort((p,q)=>dist3(V[p],V[a])-dist3(V[q],V[a])));}});return o;};
+  const r=compactMesh(V,[...faces,...extra].map(fixT).concat(strips));r.w=w;return r;}
+/* boundary (open) edges: next[b]=a walks each opening in the direction a new face needs */
+function boundaryNext(F){const EM=edgeMap(F),nx=new Map();EM.forEach(e=>{if(e.f.length!==1)return;const f=F[e.f[0]],i=f.indexOf(e.a);if(f[(i+1)%f.length]===e.b)nx.set(e.b,e.a);else nx.set(e.a,e.b);});return nx;}
+function loopFrom(nx,v){const L=[v];let c=nx.get(v),g=0;while(c!=null&&c!==v&&g++<1e5){L.push(c);c=nx.get(c);}return c===v&&L.length>=3?L:null;}
+/* fill: make a face from selected points/edges. camL = camera position in the object's space */
+function fillMesh(m,vs,es,camL){const V=m.verts,F=m.faces,nx=boundaryNext(F);let ids=new Set(vs||[]);(es||[]).forEach(([a,b])=>{ids.add(a);ids.add(b);});ids=[...ids];let loop=null;
+  if(ids.length&&ids.every(i=>nx.has(i))){const L=loopFrom(nx,ids[0]);if(L&&ids.every(i=>L.includes(i)))loop=ids.length<3?L:L.filter(i=>ids.includes(i));}
+  if(!loop){if(ids.length<3)return {err:ids.length?'Pick at least 3 points, or an edge around an opening':'Select points or edges first'};
+    const c=centroid3(ids.map(i=>V[i])),vd=V3a.norm(V3a.sub(camL,c)),[ax,ay]=basisFor(vd),ang=i=>{const p=V3a.sub(V[i],c);return Math.atan2(V3a.dot(p,ay),V3a.dot(p,ax));};
+    loop=ids.slice().sort((a,b)=>ang(a)-ang(b));
+    const dr=new Set();F.forEach(f=>f.forEach((a,i)=>dr.add(a+'>'+f[(i+1)%f.length])));let fw=0,rv=0;loop.forEach((a,i)=>{const b=loop[(i+1)%loop.length];if(dr.has(a+'>'+b))fw++;if(dr.has(b+'>'+a))rv++;});
+    if(fw>rv||(!fw&&!rv&&V3a.dot(newell(V,loop),vd)<0))loop.reverse();}
+  const key=f=>f.slice().sort((a,b)=>a-b).join(',');const kk=key(loop);if(F.some(f=>key(f)===kk))return {err:'That face is already there'};
+  return {mesh:{verts:V.map(p=>p.slice()),faces:[...F.map(f=>f.slice()),loop]},face:F.length};}
+function fillHoles(m){const nx=boundaryNext(m.faces),seen=new Set(),add=[];nx.forEach((_,v)=>{if(seen.has(v))return;const L=loopFrom(nx,v);if(!L){seen.add(v);return;}L.forEach(q=>seen.add(q));add.push(L);});
+  return {mesh:{verts:m.verts.map(p=>p.slice()),faces:[...m.faces.map(f=>f.slice()),...add]},count:add.length};}
+function sharpEdges(m,deg=30){const fn=m.faces.map(f=>newell(m.verts,f)),c=Math.cos(deg*Math.PI/180),out=[];edgeMap(m.faces).forEach(e=>{if(e.f.length===2&&V3a.dot(fn[e.f[0]],fn[e.f[1]])<c)out.push([e.a,e.b]);});return out;}
 //#CORE-END
 
 /* ================= Vexel app ================= */
-const VERSION='1.2.0';
-const WHATS_NEW={'1.2.0':{title:'Draw your way into 3D',items:['Draw on the front, sides, back and top of your creation','Switching between 2D and 3D is now one smooth camera move','Turn around your drawing in 3D and draw straight onto another side','Yellow guides line your sides up with each other','Your side drawings join into a real 3D model automatically','Side buttons (top right) swing you to any side, and back to your last drawing view'],tour:null},'1.1.0':{title:'A fresh new look',items:['Cleaner dark design with a purple accent','New projects dashboard with search','A Quick Tutorial with step-by-step pictures','“Shape corrected!” notifications when Vexel tidies a drawing','A simpler Export window: pick a format and download','Settings for auto-correct, snapping and tips'],tour:null},'1.0.0':{title:'Welcome to Vexel 1.0',items:['2D drawing with automatic shape correction','Give any drawing depth to make it 3D','Select single faces and edges and push them around','Radial Array with linked copies','Normal, Low Poly and Minecraft modes','Export for Roblox Studio and Minecraft'],tour:null}};
+const VERSION='1.3.0';
+const WHATS_NEW={'1.3.0':{title:'Pro modeling tools',items:['Divide tool (K): split faces and edges into smaller pieces — scroll or use + / − for more cuts','Bisect mode (B while dividing): split objects into separate pieces','Bevel tool (Ctrl+B): round off edges — move the mouse for width, scroll for smoothness','Fill (F): make a face between selected points or edges, or close an opening','New Point selection — pick single corners and drag them','Shift-click to pick several faces, edges or points','Move and Scale now work properly on faces, edges and points','Delete faces to make openings, then fill them back in'],tour:null},'1.2.0':{title:'Draw your way into 3D',items:['Draw on the front, sides, back and top of your creation','Switching between 2D and 3D is now one smooth camera move','Turn around your drawing in 3D and draw straight onto another side','Yellow guides line your sides up with each other','Your side drawings join into a real 3D model automatically','Side buttons (top right) swing you to any side, and back to your last drawing view'],tour:null},'1.1.0':{title:'A fresh new look',items:['Cleaner dark design with a purple accent','New projects dashboard with search','A Quick Tutorial with step-by-step pictures','“Shape corrected!” notifications when Vexel tidies a drawing','A simpler Export window: pick a format and download','Settings for auto-correct, snapping and tips'],tour:null},'1.0.0':{title:'Welcome to Vexel 1.0',items:['2D drawing with automatic shape correction','Give any drawing depth to make it 3D','Select single faces and edges and push them around','Radial Array with linked copies','Normal, Low Poly and Minecraft modes','Export for Roblox Studio and Minecraft'],tour:null}};
 const COLORS=['#e9e4da','#f2a65a','#6cc3a0','#7aa7ff','#e8718d','#f2d16b','#a38cf0','#8fd3e8','#5b6270'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -647,6 +731,10 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const ICON=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
 const IC={
   select:'<path d="M5 3l14 8-6 1.6L10 19z"/>',
+  divide:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/>',
+  bevel:'<path d="M4 20V12a8 8 0 0 1 8-8h8v16z"/><path d="M4 12a8 8 0 0 1 8-8" stroke-width="2.6"/>',
+  bisect:'<path d="M12 2.5v19" stroke-dasharray="2 2.2"/><path d="M3.5 6h5.5v12H3.5zM15 6h5.5v12H15z"/>',
+  fill:'<path d="M12 4 20 19H4z" fill="currentColor" fill-opacity=".28"/><circle cx="12" cy="4" r="1.6"/><circle cx="20" cy="19" r="1.6"/><circle cx="4" cy="19" r="1.6"/>',
   draw:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
   shape:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
   move:'<path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/>',
@@ -668,9 +756,11 @@ const TOOLS=[
   ['select','Select','Click objects to select them. Drag to move them. Choose Object, Face or Edge at the top.','V'],
   ['draw','Draw','Sketch freely — lines straighten and shapes like squares and circles snap into place.','D'],
   ['shape','Shape','Add ready-made shapes: cubes, spheres, cylinders and more.','S'],
-  ['move','Move','Drag the arrows to move along one direction, or drag the object itself.','W'],
-  ['scale','Scale','Drag the handles to make things wider, taller or smaller.','R'],
+  ['move','Move','Drag the arrows to move along one direction, or drag the thing itself. Works on objects, faces, edges and points.','W'],
+  ['scale','Scale','Drag the handles to make things wider, taller or smaller — whole objects or just a face or edge.','R'],
   ['rotate','Rotate','Drag the rings to turn things around.','E'],
+  ['divide','Divide','Click a face or edge to split it into smaller pieces. Press B for Bisect: split into separate pieces.','K'],
+  ['bevel','Bevel','Click an edge, then move the mouse to round it off. Scroll for a smoother curve.','Ctrl+B'],
   ['radial','Radial Array','Copy an object evenly around a centre point — like turbine blades.','A']
 ];
 const SHAPES3D=[['cube','Cube','<path d="M12 4 5 8v8l7 4 7-4V8z"/><path d="M5 8l7 4 7-4M12 12v8"/>'],['sphere','Sphere','<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3"/>'],['cylinder','Cylinder','<ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v12c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6"/>'],['cone','Cone','<path d="M12 3 6 18c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5z"/>'],['pyramid','Pyramid','<path d="M12 3 4 17l8 4 8-4z"/><path d="M12 3v18"/>'],['wedge','Wedge','<path d="M4 18h16V8z"/><path d="M4 18l4 2h16l-4-2M20 8l4 2v10"/>']];
@@ -686,6 +776,8 @@ let DB=null,UID=null,cloudState='off';
 let P=null,sel=null,hover=null,tool='select',selMode='object',view='3d',shapeChoice=null,hist=[],hi=0;
 let autoFix=LS.get('vexel.autoFix',true)!==false,snapOn=LS.get('vexel.snap',true)!==false,mcLayer=null;
 const radial={origin:[0,0,0],axis:'y',count:3,linked:true,picking:false,originSet:false};
+let bev=null,lastPtr={x:0,y:0},lastDiv=null,bisBusy=false;const divide={cuts:1,bisect:false,axis:'auto'},bevel={segs:1};
+const allowedModes=()=>tool==='divide'?['object','face','edge']:tool==='bevel'?['object','edge']:['object','face','edge','vert'];
 const objs=()=>P?P.objects:[];
 const byId=id=>P&&P.objects.find(o=>o.id===id);
 const geoSrc=o=>{if(o&&o.link){const s=byId(o.link);if(s&&!s.link)return s;o.link=null;}return o;};
@@ -754,7 +846,7 @@ function buildView(o){
   disposeView(o.id);const g=new THREE.Group();g.userData.id=o.id;setTRS(g,o);const s=geoSrc(o);const v={group:g,id:o.id};
   if(o.kind==='mesh'){
     const {geom,triFace}=meshGeometry(s.verts,s.faces,s.color,isLow(),isLow());
-    const mat=isMC()?matGhost:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.04,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    const mat=isMC()?matGhost:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.04,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,side:THREE.DoubleSide,shadowSide:THREE.FrontSide});
     const mesh=new THREE.Mesh(geom,mat);mesh.castShadow=mesh.receiveShadow=!isMC();mesh.userData.id=o.id;g.add(mesh);
     const ep=[];edgePairs(s.faces).forEach(([a,b])=>ep.push(...s.verts[a],...s.verts[b]));
     const fp=featureEdges(s.verts,s.faces,isLow()?10:30);
@@ -783,38 +875,58 @@ function refreshSel(){
     if(o.kind==='mesh'){
       if(sel.type==='object'){if(v.mesh.material.emissive)v.mesh.material.emissive.setHex(0x1c0f45);const l=fatLines(isMC()?v.edgePos:v.featPos,lineMat(0x8a5cff,isMC()?2.5:2));v.group.add(l);overlays.push(l);}
       if(sel.type!=='object'&&!isMC()){const l=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(v.edgePos,3)),new THREE.LineBasicMaterial({color:0xa78bfa,transparent:true,opacity:.35}));v.group.add(l);overlays.push(l);}
-      if(sel.type==='face'){const m=faceOverlay(o,sel.face,matFace);if(m){v.group.add(m);overlays.push(m)}}
-      if(sel.type==='edge'){const [a,b]=sel.edge;const l=fatLines([...s.verts[a],...s.verts[b]],lineMat(0xb69cff,6,{depthTest:false}));l.renderOrder=6;v.group.add(l);overlays.push(l);}
+      if(sel.type==='face')sel.faces.forEach(fi=>{const m=faceOverlay(o,fi,matFace);if(m){v.group.add(m);overlays.push(m)}});
+      if(sel.type==='edge'){const pos=[];sel.edges.forEach(([a,b])=>{if(s.verts[a]&&s.verts[b])pos.push(...s.verts[a],...s.verts[b])});const l=fatLines(pos,lineMat(0xb69cff,6,{depthTest:false}));l.renderOrder=6;v.group.add(l);overlays.push(l);}
+      if(sel.type==='vert'){const pos=[];sel.verts.forEach(i=>{if(s.verts[i])pos.push(...s.verts[i])});const pt=ptsOverlay(pos,0xffffff,11,false);v.group.add(pt);overlays.push(pt);}
     }else{
       v.line.material.linewidth=sel.type==='object'?5:3;
       const n=s.pts.length;const dp=[];s.pts.forEach(p=>dp.push(p[0],0.03,p[1]));const pts=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(dp,3)),new THREE.PointsMaterial({color:0xffffff,size:8,sizeAttenuation:false,depthTest:false}));pts.renderOrder=7;v.group.add(pts);overlays.push(pts);
       if(sel.type==='object'){const l=fatLines(segPositions(s.pts,s.closed,0.025),lineMat(0x8a5cff,5));v.group.add(l);overlays.push(l);}
-      if(sel.type==='seg'){const a=s.pts[sel.seg],b=s.pts[(sel.seg+1)%n];const l=fatLines([a[0],0.03,a[1],b[0],0.03,b[1]],lineMat(0xb69cff,7,{depthTest:false}));l.renderOrder=6;v.group.add(l);overlays.push(l);}
+      if(sel.type==='seg'){const pos=[];sel.segs.forEach(i=>{const a=s.pts[i],b=s.pts[(i+1)%n];if(a&&b)pos.push(a[0],0.03,a[1],b[0],0.03,b[1])});const l=fatLines(pos,lineMat(0xb69cff,7,{depthTest:false}));l.renderOrder=6;v.group.add(l);overlays.push(l);}
+      if(sel.type==='vert'){const pos=[];sel.verts.forEach(i=>{const a=s.pts[i];if(a)pos.push(a[0],0.04,a[1])});const pt=ptsOverlay(pos,0xc4b5fd,13,false);pt.renderOrder=8;v.group.add(pt);overlays.push(pt);}
     }
   }
+  if(selMode==='vert'&&['select','move','scale','rotate'].includes(tool))views.forEach((v,id)=>{if(!v.group.visible)return;const o=byId(id);if(!o)return;const s=geoSrc(o),pos=[];if(o.kind==='mesh')s.verts.forEach(p=>pos.push(...p));else s.pts.forEach(p=>pos.push(p[0],0.03,p[1]));const pt=ptsOverlay(pos,0xa1a1aa,6,true);pt.renderOrder=4;v.group.add(pt);overlays.push(pt);});
   setHover(null);syncGizmo();if(isMC())rebuildVoxelMeshes();
 }
-function setHover(h){if(hoverOv){hoverOv.parent&&hoverOv.parent.remove(hoverOv);hoverOv.geometry.dispose();if(lineMats.includes(hoverOv.material)){hoverOv.material.dispose();lineMats.splice(lineMats.indexOf(hoverOv.material),1)}hoverOv=null;}hover=h;if(!h)return;const o=byId(h.id);if(!o)return;const v=views.get(o.id),s=geoSrc(o);
-  if(h.type==='face'&&!(sel&&sel.type==='face'&&sel.id===h.id&&sel.face===h.face)){hoverOv=faceOverlay(o,h.face,matFaceHover);}
-  else if(h.type==='edge'){const [a,b]=h.edge;hoverOv=fatLines([...s.verts[a],...s.verts[b]],lineMat(0xc4b5fd,4,{depthTest:false}));hoverOv.renderOrder=6;}
-  else if(h.type==='seg'){const n=s.pts.length,a=s.pts[h.seg],b=s.pts[(h.seg+1)%n];hoverOv=fatLines([a[0],0.03,a[1],b[0],0.03,b[1]],lineMat(0xc4b5fd,5,{depthTest:false}));}
+function ptsOverlay(pos,color,size,depth){const p=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pos.length?pos:[0,-1e5,0],3)),new THREE.PointsMaterial({color,size,sizeAttenuation:false,depthTest:depth}));p.renderOrder=depth?4:7;return p;}
+/* selection helpers: component selections hold arrays (faces / edges / segs / verts) */
+const selList=s=>s?(s.faces||s.edges||s.segs||s.verts||null):null;
+const selArrKey=s=>s.faces?'faces':s.edges?'edges':s.segs?'segs':'verts';
+const elKey=(t,x)=>t==='edge'?ekey(x[0],x[1]):String(x);
+function hasEl(a,ns){if(!a||!ns||a.id!==ns.id||a.type!==ns.type)return false;if(ns.type==='object')return true;const x=elKey(ns.type,selList(ns)[0]);return selList(a).some(y=>elKey(a.type,y)===x);}
+function toggleEl(ns){if(!ns||ns.type==='object'||!sel||sel.id!==ns.id||sel.type!==ns.type)return ns;const k=selArrKey(ns),x=ns[k][0],key=elKey(ns.type,x);const L=sel[k].filter(y=>elKey(ns.type,y)!==key);if(L.length===sel[k].length)L.push(x);return L.length?Object.assign({},sel,{[k]:L}):null;}
+function selValid(){if(!sel)return true;const o=byId(sel.id);if(!o)return false;if(sel.type==='object')return true;const s=geoSrc(o);if(sel.type==='face')return o.kind==='mesh'&&sel.faces.every(f=>s.faces[f]);const nv=o.kind==='mesh'?s.verts.length:s.pts.length;return selVertIdx(o).every(i=>i>=0&&i<nv);}
+function setHover(h){if(hoverOv){hoverOv.parent&&hoverOv.parent.remove(hoverOv);hoverOv.geometry.dispose();if(lineMats.includes(hoverOv.material)){hoverOv.material.dispose();lineMats.splice(lineMats.indexOf(hoverOv.material),1)}else if(hoverOv.material!==matFaceHover)hoverOv.material.dispose();hoverOv=null;}hover=h;if(!h)return;const o=byId(h.id);if(!o)return;const v=views.get(o.id),s=geoSrc(o);
+  if(h.type==='face'&&!hasEl(sel,h)){hoverOv=faceOverlay(o,h.faces[0],matFaceHover);}
+  else if(h.type==='edge'){const [a,b]=h.edges[0];if(!s.verts[a]||!s.verts[b])return;hoverOv=fatLines([...s.verts[a],...s.verts[b]],lineMat(0xc4b5fd,4,{depthTest:false}));hoverOv.renderOrder=6;}
+  else if(h.type==='seg'){const n=s.pts.length,a=s.pts[h.segs[0]],b=s.pts[(h.segs[0]+1)%n];if(!a||!b)return;hoverOv=fatLines([a[0],0.03,a[1],b[0],0.03,b[1]],lineMat(0xc4b5fd,5,{depthTest:false}));}
+  else if(h.type==='vert'){const i=h.verts[0],p=o.kind==='mesh'?s.verts[i]:s.pts[i]&&[s.pts[i][0],0.04,s.pts[i][1]];if(!p)return;hoverOv=ptsOverlay(p,0xddd6fe,10,false);hoverOv.renderOrder=8;}
   if(hoverOv)v.group.add(hoverOv);}
 
 /* ---------- gizmo ---------- */
 let gizStart=null;
-function selVertIdx(o){const s=geoSrc(o);if(sel.type==='face')return [...new Set(s.faces[sel.face])];if(sel.type==='edge')return sel.edge.slice();if(sel.type==='seg')return [sel.seg,(sel.seg+1)%s.pts.length];return [];}
+function selVertIdx(o){const s=geoSrc(o);if(sel.type==='face')return [...new Set(sel.faces.flatMap(fi=>s.faces[fi]||[]))];if(sel.type==='edge')return [...new Set(sel.edges.flat())];if(sel.type==='seg')return [...new Set(sel.segs.flatMap(i=>[i,(i+1)%s.pts.length]))];if(sel.type==='vert')return sel.verts.slice();return [];}
 function vLocal(o,i){const s=geoSrc(o);return o.kind==='mesh'?new THREE.Vector3(...s.verts[i]):new THREE.Vector3(s.pts[i][0],0,s.pts[i][1]);}
 function setVLocal(o,i,p){const s=geoSrc(o);if(o.kind==='mesh')s.verts[i]=[p.x,p.y,p.z];else s.pts[i]=[p.x,p.z];}
 function syncGizmo(){
-  tc.detach();if(!P||anim||!sel||!['move','scale','rotate'].includes(tool))return;const o=byId(sel.id);if(!o)return;const v=views.get(o.id);if(!v||!v.group.visible)return;
+  if(tc.dragging)return;
+  tc.detach();if(!P||anim||bev||!sel||!['move','scale','rotate'].includes(tool))return;const o=byId(sel.id);if(!o)return;const v=views.get(o.id);if(!v||!v.group.visible)return;
   tc.setMode({move:'translate',scale:'scale',rotate:'rotate'}[tool]);
   const is2=o.kind==='shape2d',ax2=!is2&&view==='2d'?SHEETS[sheet2d].ax:-1;
   if(is2||ax2<0){const flat=is2;if(tool==='rotate'){tc.showX=!flat;tc.showZ=!flat;tc.showY=true;}else{tc.showX=true;tc.showZ=true;tc.showY=!flat;}}
   else{const k=['showX','showY','showZ'];k.forEach((n,i)=>tc[n]=tool==='rotate'?i===ax2:i!==ax2);}
   const mc=isMC();tc.setTranslationSnap(mc?1:(snapOn?0.25:null));tc.setRotationSnap(mc?Math.PI/2:(snapOn?Math.PI/12:null));tc.setScaleSnap(mc?0.25:(snapOn?0.05:null));
   if(sel.type==='object'){tc.setSpace(tool==='scale'||o.kind==='shape2d'?'local':'world');tc.attach(v.group);}
-  else{v.group.updateMatrixWorld(true);const idx=selVertIdx(o);const c=new THREE.Vector3();idx.forEach(i=>c.add(vLocal(o,i).applyMatrix4(v.group.matrixWorld)));c.divideScalar(idx.length||1);pivot.position.copy(c);pivot.quaternion.copy(v.group.quaternion);pivot.scale.set(1,1,1);pivot.updateMatrixWorld(true);tc.setSpace('local');tc.attach(pivot);}
+  else{v.group.updateMatrixWorld(true);const idx=selVertIdx(o);const c=new THREE.Vector3();idx.forEach(i=>c.add(vLocal(o,i).applyMatrix4(v.group.matrixWorld)));c.divideScalar(idx.length||1);
+    if(tool==='scale'&&idx.length===1){const s=geoSrc(o),b=new THREE.Box3();(o.kind==='mesh'?s.verts:s.pts.map(p=>[p[0],0,p[1]])).forEach(p=>b.expandByPoint(new THREE.Vector3(...p)));c.copy(b.getCenter(new THREE.Vector3()).applyMatrix4(v.group.matrixWorld));}
+    pivot.position.copy(c);pivot.quaternion.copy(v.group.quaternion).multiply(compOrient(o));pivot.scale.set(1,1,1);pivot.updateMatrixWorld(true);tc.setSpace('local');tc.attach(pivot);}
 }
+function compOrient(o){const q=new THREE.Quaternion();if(o.kind!=='mesh'||sel.type==='vert')return q;const s=geoSrc(o);let n=null,t=null;
+  if(sel.type==='face'){const f=s.faces[sel.faces[0]];if(!f)return q;n=newell(s.verts,f);t=V3a.sub(s.verts[f[1]],s.verts[f[0]]);}
+  else if(sel.type==='edge'&&sel.edges.length===1){const [a,b]=sel.edges[0];if(!s.verts[a]||!s.verts[b])return q;t=V3a.sub(s.verts[b],s.verts[a]);let acc=[0,0,0];s.faces.forEach(f=>{if(f.includes(a)&&f.includes(b))acc=V3a.add(acc,newell(s.verts,f));});n=V3a.norm(acc);if(!Math.hypot(...n))return q;}
+  else return q;
+  const N=new THREE.Vector3(...n).normalize(),T=new THREE.Vector3(...t);T.addScaledVector(N,-T.dot(N));if(T.lengthSq()<1e-12)return q;T.normalize();const B=new THREE.Vector3().crossVectors(T,N);return q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(T,N,B));}
 tc.addEventListener('dragging-changed',e=>{ctlA().enabled=!e.value;});
 tc.addEventListener('mouseDown',()=>{if(!sel)return;const o=byId(sel.id),v=views.get(o.id);v.group.updateMatrixWorld(true);if(sel.type!=='object'){pivot.updateMatrixWorld(true);const idx=selVertIdx(o);gizStart={pInv:pivot.matrixWorld.clone().invert(),idx,world:idx.map(i=>vLocal(o,i).applyMatrix4(v.group.matrixWorld)),oInv:v.group.matrixWorld.clone().invert()};}else gizStart={obj:true};});
 tc.addEventListener('objectChange',()=>{if(!sel||!gizStart)return;const o=byId(sel.id);if(!o)return;const v=views.get(o.id);
@@ -956,24 +1068,34 @@ function setRay(ev){const r=canvas.getBoundingClientRect();ndc.set(((ev.clientX-
 function rayPlaneY(y){const n=ray.ray.direction;if(Math.abs(n.y)<1e-6)return null;const t=(y-ray.ray.origin.y)/n.y;if(t<0)return null;return ray.ray.origin.clone().addScaledVector(n,t);}
 function worldPerPixel(p){const h=stage.clientHeight||1;if(view==='2d')return (cam2.top-cam2.bottom)/cam2.zoom/h;const d=cam3.position.distanceTo(p);return 2*d*Math.tan(cam3.fov*Math.PI/360)/h;}
 function pick(ev,mode){
+  if(mode==='vert'){const c=pickVert(ev);if(c){setRay(ev);return c.kind==='mesh'?{id:c.id,dist:0,point:c.w,kind:'mesh',vert:c.i}:{id:c.id,dist:0,point:c.w,kind:'shape',pt:c.i,seg:-1};}}
   setRay(ev);let best=null;
   const meshes=[];views.forEach(v=>{if(v.mesh)meshes.push(v.mesh)});
   const hits=ray.intersectObjects(meshes,false);
   if(hits.length){const h=hits[0];const id=h.object.userData.id,v=views.get(id),o=byId(id);best={id,dist:h.distance,point:h.point.clone(),kind:'mesh',face:v.triFace[h.faceIndex]};
+    if(mode==='vert'){const s=geoSrc(o),f=s.faces[best.face];v.group.updateMatrixWorld(true);let bd=Infinity;f.forEach(i=>{const d=new THREE.Vector3(...s.verts[i]).applyMatrix4(v.group.matrixWorld).distanceTo(h.point);if(d<bd){bd=d;best.vert=i;}});}
     if(mode==='edge'){const s=geoSrc(o),f=s.faces[best.face];v.group.updateMatrixWorld(true);let bd=Infinity,be=null;for(let i=0;i<f.length;i++){const a=new THREE.Vector3(...s.verts[f[i]]).applyMatrix4(v.group.matrixWorld),b=new THREE.Vector3(...s.verts[f[(i+1)%f.length]]).applyMatrix4(v.group.matrixWorld);const d=new THREE.Line3(a,b).closestPointToPoint(h.point,true,new THREE.Vector3()).distanceTo(h.point);if(d<bd){bd=d;be=[f[i],f[(i+1)%f.length]]}}best.edge=be;}}
   {let sb=null;const vis2=view==='2d'?sheet2d:null;
     objs().forEach(o=>{if(o.kind!=='shape2d')return;const v=views.get(o.id);if(!v||!v.group.visible)return;v.group.updateMatrixWorld(true);const s=geoSrc(o);
       const nrm=new THREE.Vector3(0,1,0).applyQuaternion(v.group.quaternion);const gp=rayPlane(v.group.position,nrm);if(!gp)return;const tol=9*worldPerPixel(gp),gd=ray.ray.origin.distanceTo(gp);
       const lp=v.group.worldToLocal(gp.clone());const lpt=[lp.x,lp.z];const sc=Math.max(Math.abs(v.group.scale.x),Math.abs(v.group.scale.z),1e-3);
       const n=s.pts.length,m=s.closed?n:n-1;let md=Infinity,mi=-1;for(let i=0;i<m;i++){const d=segDist(lpt,s.pts[i],s.pts[(i+1)%n]);if(d<md){md=d;mi=i}}
+      let pd=Infinity,pi=-1;for(let i=0;i<n;i++){const d=d2(lpt,s.pts[i]);if(d<pd){pd=d;pi=i}}
       const side=onSide(o);if(vis2&&sheetOf(o)!==vis2&&side)return;
-      const onLine=md*sc<tol,inside=s.closed&&n>2&&pointInPoly(lpt,s.pts)&&(!side||view==='2d'||!best);if(onLine||inside){const score=onLine?md*sc:tol+0.001;if(!sb||score<sb.score-1e-9||(Math.abs(score-sb.score)<1e-9&&gd<sb.dist))sb={id:o.id,dist:gd,point:gp.clone(),kind:'shape',seg:mi,score,onLine};}});
+      const onLine=md*sc<tol||(mode==='vert'&&pd*sc<tol*1.5),inside=s.closed&&n>2&&pointInPoly(lpt,s.pts)&&(!side||view==='2d'||!best);if(onLine||inside){const score=onLine?md*sc:tol+0.001;if(!sb||score<sb.score-1e-9||(Math.abs(score-sb.score)<1e-9&&gd<sb.dist))sb={id:o.id,dist:gd,point:gp.clone(),kind:'shape',seg:mi,pt:pi,score,onLine};}});
     if(sb&&(!best||sb.dist<=best.dist+0.05||(sb.onLine&&view==='2d')))best=sb;}
   return best;
 }
+function pickVert(ev,hitDist){const r=canvas.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,cam=camA(),cands=[],p=new THREE.Vector3();
+  views.forEach((v,id)=>{if(!v.group.visible)return;const o=byId(id);if(!o)return;const s=geoSrc(o);v.group.updateMatrixWorld(true);const list=o.kind==='mesh'?s.verts:s.pts.map(q=>[q[0],0,q[1]]);
+    list.forEach((q,i)=>{p.fromArray(q).applyMatrix4(v.group.matrixWorld);const w=p.clone();p.project(cam);if(p.z>1)return;const d=Math.hypot((p.x+1)/2*r.width-mx,(1-p.y)/2*r.height-my);if(d<14)cands.push({id,i,d,w,kind:o.kind});});});
+  cands.sort((a,b)=>a.d-b.d);const meshes=[];views.forEach(v=>{if(v.mesh)meshes.push(v.mesh)});
+  for(const c of cands){const o=cam.position.clone(),dir=c.w.clone().sub(o),L=dir.length();if(view==='2d'){return c;}ray.set(o,dir.normalize());const hit=ray.intersectObjects(meshes,false)[0];if(!hit||hit.distance>L-Math.max(1e-3,L*2e-3))return c;}
+  return null;}
 function selFromHit(h,mode){if(!h)return null;const o=byId(h.id);if(!o)return null;
-  if(mode==='face'&&h.kind==='mesh')return {id:h.id,type:'face',face:h.face};
-  if(mode==='edge'){if(h.kind==='mesh'&&h.edge)return {id:h.id,type:'edge',edge:h.edge};if(h.kind==='shape'&&h.seg>=0)return {id:h.id,type:'seg',seg:h.seg};}
+  if(mode==='face'&&h.kind==='mesh')return {id:h.id,type:'face',faces:[h.face]};
+  if(mode==='edge'){if(h.kind==='mesh'&&h.edge)return {id:h.id,type:'edge',edges:[h.edge]};if(h.kind==='shape'&&h.seg>=0)return {id:h.id,type:'seg',segs:[h.seg]};}
+  if(mode==='vert'){if(h.kind==='mesh'&&h.vert>=0)return {id:h.id,type:'vert',verts:[h.vert]};if(h.kind==='shape'&&h.pt>=0)return {id:h.id,type:'vert',verts:[h.pt]};}
   return {id:h.id,type:'object'};}
 
 /* ---------- pointer handling ---------- */
@@ -985,6 +1107,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function onDown(ev){
   if(!P||ev.target!==canvas)return;hideTip();closeMenu();
   if(anim){ev.stopPropagation();return;}
+  if(bev){ev.stopPropagation();finishBevel(ev.button===0);gesture=null;return;}
   if(ev.button!==0)return;
   if(tc.object&&!tc.dragging){setRay(ev);tc.pointerHover({x:ndc.x,y:ndc.y,button:0});if(tc.axis)return;}
   if(tc.dragging)return;
@@ -993,40 +1116,50 @@ function onDown(ev){
   if(tool==='radial'){
     if(radial.picking){ctlA().enabled=false;const h=pick(ev,'object');let o=null;if(h&&h.kind==='mesh'){const ob=byId(h.id);if(ob&&(!sel||ob.id!==sel.id)){const b=new THREE.Box3().setFromObject(views.get(ob.id).group);o=b.getCenter(new THREE.Vector3());}else o=h.point;}if(!o){setRay(ev);o=view==='2d'?rayPlane(frame(sheet2d).O,frame(sheet2d).N):rayPlaneY(0);}if(o){const st=isMC()?0.5:0.25;radial.origin=[snapv(o.x,st),snapv(o.y,st),snapv(o.z,st)];radial.originSet=true;radial.picking=false;renderSide();updateRadialPreview();emit('radial-origin');}gesture={kind:'none'};return;}
     const h=pick(ev,'object');if(h){ctlA().enabled=false;select({id:h.id,type:'object'});gesture={kind:'none'};}else gesture={kind:'empty',x:ev.clientX,y:ev.clientY};return;}
+  if(tool==='divide'){const h=pick(ev,selMode);if(h){ctlA().enabled=false;const ns=selFromHit(h,selMode);if(ev.shiftKey&&ns.type!=='object')select(toggleEl(ns));else doDivide(ns);gesture={kind:'none'};}else gesture={kind:'empty',x:ev.clientX,y:ev.clientY};return;}
+  if(tool==='bevel'){const md=selMode==='object'?'object':'edge',h=pick(ev,md);if(!h){gesture={kind:'empty',x:ev.clientX,y:ev.clientY};return;}ctlA().enabled=false;gesture={kind:'none'};const o=byId(h.id);
+    if(o.kind!=='mesh'){select({id:o.id,type:'object'});toast('Bevel works on 3D objects — give your drawing depth first');return;}
+    const ns=selFromHit(h,md);if(ns.type==='object'){select(ns);startBevel(o,sharpEdges(geoSrc(o)),ev);gesture={kind:'bevel',sx:ev.clientX,sy:ev.clientY};return;}
+    if(ev.shiftKey){select(toggleEl(ns));return;}
+    if(!hasEl(sel,ns))select(ns);startBevel(o,sel.edges,ev);gesture={kind:'bevel',sx:ev.clientX,sy:ev.clientY};return;}
   const h=pick(ev,selMode);
-  if(h){ctlA().enabled=false;const ns=selFromHit(h,selMode);const same=sel&&ns&&sel.id===ns.id&&sel.type===ns.type&&sel.face===ns.face&&String(sel.edge)===String(ns.edge)&&sel.seg===ns.seg;if(!same)select(ns);
+  if(h){ctlA().enabled=false;const ns=selFromHit(h,selMode);
+    if(ev.shiftKey&&ns.type!=='object'){select(toggleEl(ns));gesture={kind:'none'};return;}
+    if(!hasEl(sel,ns))select(ns);
     if(tool==='select'||tool==='move')gesture=startDrag(h,ev);else gesture={kind:'none'};}
   else gesture={kind:'empty',x:ev.clientX,y:ev.clientY};
 }
 function onMove(ev){
-  if(!P)return;
+  if(!P)return;lastPtr={x:ev.clientX,y:ev.clientY};
+  if(bev){if(ev.target===canvas)updateBevel(ev);return;}
   if(gesture&&gesture.kind==='draw'){setRay(ev);const f=gesture.f,p=rayPlane(f.O,f.N);if(p){gesture.pts.push(toLocal2(f,p));drawPreview(gesture.pts,f);}return;}
   if(gesture&&gesture.kind==='drag'){applyDrag(ev);return;}
   if(ev.target!==canvas||ev.buttons)return;
   if(tool==='shape'){setRay(ev);moveGhost(shapePlaneHit());return;}
-  if(['select','move','scale','rotate'].includes(tool)&&selMode!=='object'&&!tc.dragging){if(!onMove.raf){onMove.raf=requestAnimationFrame(()=>{onMove.raf=0;const h=pick(ev,selMode);const s=h&&h.kind?selFromHit(h,selMode):null;const hv=s&&s.type!=='object'?s:null;if(JSON.stringify(hv)!==JSON.stringify(hover))setHover(hv);});}}
+  if(['select','move','scale','rotate','divide','bevel'].includes(tool)&&selMode!=='object'&&!tc.dragging){if(!onMove.raf){onMove.raf=requestAnimationFrame(()=>{onMove.raf=0;const h=pick(ev,selMode);const s=h&&h.kind?selFromHit(h,selMode):null;const hv=s&&s.type!=='object'?s:null;if(JSON.stringify(hv)!==JSON.stringify(hover))setHover(hv);});}}
 }
 function onUp(ev){
   if(!P||!gesture){return;}const g=gesture;gesture=null;ctlA().enabled=true;if(isMC())setTimeout(renderMcStats,40);
   if(g.kind==='draw'){clearPreview();finishStroke(g.pts,g.f);}
   else if(g.kind==='drag'){if(g.moved){commit();emit(sel&&sel.type==='face'?'face-edited':'transformed');}syncGizmo();}
   else if(g.kind==='empty'){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)<4){select(null);}}
+  else if(g.kind==='bevel'&&bev){if(Math.hypot(ev.clientX-g.sx,ev.clientY-g.sy)>6)finishBevel(true);else ctlA().enabled=false;}
 }
 function rayLineT(P0,d){const o=ray.ray.origin,r=ray.ray.direction,w=P0.clone().sub(o);const a=d.dot(d),b=d.dot(r),c=r.dot(r),dd=d.dot(w),e=r.dot(w),den=a*c-b*b;if(Math.abs(den)<1e-8)return null;return (b*e-c*dd)/den;}
 function startDrag(h,ev){const o=byId(sel.id);if(!o)return {kind:'none'};const v=views.get(o.id);v.group.updateMatrixWorld(true);setRay(ev);
   const base={kind:'drag',o,moved:false,sx:ev.clientX,sy:ev.clientY};
-  const dp=dragPlane(o,h,v);
+  const dp=dragPlane(o,h,v,sel.type!=='object');
   if(sel.type==='object'){const p0=rayPlane(dp.p,dp.n);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'obj',dp,p0,pos0:o.pos.slice()});}
   const idx=selVertIdx(o),world=idx.map(i=>vLocal(o,i).applyMatrix4(v.group.matrixWorld)),oInv=v.group.matrixWorld.clone().invert();
-  if(sel.type==='face'){const s=geoSrc(o),f=s.faces[sel.face];const n=new THREE.Vector3(...newell(s.verts,f)).transformDirection(v.group.matrixWorld);const c=new THREE.Vector3(...faceCenter(s.verts,f)).applyMatrix4(v.group.matrixWorld);const t0=rayLineT(c,n);if(t0==null)return {kind:'none'};return Object.assign(base,{mode:'normal',axO:c,axD:n,t0,idx,world,oInv});}
+  if(sel.type==='face'&&sel.faces.length===1){const s=geoSrc(o),f=s.faces[sel.faces[0]];const n=new THREE.Vector3(...newell(s.verts,f)).transformDirection(v.group.matrixWorld);const c=new THREE.Vector3(...faceCenter(s.verts,f)).applyMatrix4(v.group.matrixWorld);const t0=rayLineT(c,n);if(t0==null)return {kind:'none'};return Object.assign(base,{mode:'normal',axO:c,axD:n,t0,idx,world,oInv});}
   const p0=rayPlane(dp.p,dp.n);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'plane',dp,p0,idx,world,oInv});}
-function dragPlane(o,h,v){if(o.kind==='shape2d')return {p:v.group.position.clone(),n:new THREE.Vector3(0,1,0).applyQuaternion(v.group.quaternion)};if(view==='2d')return {p:h.point.clone(),n:frame(sheet2d).N};return {p:h.point.clone(),n:new THREE.Vector3(0,1,0)};}
+function dragPlane(o,h,v,sub){if(o.kind==='shape2d')return {p:v.group.position.clone(),n:new THREE.Vector3(0,1,0).applyQuaternion(v.group.quaternion)};if(view==='2d')return {p:h.point.clone(),n:frame(sheet2d).N};if(sub)return {p:h.point.clone(),n:cam3.getWorldDirection(new THREE.Vector3()).negate(),screen:true};return {p:h.point.clone(),n:new THREE.Vector3(0,1,0)};}
 function snapDelta(p,p0,st){const d=p.clone().sub(p0);return new THREE.Vector3(snapv(d.x,st),snapv(d.y,st),snapv(d.z,st));}
 function shapePlaneHit(){if(view==='2d'){const f=frame(sheet2d);return rayPlane(f.O,f.N);}return rayPlaneY(0);}
 function applyDrag(ev){const g=gesture;if(!g.moved&&Math.hypot(ev.clientX-g.sx,ev.clientY-g.sy)<4)return;g.moved=true;setRay(ev);const o=g.o;const st=tStep();
   if(g.mode==='obj'){const p=rayPlane(g.dp.p,g.dp.n);if(!p)return;const d=snapDelta(p,g.p0,st);if(o.kind==='shape2d'){const n=g.dp.n;d.addScaledVector(n,-d.dot(n));}o.pos=[g.pos0[0]+d.x,g.pos0[1]+d.y,g.pos0[2]+d.z];views.get(o.id).group.position.fromArray(o.pos);markVox(o.id);updateSideLive();return;}
   let delta;if(g.mode==='normal'){const t=rayLineT(g.axO,g.axD);if(t==null)return;const d=snapv(t-g.t0,isMC()?0.5:st);delta=g.axD.clone().multiplyScalar(d);}
-  else{const p=rayPlane(g.dp.p,g.dp.n);if(!p)return;delta=snapDelta(p,g.p0,st);delta.addScaledVector(g.dp.n,-delta.dot(g.dp.n));}
+  else{const p=rayPlane(g.dp.p,g.dp.n);if(!p)return;delta=snapDelta(p,g.p0,st);if(!g.dp.screen)delta.addScaledVector(g.dp.n,-delta.dot(g.dp.n));}
   g.idx.forEach((i,k)=>{const p=g.world[k].clone().add(delta).applyMatrix4(g.oInv);if(o.kind==='shape2d')p.y=0;setVLocal(o,i,p);});geoSrc(o).edited=true;rebuildFamilyLive(o);}
 
 /* ---------- drawing ---------- */
@@ -1066,13 +1199,96 @@ function setDepth(o,d){const s=geoSrc(o);if(!s.src||s.src.type!=='extrude'||s.ed
 function regenLowPoly(){let n=0;objs().forEach(o=>{if(o.link||o.edited)return;if(o.kind==='mesh'&&o.src){if(o.src.type==='prim'){const m=makePrim(o.src.name,isLow());o.verts=m.verts;o.faces=m.faces;n++;}else if(o.src.type==='extrude'&&o.src.param){const m=extrudeMesh(ellipsePts(0,0,o.src.param.rx,o.src.param.rz,circleSegs()),true,o.src.depth);o.verts=m.verts;o.faces=m.faces;n++;}}else if(o.kind==='shape2d'&&o.param){o.pts=ellipsePts(0,0,o.param.rx,o.param.rz,circleSegs());n++;}});rebuildAll();commit();toast(n?`Updated ${n} shape${n>1?'s':''}`:'Nothing to update — edited shapes keep their faces');}
 function unlinkObj(o){if(!o.link)return;const s=byId(o.link);if(s){['verts','faces','pts','closed','param','src','edited','color','shapeKind'].forEach(k=>{if(s[k]!==undefined)o[k]=clone(s[k])});o.scl=s.scl.slice();o.kind=s.kind;}o.link=null;}
 function removeObj(id){const deps=objs().filter(x=>x.link===id);if(deps.length){const heir=deps[0];heir.link=id;unlinkObj(heir);deps.slice(1).forEach(d=>d.link=heir.id);}disposeView(id);voxCache.delete(id);P.objects=P.objects.filter(x=>x.id!==id);}
-function deleteSel(){if(!sel)return;const o=byId(sel.id);if(!o)return;if(sel.type==='face'&&o.kind==='mesh'){toast('Faces can’t be deleted — select the whole object to delete it');return;}removeObj(o.id);objs().forEach(x=>{if(views.has(x.id))return;buildView(x)});familyRefresh();select(null);commit();markVox();}
+function deleteSel(){if(!sel)return;const o=byId(sel.id);if(!o)return;if(sel.type!=='object')return deleteParts(o);removeObj(o.id);objs().forEach(x=>{if(views.has(x.id))return;buildView(x)});familyRefresh();select(null);commit();markVox();}
 function familyRefresh(){objs().forEach(x=>{if(x.link)buildView(x)});}
 function duplicateSel(){if(!sel)return;const o=byId(sel.id);if(!o)return;const c=clone(o);c.id=uid();c.name=nextName(o.name.replace(/ \d+$/,''));c.pos=[o.pos[0]+(isMC()?2:1.5),o.pos[1],o.pos[2]+(isMC()?0:0)];if(c.link)unlinkObj(c);P.objects.push(c);buildView(c);select({id:c.id,type:'object'});commit();markVox(c.id);}
 function extrudeFace(o,fi,dist){const s=geoSrc(o),f=s.faces[fi];const n=newell(s.verts,f),c=faceCenter(s.verts,f);const map=f.map(i=>{s.verts.push(s.verts[i].slice());return s.verts.length-1;});
   for(let k=0;k<f.length;k++){const a=f[k],b=f[(k+1)%f.length],a2=map[k],b2=map[(k+1)%f.length];let q=[a,b,b2,a2];const qn=newell(s.verts.map((v,i)=>i===a2||i===b2?V3a.add(v,n):v),q);const mid=V3a.mul(V3a.add(s.verts[a],s.verts[b]),0.5);if(V3a.dot(qn,V3a.sub(mid,c))<0)q.reverse();s.faces.push(q);}
   s.faces[fi]=map;map.forEach(i=>{s.verts[i]=V3a.add(s.verts[i],V3a.mul(n,dist))});s.edited=true;}
 function pushFace(o,fi,dist){const s=geoSrc(o),f=s.faces[fi];const n=newell(s.verts,f);[...new Set(f)].forEach(i=>{s.verts[i]=V3a.add(s.verts[i],V3a.mul(n,dist))});s.edited=true;}
+
+
+/* ---------- v1.3 modeling: divide / bisect, bevel, fill, delete parts ---------- */
+const plural=(n,a,b)=>n===1?a:(b||a+'s');
+function pushFaces(o,fis,dist){const s=geoSrc(o),acc=new Map();fis.forEach(fi=>{const f=s.faces[fi];if(!f)return;const n=newell(s.verts,f);[...new Set(f)].forEach(i=>{const a=acc.get(i)||[[0,0,0],0];a[0]=V3a.add(a[0],n);a[1]++;acc.set(i,a);});});
+  acc.forEach(([n,c],i)=>{s.verts[i]=V3a.add(s.verts[i],V3a.mul(V3a.norm(n),dist));});s.edited=true;}
+function doDivide(spec,again){if(!spec)return toast('Pick a face, an edge or a whole object to divide');const o=byId(spec.id);if(!o)return;
+  if(divide.bisect)return doBisect(o,spec);
+  const s=geoSrc(o),n=divide.cuts,before=hi;let ns={id:o.id,type:'object'},what='';
+  if(o.kind==='shape2d'){const m=s.closed?s.pts.length:s.pts.length-1;const list=spec.type==='seg'?new Set(spec.segs):spec.type==='object'?new Set([...Array(m).keys()]):null;
+    if(!list)return toast('Pick a line or the whole drawing to divide it');const out=[];
+    s.pts.forEach((p,i)=>{out.push(p.slice());if(i<m&&list.has(i)){const q=s.pts[(i+1)%s.pts.length];for(let k=1;k<=n;k++)out.push([p[0]+(q[0]-p[0])*k/(n+1),p[1]+(q[1]-p[1])*k/(n+1)]);}});
+    s.pts=out;s.param=null;s.edited=true;what=list.size+' '+plural(list.size,'line');}
+  else{let faces=null,edges=null;if(spec.type==='object')faces=s.faces.map((_,i)=>i);else if(spec.type==='face')faces=spec.faces;else if(spec.type==='edge')edges=spec.edges;else return toast('Divide works on faces, edges or whole objects');
+    const est=s.faces.length+(faces?faces.reduce((t,fi)=>t+(s.faces[fi]?s.faces[fi].length*(n+1)*(n+1):0),0):0);if(est>20000)return toast('That would make too many faces — try fewer cuts');
+    const r=subdivideMesh(s,faces,edges,n);s.verts=r.mesh.verts;s.faces=r.mesh.faces;s.edited=true;
+    if(spec.type==='face'){ns={id:o.id,type:'face',faces:r.newFaces};what=spec.faces.length+' '+plural(spec.faces.length,'face');}else if(spec.type==='edge'){ns={id:o.id,type:'edge',edges:r.newEdges};what=spec.edges.length+' '+plural(spec.edges.length,'edge');}else what=o.name;}
+  sel=ns;rebuildFamily(o);commit();lastDiv={spec,h:before,after:hi};
+  renderSubbar();toast(again?`${n} ${plural(n,'cut')}`:`Divided ${what} with ${n} ${plural(n,'cut')} — use Cuts or + / − to change it`,'ok');emit('divided');}
+function redoDivide(){if(!lastDiv||lastDiv.after!==hi||bisBusy)return false;const L=lastDiv;hi=L.h;P.objects=JSON.parse(hist[hi]);sel=null;placeSheets();rebuildAll();updUndo();doDivide(L.spec,true);return true;}
+function setCuts(n){n=Math.max(1,Math.min(10,n|0));if(n===divide.cuts)return;divide.cuts=n;renderSubbar();redoDivide();}
+function toggleBisect(){divide.bisect=!divide.bisect;renderSubbar();updateHint();if(!redoDivide())toast(divide.bisect?'Bisect on — dividing now splits things into separate pieces':'Bisect off — dividing keeps everything joined together');}
+async function doBisect(o,spec){if(o.kind!=='mesh')return toast('Bisect splits 3D objects — give your drawing depth first');if(spec.type==='vert')return toast('Pick a face, an edge or the whole object to bisect');if(bisBusy)return;bisBusy=true;const before=hi;
+  try{const C=await loadCSG();if(!P||!byId(o.id))return;const s=geoSrc(o),V=s.verts,n=divide.cuts;
+    const proj=d=>{let lo=Infinity,h=-Infinity;V.forEach(p=>{const t=V3a.dot(p,d);lo=Math.min(lo,t);h=Math.max(h,t);});return [lo,h];};
+    const cutsIn=(a,b)=>{const l=Math.min(a,b),h=Math.max(a,b);return Array.from({length:n},(_,k)=>l+(h-l)*(k+1)/(n+1));};
+    let dirs=[];
+    if(spec.type==='edge'){const [a,b]=spec.edges[0];const d=V3a.norm(V3a.sub(V[b],V[a]));dirs=[{d,cuts:cutsIn(V3a.dot(V[a],d),V3a.dot(V[b],d))}];}
+    else if(spec.type==='face'){const f=s.faces[spec.faces[0]],nn=newell(V,f);let d1=V3a.sub(V[f[1]],V[f[0]]);d1=V3a.norm(V3a.sub(d1,V3a.mul(nn,V3a.dot(d1,nn))));const d2=V3a.cross(nn,d1);
+      const ext=d=>{let lo=Infinity,h=-Infinity;f.forEach(i=>{const t=V3a.dot(V[i],d);lo=Math.min(lo,t);h=Math.max(h,t)});return cutsIn(lo,h);};dirs=[{d:d1,cuts:ext(d1)},{d:d2,cuts:ext(d2)}];}
+    else{const sc=(s.scl||o.scl).map(Math.abs);let ax=divide.axis;if(ax==='auto'){const sz=[0,1,2].map(k=>{const e=[0,0,0];e[k]=1;const [l,h]=proj(e);return (h-l)*sc[k];});ax='xyz'[sz.indexOf(Math.max(...sz))];}
+      const d=AXV[ax];const [l,h]=proj(d);dirs=[{d,cuts:cutsIn(l,h)}];}
+    const bb=new THREE.Box3();V.forEach(p=>bb.expandByPoint(new THREE.Vector3(...p)));const big=bb.getSize(new THREE.Vector3()).length()*4+4,bc=bb.getCenter(new THREE.Vector3());
+    const ev=new C.Evaluator();ev.useGroups=false;ev.attributes=['position','normal'];const base=new C.Brush(polyToGeom(s));base.updateMatrixWorld();
+    const ivs=dirs.map(({d,cuts})=>{const [lo,h]=proj(d),b=[lo-1,...cuts,h+1];return b.slice(0,-1).map((x,i)=>[x,b[i+1]]);});
+    let cells=[[]];ivs.forEach(iv=>{cells=cells.flatMap(c=>iv.map(r=>[...c,r]));});
+    const X=new THREE.Vector3(...dirs[0].d),Y=dirs[1]?new THREE.Vector3(...dirs[1].d):new THREE.Vector3(...basisFor(dirs[0].d)[0]),Z=new THREE.Vector3().crossVectors(X,Y).normalize(),pieces=[];
+    for(const cell of cells){const [a0,a1]=cell[0],c=bc.clone().addScaledVector(X,(a0+a1)/2-bc.dot(X));let sy=big;if(cell[1]){const [b0,b1]=cell[1];c.addScaledVector(Y,(b0+b1)/2-bc.dot(Y));sy=b1-b0;}
+      let g=new THREE.BoxGeometry(a1-a0,sy,big).toNonIndexed();g.deleteAttribute('uv');g.applyMatrix4(new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(c));const br=new C.Brush(g);br.updateMatrixWorld();
+      const r=ev.evaluate(base,br,C.INTERSECTION);g.dispose();const pa=r.geometry.attributes.position;if(!pa||pa.count<12)continue;const pc=geomToPoly(r.geometry);if(pc.faces.length>=4)pieces.push(pc);}
+    if(pieces.length<2){toast('Nothing to split there — try another face or edge');return;}
+    if(!P||!byId(o.id))return;const M=objMatrix(o),baseName=o.name.replace(/ \d+$/,''),made=[];if(o.hull)P.sketch3d=false;
+    removeObj(o.id);
+    pieces.forEach(pc=>{const b=new THREE.Box3();pc.verts.forEach(p=>b.expandByPoint(new THREE.Vector3(...p)));const c=b.getCenter(new THREE.Vector3());
+      const ob={id:uid(),kind:'mesh',name:nextName(baseName+' piece'),color:s.color,pos:c.clone().applyMatrix4(M).toArray(),quat:o.quat.slice(),scl:(s.scl||o.scl).slice(),verts:pc.verts.map(p=>[p[0]-c.x,p[1]-c.y,p[2]-c.z]),faces:pc.faces,src:{type:'piece'},edited:true,link:null};P.objects.push(ob);made.push(ob);buildView(ob);});
+    objs().forEach(x=>{if(!views.has(x.id))buildView(x)});familyRefresh();sel=null;refreshSel();markVox();commit();lastDiv={spec,h:before,after:hi};
+    renderSubbar();toast(`Split into ${made.length} pieces — click any piece to move it on its own`,'ok');emit('bisected');
+  }catch(e){console.error(e);toast('Couldn’t split that — check your internet connection');}finally{bisBusy=false;}}
+/* bevel: a live session — move the mouse for width, scroll for segments, click to finish */
+function startBevel(o,edges,pt){if(!o||o.kind!=='mesh'||!edges||!edges.length)return toast(o&&o.kind==='mesh'?'This object has no sharp edges to bevel':'Pick one or more edges of a 3D object to bevel');if(bev)finishBevel(false);
+  const s=geoSrc(o),v=views.get(o.id);v.group.updateMatrixWorld(true);const c=new THREE.Vector3();edges.forEach(([a,b])=>c.add(new THREE.Vector3(...s.verts[a]).add(new THREE.Vector3(...s.verts[b])).multiplyScalar(.5)));c.divideScalar(edges.length).applyMatrix4(v.group.matrixWorld);
+  const scr=c.clone().project(camA()),r=canvas.getBoundingClientRect(),cx=r.left+(scr.x+1)/2*r.width,cy=r.top+(1-scr.y)/2*r.height,px=pt.clientX??pt.x,py=pt.clientY??pt.y;
+  const sc=Math.max(1e-3,(Math.abs(v.group.scale.x)+Math.abs(v.group.scale.y)+Math.abs(v.group.scale.z))/3);
+  bev={o,base:{verts:clone(s.verts),faces:clone(s.faces)},edges:edges.map(e=>e.slice()),w:0,real:0,cx:px,cy:py,d0:0,wpp:worldPerPixel(c)/sc*0.45,edited:!!s.edited,prevSel:sel?clone(sel):null,acc:0};
+  sel={id:o.id,type:'object'};setHover(null);refreshSel();ctlA().enabled=false;renderSubbar();updateHint();emit('bevel-start');}
+function updateBevel(ev){const d=Math.hypot(ev.clientX-bev.cx,ev.clientY-bev.cy);let w=Math.max(0,d-bev.d0)*bev.wpp;if(snapOn||isMC())w=Math.round(w/0.05)*0.05;if(Math.abs(w-bev.w)<1e-9)return;bev.w=w;applyBevel();}
+function applyBevel(){const s=geoSrc(bev.o),r=bev.w>0?bevelMesh(bev.base,bev.edges,bev.w,bevel.segs):null;
+  if(r){s.verts=r.verts;s.faces=r.faces;bev.real=r.w;}else{s.verts=clone(bev.base.verts);s.faces=clone(bev.base.faces);bev.real=0;}s.edited=true;rebuildFamily(bev.o);
+  const el=$('#bevInfo');if(el)el.innerHTML=bevInfo();}
+const bevInfo=()=>`Width <b style="color:var(--ink)">${fmt(bev?bev.real:0)}</b>`;
+function finishBevel(ok){if(!bev)return;const b=bev;bev=null;ctlA().enabled=true;const s=geoSrc(b.o);
+  if(!ok||!(b.real>0)){s.verts=b.base.verts;s.faces=b.base.faces;s.edited=b.edited;sel=b.prevSel;if(!selValid())sel=null;rebuildFamily(b.o);if(ok)toast('Move the mouse away from the edge to make the bevel wider');}
+  else{s.edited=true;sel={id:b.o.id,type:'object'};rebuildFamily(b.o);commit();toast(`Beveled ${b.edges.length} ${plural(b.edges.length,'edge')} · ${bevel.segs} ${plural(bevel.segs,'segment')}`,'ok');emit('beveled');}
+  renderSubbar();renderSide();updateHint();}
+function setSegs(n){n=Math.max(1,Math.min(12,n|0));if(n===bevel.segs)return;bevel.segs=n;if(bev)applyBevel();renderSubbar();}
+function bevelNow(){if(!sel)return setTool('bevel');const o=byId(sel.id);if(!o||o.kind!=='mesh'){toast('Bevel works on 3D objects');return;}const edges=sel.type==='edge'?sel.edges:sel.type==='object'?sharpEdges(geoSrc(o)):null;if(!edges)return setTool('bevel');
+  const keep=clone(sel);if(tool!=='bevel')setTool('bevel');sel=keep;startBevel(o,edges,lastPtr);renderSide();}
+/* fill */
+function doFill(){if(!sel)return toast('Select points or edges around an opening, then press F');const o=byId(sel.id);if(!o)return;const s=geoSrc(o);
+  if(o.kind==='shape2d'){if(s.closed)return toast('This drawing is already a closed shape');if(s.pts.length<3)return toast('A shape needs at least 3 points');s.closed=true;s.edited=true;sel={id:o.id,type:'object'};rebuildFamily(o);commit();toast('Shape closed — now you can give it depth','ok');emit('filled');return;}
+  let r;if(sel.type==='object'){r=fillHoles(s);if(!r.count)return toast('No openings to fill — delete some faces first, or pick points and press F');}
+  else if(sel.type==='face')return toast('Pick points or edges around an opening to fill it');
+  else{const v=views.get(o.id);v.group.updateMatrixWorld(true);const cp=camA().position.clone().applyMatrix4(v.group.matrixWorld.clone().invert());r=fillMesh(s,sel.type==='vert'?sel.verts:null,sel.type==='edge'?sel.edges:null,cp.toArray());if(r.err)return toast(r.err);}
+  s.verts=r.mesh.verts;s.faces=r.mesh.faces;s.edited=true;sel=r.face!=null?{id:o.id,type:'face',faces:[r.face]}:{id:o.id,type:'object'};rebuildFamily(o);commit();
+  toast(r.count?`Filled ${r.count} ${plural(r.count,'opening')}`:'Face filled','ok');emit('filled');}
+/* delete faces / edges / points (mesh: removes the faces that use them, leaving an opening) */
+function deleteParts(o){const s=geoSrc(o);
+  if(o.kind==='shape2d'){if(sel.type==='vert'){const keep=s.pts.filter((p,i)=>!sel.verts.includes(i));if(keep.length<(s.closed?3:2))return toast('A drawing needs more points than that — select the whole drawing to delete it');s.pts=keep;}
+    else if(sel.type==='seg'){if(!s.closed||sel.segs.length>1)return toast('Select one line of a closed shape to open it up');const i=sel.segs[0];s.pts=s.pts.slice(i+1).concat(s.pts.slice(0,i+1));s.closed=false;}
+    s.param=null;s.edited=true;sel={id:o.id,type:'object'};rebuildFamily(o);commit();return;}
+  const kill=new Set();if(sel.type==='face')sel.faces.forEach(f=>kill.add(f));else{const ks=sel.type==='edge'?new Set(sel.edges.map(([a,b])=>ekey(a,b))):null,vs=sel.type==='vert'?new Set(sel.verts):null;s.faces.forEach((f,fi)=>{if(vs&&f.some(i=>vs.has(i)))kill.add(fi);if(ks&&f.some((a,i)=>ks.has(ekey(a,f[(i+1)%f.length]))))kill.add(fi);});}
+  if(!kill.size)return;const left=s.faces.filter((f,fi)=>!kill.has(fi));if(!left.length){removeObj(o.id);objs().forEach(x=>{if(!views.has(x.id))buildView(x)});familyRefresh();select(null);commit();markVox();return;}
+  const m=compactMesh(s.verts,left);s.verts=m.verts;s.faces=m.faces;s.edited=true;sel=null;rebuildFamily(o);commit();toast(`Removed ${kill.size} ${plural(kill.size,'face')} — pick the edges around the opening and press F to fill it`);}
 
 /* ---------- radial array ---------- */
 let radialGhosts=null,radialMarker=null;
@@ -1116,7 +1332,7 @@ function renderMcStats(){const box=$('#mcStats');if(!box||!isMC())return;const v
 /* ---------- history & saving ---------- */
 const snapState=()=>JSON.stringify(P.objects);
 function commit(){placeSheets();hist=hist.slice(0,hi+1);hist.push(snapState());if(hist.length>150)hist.shift();hi=hist.length-1;updUndo();scheduleSave();renderSide();scheduleHull();updateSheetVis();renderSides();}
-function restore(){P.objects=JSON.parse(hist[hi]);if(sel&&!byId(sel.id))sel=null;if(sel){const o=byId(sel.id),s=geoSrc(o);if(sel.type==='face'&&!(s.faces&&s.faces[sel.face]))sel={id:o.id,type:'object'};}placeSheets();rebuildAll();updUndo();scheduleSave();renderSide();scheduleHull();updateSheetVis();renderSides();}
+function restore(){P.objects=JSON.parse(hist[hi]);if(sel&&!byId(sel.id))sel=null;if(sel&&!selValid())sel=null;placeSheets();rebuildAll();updUndo();scheduleSave();renderSide();scheduleHull();updateSheetVis();renderSides();}
 function undo(){if(hi>0){hi--;restore();toast('Undone');}}
 function redo(){if(hi<hist.length-1){hi++;restore();toast('Redone');}}
 function updUndo(){$('#undoBtn').disabled=hi<=0;$('#redoBtn').disabled=hi>=hist.length-1;}
@@ -1199,26 +1415,38 @@ function showExport(){if(!P)return;const items=exportItems(false);const tris=ite
   emit('export-open');}
 
 /* ---------- UI: tools, subbar, side ---------- */
-function renderTools(){$('#tools').innerHTML=TOOLS.map(([id,name,desc,key],i)=>`${i===3||i===6?'<div class="tsep"></div>':''}<button class="tool${tool===id?' on':''}" data-tool="${id}" data-tip="${esc(name)}|${esc(desc)}|${key}" aria-label="${esc(name)}">${ICON(IC[id])}</button>`).join('');}
+function renderTools(){$('#tools').innerHTML=TOOLS.map(([id,name,desc,key],i)=>`${i===3||i===6||i===8?'<div class="tsep"></div>':''}<button class="tool${tool===id?' on':''}" data-tool="${id}" data-tip="${esc(name)}|${esc(desc)}|${key}" aria-label="${esc(name)}">${ICON(IC[id])}</button>`).join('');}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool);});
-function setTool(t){if(!P)return;tool=t;radial.picking=false;if(t!=='shape'){$('#shapeFly').classList.add('hidden');if(ghost)ghost.visible=false;}else{if(!shapeChoice||!(view==='2d'?SHAPES2D:SHAPES3D).some(s=>s[0]===shapeChoice))shapeChoice=view==='2d'?'square':'cube';renderShapeFly();}
+function setTool(t){if(!P)return;if(bev)finishBevel(false);tool=t;radial.picking=false;
+  if(!allowedModes().includes(selMode)){selMode=t==='bevel'?'edge':'face';if(sel&&sel.type!=='object')sel=null;}if(t!=='shape'){$('#shapeFly').classList.add('hidden');if(ghost)ghost.visible=false;}else{if(!shapeChoice||!(view==='2d'?SHAPES2D:SHAPES3D).some(s=>s[0]===shapeChoice))shapeChoice=view==='2d'?'square':'cube';renderShapeFly();}
   if(t==='radial'){if(sel&&sel.type!=='object')sel={id:sel.id,type:'object'};if(sel&&!radial.originSet){const b=new THREE.Box3().setFromObject(views.get(sel.id).group);const c=b.getCenter(new THREE.Vector3());radial.origin=[snapv(c.x,1),snapv(b.min.y,0.5),snapv(c.z,1)];}}
   if(t==='draw'){setHover(null);showDrawTip();if(view==='3d'&&drawSheet==='auto')autoSheet3=pickAutoSheet();}else $('#drawTip').classList.add('hidden');
   orb3.mouseButtons.RIGHT=t==='draw'?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;
   renderTools();renderSubbar();renderSide();refreshSel();updateRadialPreview();updateHint();updateSheetVis();renderSides();emit('tool:'+t);}
 function renderShapeFly(){const list=view==='2d'?SHAPES2D:SHAPES3D;const f=$('#shapeFly');f.classList.remove('hidden');f.innerHTML=`<div class="ttl">${view==='2d'?'2D shapes':'3D shapes'} — pick one, then click the grid</div>`+list.map(([id,n,svg])=>`<button class="shp${shapeChoice===id?' on':''}" data-shape="${id}"><svg viewBox="0 0 24 24">${svg}</svg>${n}</button>`).join('');}
 $('#shapeFly').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(!b)return;shapeChoice=b.dataset.shape;renderShapeFly();renderSubbar();});
+const SMODES={object:['Object','1','Pick whole objects'],face:['Face','2','Pick one side of a 3D object'],edge:['Edge','3','Pick one edge, or one line of a drawing'],vert:['Point','4','Pick single corner points']};
+const selSegHtml=()=>`<span class="lbl">Select</span><div class="seg" id="selSeg">${allowedModes().map(m=>{const [n,k,d]=SMODES[m];return `<button data-sm="${m}" class="${selMode===m?'on':''}" data-tip="${n}|${d}${m!=='object'?' · Shift-click to pick more':''}|${k}">${n}</button>`}).join('')}</div>`;
+const stepper=(m,p,val,lbl)=>`<span class="lbl">${lbl}</span><div class="stepper" style="gap:4px"><button class="iconbtn" id="${m}" style="width:28px;height:28px" aria-label="Fewer">${ICON(IC.minus)}</button><b style="min-width:18px;text-align:center;font-variant-numeric:tabular-nums">${val}</b><button class="iconbtn" id="${p}" style="width:28px;height:28px" aria-label="More">${ICON(IC.plus)}</button></div>`;
 function renderSubbar(){const sb=$('#subbar');let h='';
-  if(['select','move','scale','rotate'].includes(tool)){h=`<span class="lbl">Select</span><div class="seg" id="selSeg">${[['object','Object','1'],['face','Face','2'],['edge','Edge','3']].map(([m,n,k])=>`<button data-sm="${m}" class="${selMode===m?'on':''}" data-tip="${n}|${m==='object'?'Pick whole objects':m==='face'?'Pick one side of a 3D object':'Pick one edge or one line of a drawing'}|${k}">${n}</button>`).join('')}</div>`;}
+  if(['select','move','scale','rotate'].includes(tool)){h=selSegHtml();}
+  else if(tool==='divide'){const n=sel&&sel.type!=='object'?selList(sel).length:0;h=selSegHtml()+`<span class="tsep2"></span>`+stepper('cutM','cutP',divide.cuts,'Cuts')+`<span class="tsep2"></span><button class="btn sm${divide.bisect?' primary':''}" id="bisBtn" data-tip="Bisect|${divide.bisect?'On — dividing splits things into separate pieces':'Turn on to split things into separate pieces you can pick up on their own'}|B">${ICON(IC.bisect)}Bisect</button>${divide.bisect&&selMode==='object'?`<div class="seg" id="bisAx" data-tip="Cut direction|Which way to slice the whole object">${['auto','x','y','z'].map(a=>`<button data-ax="${a}" class="${divide.axis===a?'on':''}">${a==='auto'?'Auto':a.toUpperCase()}</button>`).join('')}</div>`:''}${n>1&&!(lastDiv&&lastDiv.after===hi)?`<button class="btn sm primary" id="divSel">Divide ${n}</button>`:''}`;}
+  else if(tool==='bevel'){h=bev?`<span class="lbl" id="bevInfo">${bevInfo()}</span><span class="tsep2"></span>`+stepper('segM','segP',bevel.segs,'Segments')+`<span class="tsep2"></span><button class="btn sm primary" id="bevOk">Done</button><button class="btn sm ghost" id="bevNo">Cancel</button>`:selSegHtml()+`<span class="tsep2"></span>`+stepper('segM','segP',bevel.segs,'Segments')+(sel&&sel.type==='edge'&&sel.edges.length>1?`<button class="btn sm primary" id="bevSel">Bevel ${sel.edges.length}</button>`:'');}
   else if(tool==='draw'){const lab=id=>id==='floor'?'Floor':SHEETS[id].label+' side';h=(view==='3d'?`<span class="lbl">Draw on</span><select id="drawOn" style="width:auto;height:28px;font-size:13px">${['auto','front','right','back','left','top','floor'].map(id=>`<option value="${id}"${drawSheet===id?' selected':''}>${id==='auto'?'Side facing me ('+SHEETS[autoSheet3].label+')':lab(id)}</option>`).join('')}</select><span class="tsep2"></span>`:`<span class="lbl">Drawing on <b style="color:var(--ink)">${lab(sheet2d)}</b></span><span class="tsep2"></span>`)+`<label class="chk"><input type="checkbox" id="optFix" ${autoFix?'checked':''}> Auto-correct shapes</label><label class="chk" style="margin-left:6px"><input type="checkbox" id="optSnap" ${snapOn||isMC()?'checked':''} ${isMC()?'disabled':''}> Snap to grid</label>`;}
   else if(tool==='shape'){const n=(view==='2d'?SHAPES2D:SHAPES3D).find(s=>s[0]===shapeChoice);h=`<span class="lbl">Click the grid to place a <b style="color:var(--ink)">${n?n[1]:'shape'}</b></span><button class="btn sm ghost" id="shapeDone">Done</button>`;}
   else if(tool==='radial'){h=`<span class="lbl">Radial Array — ${sel?'<b style="color:var(--ink)">'+esc(byId(sel.id).name)+'</b> selected':'click the object to copy'}</span>`;}
   sb.innerHTML=h;sb.classList.toggle('hidden',!h);
   const ss=$('#selSeg');if(ss)ss.onclick=e=>{const b=e.target.closest('[data-sm]');if(b)setSelMode(b.dataset.sm);};
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+  on('cutM',()=>setCuts(divide.cuts-1));on('cutP',()=>setCuts(divide.cuts+1));on('bisBtn',toggleBisect);on('divSel',()=>doDivide(sel));
+  on('segM',()=>setSegs(bevel.segs-1));on('segP',()=>setSegs(bevel.segs+1));on('bevOk',()=>finishBevel(true));on('bevNo',()=>finishBevel(false));on('bevSel',bevelNow);
+  const ba=$('#bisAx');if(ba)ba.onclick=e=>{const b=e.target.closest('[data-ax]');if(b){divide.axis=b.dataset.ax;renderSubbar();redoDivide();}};
   if($('#optFix'))$('#optFix').onchange=e=>{autoFix=e.target.checked;};if($('#optSnap'))$('#optSnap').onchange=e=>{snapOn=e.target.checked;syncGizmo();};if($('#shapeDone'))$('#shapeDone').onclick=()=>setTool('move');if($('#drawOn'))$('#drawOn').onchange=e=>{drawSheet=e.target.value;if(drawSheet==='auto')autoSheet3=pickAutoSheet();updateSheetVis();updateHint();renderSides();renderSubbar();};}
-function setSelMode(m){selMode=m;if(sel){const o=byId(sel.id);if(o&&m==='object')sel={id:o.id,type:'object'};else if(o&&sel.type==='object'&&m!=='object')sel=null;}renderSubbar();refreshSel();renderSide();updateHint();emit('selmode:'+m);}
-function updateHint(){const h=$('#hint');const nav=view==='2d'?'Drag empty space to pan · Scroll to zoom':'Drag empty space to orbit · Right-drag to pan · Scroll to zoom';const sh=activeSheet(),on=sh==='floor'?'the floor':'the '+SHEETS[sh].label+' side';const t={draw:view==='3d'?`Drawing on ${on} · Right-drag to turn around and draw on another side`:`Drawing on ${on} · Hold and draw, release to finish`,shape:'Click the grid to place the shape.',radial:radial.picking?'Click a point — or an object to use its centre.':'Pick an object, then set the origin and count on the right.'}[tool];
-  h.textContent=t?t:(selMode==='face'?'Click a face, then drag it to push or pull · ':selMode==='edge'?'Click an edge or line, then drag it · ':'')+nav;}
+function setSelMode(m){if(!allowedModes().includes(m))return;selMode=m;if(sel){const o=byId(sel.id),ok={face:['face'],edge:['edge','seg'],vert:['vert']}[m];if(o&&m==='object')sel={id:o.id,type:'object'};else if(!ok||!ok.includes(sel.type))sel=null;}renderSubbar();refreshSel();renderSide();updateHint();emit('selmode:'+m);}
+function updateHint(){const h=$('#hint');const nav=view==='2d'?'Drag empty space to pan · Scroll to zoom':'Drag empty space to orbit · Right-drag to pan · Scroll to zoom';const sh=activeSheet(),on=sh==='floor'?'the floor':'the '+SHEETS[sh].label+' side';const t={draw:view==='3d'?`Drawing on ${on} · Right-drag to turn around and draw on another side`:`Drawing on ${on} · Hold and draw, release to finish`,shape:'Click the grid to place the shape.',radial:radial.picking?'Click a point — or an object to use its centre.':'Pick an object, then set the origin and count on the right.',
+    divide:divide.bisect?'Bisect: click a face, edge or object to split it into separate pieces · B to turn off':'Click a face, edge or object to divide it · Shift-click to pick several · B for Bisect',
+    bevel:bev?'Move the mouse to set the width · Scroll for more segments · Click to finish · Esc to cancel':selMode==='object'?'Click an object to round all its sharp edges':'Click an edge to bevel it · Shift-click first to bevel several'}[tool];
+  h.textContent=t?t:(selMode==='face'?'Click a face, then drag it to push or pull · ':selMode==='edge'?'Click an edge or line, then drag it · ':selMode==='vert'?'Click a point, then drag it · F fills between points · ':'')+nav;}
 function select(s){sel=s;if(s&&tool==='radial'&&!radial.originSet&&byId(s.id)){const b=new THREE.Box3().setFromObject(views.get(s.id).group);const c=b.getCenter(new THREE.Vector3());radial.origin=[snapv(c.x,1),snapv(b.min.y,0.5),snapv(c.z,1)];}
   refreshSel();renderSide();renderSubbar();updateRadialPreview();if(s)emit('selected:'+s.type);}
 function renderModes(){$('#modeList').innerHTML=MODES.map(([id,n,d])=>`<button class="mode${P&&P.mode===id?' on':''}" data-mode="${id}" data-tip="${esc(n)}|${esc(d)}"><span class="mi">${ICON(IC[id==='minecraft'?'mc':id])}</span><b>${n}</b></button>`).join('');}
@@ -1244,12 +1472,16 @@ function renderSide(){const c=$('#ctx');if(!P)return;renderModes();let h='';cons
       <div class="fld"><label>Size</label><div class="trip"><div data-a="W"><input type="number" id="fW" step="${st}" value="${fmt(w)}"></div><div data-a="H"><input type="number" id="fH" step="${st}" value="${fmt(hh)}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="D"><input type="number" id="fD" step="${st}" value="${fmt(d)}"></div></div></div>
       <div class="fld"><label>Position</label><div class="trip"><div data-a="X"><input type="number" id="fX" step="${st}" value="${fmt(o.pos[0])}" ${dis===0?'disabled':''}></div><div data-a="Y"><input type="number" id="fY" step="${st}" value="${fmt(o.pos[1])}" ${dis===1?'disabled':''}></div><div data-a="Z"><input type="number" id="fZ" step="${st}" value="${fmt(o.pos[2])}" ${dis===2?'disabled':''}></div></div></div>
       ${onSide(o)?`<p class="note" style="margin-top:8px">Drawn on the <b>${SHEETS[o.sheet].label}</b> side.</p>`:''}<details style="margin-top:10px;${onSide(o)?'display:none':''}"><summary class="flbl" style="cursor:pointer;display:list-item">Rotation</summary><div class="trip" style="margin-top:6px"><div data-a="X"><input type="number" id="fRX" step="15" value="${fmt(rot.x*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="Y"><input type="number" id="fRY" step="15" value="${fmt(rot.y*180/Math.PI)}"></div><div data-a="Z"><input type="number" id="fRZ" step="15" value="${fmt(rot.z*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div></div></details>
+      ${o.kind==='mesh'?`<div class="flbl" style="margin-top:14px">Change the shape</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" id="oDiv" data-tip="Divide|Split every face into smaller faces · Bisect (B) splits it into pieces|K">${ICON(IC.divide)}Divide</button><button class="btn sm" id="oBev" data-tip="Round edges|Bevel every sharp edge — move the mouse for width, scroll for smoothness|Ctrl+B">${ICON(IC.bevel)}Round edges</button>${boundaryNext(s.faces).size?`<button class="btn sm" id="oFill" data-tip="Fill openings|Close every hole in this object|F">${ICON(IC.fill)}Fill openings</button>`:''}</div>`:''}
       <div class="row" style="margin-top:14px"><button class="btn sm" id="fDup">${ICON(IC.copy)}Duplicate</button>${o.link?`<button class="btn sm" id="fUnlink">Unlink</button>`:''}<span class="spacer"></span><button class="btn sm danger" id="fDel">${ICON(IC.trash)}</button></div></section>`;}
-  else if(o&&sel.type==='face'){h+=`<section class="sec"><h3>One face of ${esc(o.name)}</h3><p class="note">Drag the face to push or pull it — only this side moves. Or use the buttons:</p>
-      <div class="flbl" style="margin-top:12px">Push / pull</div><div class="row"><button class="btn sm" id="pIn">${ICON(IC.minus)} In</button><button class="btn sm" id="pOut">${ICON(IC.plus)} Out</button></div>
-      <div class="flbl" style="margin-top:12px">Grow a new section from this face</div><button class="btn wide" id="pExt">Extrude face</button>
-      ${o.link?'<p class="note" style="margin-top:10px">This copy is linked — the change applies to all linked copies.</p>':''}</section>`;}
-  else if(o&&(sel.type==='edge'||sel.type==='seg')){h+=`<section class="sec"><h3>${sel.type==='edge'?'One edge':'One line'} of ${esc(o.name)}</h3><p class="note">Drag it to move just this ${sel.type==='edge'?'edge':'line'}. Pick the Move, Scale or Rotate tool for exact handles.</p></section>`;}
+  else if(o&&sel.type!=='object'){const n=selList(sel).length,nm={face:['face','faces'],edge:['edge','edges'],seg:['line','lines'],vert:['point','points']}[sel.type],mesh=o.kind==='mesh',s=geoSrc(o);
+    h+=`<section class="sec"><h3>${n===1?'One '+nm[0]:n+' '+nm[1]} of ${esc(o.name)}</h3>`;
+    if(sel.type==='face')h+=`<p class="note">Drag ${n>1?'the faces':'the face'} to push or pull — the sides around stretch to follow. Or use the buttons:</p><div class="flbl" style="margin-top:12px">Push / pull</div><div class="row"><button class="btn sm" id="pIn">${ICON(IC.minus)} In</button><button class="btn sm" id="pOut">${ICON(IC.plus)} Out</button></div><div class="flbl" style="margin-top:12px">Grow a new section from ${n>1?'these faces':'this face'}</div><button class="btn wide" id="pExt">Extrude ${plural(n,'face')}</button>`;
+    else h+=`<p class="note">Drag to move ${n>1?'them':'it'} — connected faces stretch to follow. Pick Move, Scale or Rotate for exact handles.</p>`;
+    h+=`<div class="flbl" style="margin-top:12px">Change the shape</div><div class="row" style="flex-wrap:wrap;gap:6px">${sel.type!=='vert'?`<button class="btn sm" id="cDiv" data-tip="Divide|Split into smaller pieces|K">${ICON(IC.divide)}Divide</button>`:''}${mesh&&sel.type==='edge'?`<button class="btn sm" id="cBev" data-tip="Bevel|Round off ${n>1?'these edges':'this edge'}|Ctrl+B">${ICON(IC.bevel)}Bevel</button>`:''}${(mesh&&sel.type!=='face')||(!mesh&&!s.closed)?`<button class="btn sm" id="cFill" data-tip="Fill|${mesh?'Make a face between the selected points or edges':'Close this drawing into a shape'}|F">${ICON(IC.fill)}Fill</button>`:''}<button class="btn sm danger" id="cDel" data-tip="Delete|${mesh?'Remove the faces that use this — leaves an opening you can fill with F':'Remove'}|Del">${ICON(IC.trash)}</button></div>
+      <p class="note" style="margin-top:10px"><span class="kbd">Shift</span>-click to pick more.</p>${o.link?'<p class="note" style="margin-top:8px">This copy is linked — changes apply to all linked copies.</p>':''}</section>`;}
+  else if(tool==='divide'){h+=`<section class="sec"><h3>${ICON(IC.divide)} Divide</h3><p class="note">Click a <b>face</b> to split it into smaller faces, or an <b>edge</b> to add points along it. Choose <b>Object</b> at the top to divide everything at once.</p><p class="note" style="margin-top:8px">Use <b>Cuts</b> (or <span class="kbd">+</span> <span class="kbd">−</span>) for more detail — the last divide updates as you change it.</p><p class="note" style="margin-top:8px">Press <span class="kbd">B</span> for <b>Bisect</b>: split the object into separate pieces you can pick up on their own.</p></section>`;}
+  else if(tool==='bevel'){h+=`<section class="sec"><h3>${ICON(IC.bevel)} Bevel</h3><p class="note">Click an <b>edge</b>, then move the mouse away to make the bevel wider. <b>Scroll</b> to add segments for a rounder curve. Click again to finish, <span class="kbd">Esc</span> to cancel.</p><p class="note" style="margin-top:8px">Choose <b>Object</b> at the top and click an object to round off all its sharp edges.</p></section>`;}
   else if(tool==='draw'){h+=`<section class="sec"><h3>${ICON(IC.draw)} Draw</h3><p class="note">Sketch on the glowing surface. Vexel turns rough drawings into clean <b>lines, squares, rectangles, triangles, circles and ovals</b>. Turn off auto-correct at the top to keep your strokes as drawn.</p><p class="note" style="margin-top:8px">Draw two or more sides and they join into a 3D model — or press <b>Give depth</b> on a single drawing.</p></section>`;}
   if(!o&&tool!=='radial'){const list=objs();h+=`<section class="sec"><h3>Tools</h3><div class="tlist">${TOOLS.map(([id,n,d,k])=>`<button class="${tool===id?'on':''}" data-tool="${id}" data-tip="${esc(n)}|${esc(d)}|${k}">${ICON(IC[id])}<span>${n}</span></button>`).join('')}</div></section><section class="sec"><h3>Objects <span class="pill">${list.length}</span></h3>${list.length?`<div class="olist">${list.map(x=>`<button class="oitem" data-oid="${esc(x.id)}"><i style="background:${geoSrc(x).color}"></i><span>${esc(x.name)}</span>${x.link?'<em>linked</em>':x.kind==='shape2d'?'<em>2D</em>':''}</button>`).join('')}</div>`:`<p class="note">Nothing here yet. Try the <b>Draw</b> tool, or add a <b>Shape</b>.</p>`}</section>`;}
   if(tool!=='radial'&&(tool==='draw'||objs().some(onSide)))h+=sketchSection();
@@ -1285,8 +1517,10 @@ function bindSide(o){const on=(id,ev,f)=>{const e=document.getElementById(id);if
     const setRot=()=>{const r=['fRX','fRY','fRZ'].map(id=>(+$('#'+id).value||0)*Math.PI/180);const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0],r[1],r[2],'YXZ'));o.quat=q.toArray();views.get(o.id).group.quaternion.copy(q);markVox(o.id);refreshSel();commit();};
     ['fRX','fRY','fRZ'].forEach(id=>on(id,'onchange',setRot));
     on('fDup','onclick',duplicateSel);on('fDel','onclick',deleteSel);on('fUnlink','onclick',()=>{unlinkObj(o);buildView(o);refreshSel();commit();toast('Copy unlinked');});}
-  if(sel.type==='face'){const step=isMC()?1:0.25;on('pIn','onclick',()=>{pushFace(o,sel.face,-step);rebuildFamily(o);commit();emit('face-edited');});on('pOut','onclick',()=>{pushFace(o,sel.face,step);rebuildFamily(o);commit();emit('face-edited');});
-    on('pExt','onclick',()=>{extrudeFace(o,sel.face,isMC()?1:0.5);rebuildFamily(o);commit();toast('Extruded — drag the new face to adjust');emit('face-edited');});}}
+  if(sel.type==='object'&&o.kind==='mesh'){on('oDiv','onclick',()=>doDivide({id:o.id,type:'object'}));on('oBev','onclick',bevelNow);on('oFill','onclick',doFill);}
+  if(sel.type!=='object'){on('cDiv','onclick',()=>doDivide(sel));on('cBev','onclick',bevelNow);on('cFill','onclick',doFill);on('cDel','onclick',deleteSel);}
+  if(sel.type==='face'){const step=isMC()?1:0.25;on('pIn','onclick',()=>{pushFaces(o,sel.faces,-step);rebuildFamily(o);commit();emit('face-edited');});on('pOut','onclick',()=>{pushFaces(o,sel.faces,step);rebuildFamily(o);commit();emit('face-edited');});
+    on('pExt','onclick',()=>{sel.faces.forEach(fi=>extrudeFace(o,fi,isMC()?1:0.5));rebuildFamily(o);commit();toast('Extruded — drag the new face to adjust');emit('face-edited');});}}
 function updateSideLive(){if(!sel||sel.type!=='object')return;const o=byId(sel.id);if(!o)return;const set=(id,v)=>{const e=document.getElementById(id);if(e&&document.activeElement!==e)e.value=fmt(v)};set('fX',o.pos[0]);set('fY',o.pos[1]);set('fZ',o.pos[2]);const [w,h,d]=sizeOf(o);set('fW',w);set('fH',h);set('fD',d);}
 
 /* ---------- view switching ---------- */
@@ -1310,13 +1544,20 @@ $('#zoomIn').onclick=()=>zoomBy(1.25);$('#zoomOut').onclick=()=>zoomBy(0.8);$('#
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown',e=>{if(!P||!$('#app').offsetParent)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;if(!$('#modalWrap').classList.contains('hidden')){if(e.key==='Escape')closeModal();return;}
   const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+  if(bev){if(k==='escape'){e.preventDefault();finishBevel(false);}else if(k==='enter'){e.preventDefault();finishBevel(true);}else if(k==='+'||k==='='){setSegs(bevel.segs+1);}else if(k==='-'||k==='_'){setSegs(bevel.segs-1);}return;}
+  if(mod&&k==='b'){e.preventDefault();bevelNow();return;}
   if(mod&&k==='z'&&!e.shiftKey){e.preventDefault();undo();return;}if(mod&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();redo();return;}
   if(mod&&k==='d'){e.preventDefault();duplicateSel();return;}if(mod)return;
   if(k==='delete'||k==='backspace'){e.preventDefault();deleteSel();return;}
   if(k==='escape'){if(radial.picking){radial.picking=false;renderSide();}else if(tool!=='select')setTool('select');else select(null);return;}
   if(k==='tab'){e.preventDefault();setView(view==='2d'?'3d':'2d');return;}
-  const map={v:'select',d:'draw',s:'shape',w:'move',g:'move',r:'scale',e:'rotate',a:'radial'};if(map[k]){setTool(map[k]);return;}
-  if(k==='1')setSelMode('object');if(k==='2')setSelMode('face');if(k==='3')setSelMode('edge');if(k==='f')fitView();});
+  if(k==='b'&&tool==='divide'){toggleBisect();return;}
+  if(k==='f'){doFill();return;}if(k==='home'||k==='.'){fitView();return;}
+  if(k==='+'||k==='='||k==='-'||k==='_'){const d=k==='+'||k==='='?1:-1;if(tool==='divide')setCuts(divide.cuts+d);else if(tool==='bevel')setSegs(bevel.segs+d);return;}
+  const map={v:'select',d:'draw',s:'shape',w:'move',g:'move',r:'scale',e:'rotate',a:'radial',k:'divide'};if(map[k]){setTool(map[k]);return;}
+  if(k==='1')setSelMode('object');if(k==='2')setSelMode('face');if(k==='3')setSelMode('edge');if(k==='4')setSelMode('vert');});
+stage.addEventListener('wheel',e=>{if(!P)return;if(bev){e.preventDefault();e.stopPropagation();bev.acc+=e.deltaY;if(Math.abs(bev.acc)>=40){setSegs(bevel.segs+(bev.acc<0?1:-1));bev.acc=0;}return;}
+  if(tool==='divide'&&e.altKey&&lastDiv&&lastDiv.after===hi){e.preventDefault();e.stopPropagation();setCuts(divide.cuts+(e.deltaY<0?1:-1));}},{capture:true,passive:false});
 
 /* ---------- small UI helpers ---------- */
 function toast(m,kind){const t=document.createElement('div');t.className='toast'+(kind?' '+kind:'');if(kind==='ok')t.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22c55e"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';const s=document.createElement('span');s.textContent=m;t.appendChild(s);$('#toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2500);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
@@ -1401,7 +1642,7 @@ function updateAxes(){_aq.copy(camA().quaternion).invert();const parts=_ax.map((
   $('#axes').innerHTML=parts.filter(p=>Math.hypot(p.x,p.y)>3).map(p=>`<line x1="0" y1="0" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${p.c}" stroke-width="2" stroke-linecap="round"/><text x="${(p.x*1.34).toFixed(1)}" y="${(p.y*1.34+3.5).toFixed(1)}" fill="${p.c}" text-anchor="middle">${p.n}</text>`).join('');}
 function maybeNews(){const seen=LS.get('vexel.lastSeen',null);if(!seen||seen===VERSION)return;const w=WHATS_NEW[VERSION];if(!w)return LS.set('vexel.lastSeen',VERSION);const n=$('#news');n.innerHTML=`<div class="tstep" style="font-size:12px;color:var(--acc);font-weight:600">What’s new</div><h4 style="margin:4px 0 0;font-size:16px">${esc(w.title)}</h4><ul>${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="row"><button class="btn sm ghost" id="nOff">Not now</button><span class="spacer"></span>${w.tour?'<button class="btn sm primary" id="nGo">Show me</button>':'<button class="btn sm primary" id="nOk">Got it</button>'}</div>`;n.classList.remove('hidden');const close=()=>{n.classList.add('hidden');LS.set('vexel.lastSeen',VERSION);};$('#nOff').onclick=close;if($('#nOk'))$('#nOk').onclick=close;if($('#nGo'))$('#nGo').onclick=()=>{close();startTour(w.tour);};}
 function showNewsModal(){const w=WHATS_NEW[VERSION];showModal(`<div class="mhead"><h2>What’s new in ${esc(VERSION)}</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody"><p>${esc(w.title)}</p><ul class="note">${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div class="mfoot">${w.tour?'<button class="btn" id="nGo2">Show me</button>':''}<button class="btn primary" data-close>Close</button></div>`);if($('#nGo2'))$('#nGo2').onclick=()=>startTour(w.tour);}
-function showKeys(){const rows=[['V','Select'],['D','Draw'],['S','Shape'],['W','Move'],['R','Scale'],['E','Rotate'],['A','Radial Array'],['1 / 2 / 3','Object / Face / Edge'],['Tab','Switch 2D / 3D'],['Right-drag','Turn around while drawing'],['F','Show everything'],['Ctrl+Z','Undo'],['Ctrl+Y','Redo'],['Ctrl+D','Duplicate'],['Delete','Delete selection'],['Esc','Back to Select / deselect']];showModal(`<div class="mhead"><h2>Keyboard shortcuts</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody">${rows.map(([k,n])=>`<div class="stat"><span>${n}</span><span class="kbd">${k}</span></div>`).join('')}<p class="note" style="margin-top:12px">Mouse: drag empty space to orbit (3D) or pan (2D), right-drag to pan, scroll to zoom.</p></div>`);}
+function showKeys(){const rows=[['V','Select'],['D','Draw'],['S','Shape'],['W','Move'],['R','Scale'],['E','Rotate'],['A','Radial Array'],['K','Divide'],['B (while dividing)','Bisect — split into pieces'],['Ctrl+B','Bevel'],['Scroll (while beveling)','More / fewer segments'],['+ / −','More / fewer cuts or segments'],['F','Fill between points or edges'],['1 / 2 / 3 / 4','Object / Face / Edge / Point'],['Shift+click','Pick more faces, edges or points'],['Tab','Switch 2D / 3D'],['Right-drag','Turn around while drawing'],['Home','Show everything'],['Ctrl+Z','Undo'],['Ctrl+Y','Redo'],['Ctrl+D','Duplicate'],['Delete','Delete selection'],['Esc','Back to Select / deselect']];showModal(`<div class="mhead"><h2>Keyboard shortcuts</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody">${rows.map(([k,n])=>`<div class="stat"><span>${n}</span><span class="kbd">${k}</span></div>`).join('')}<p class="note" style="margin-top:12px">Mouse: drag empty space to orbit (3D) or pan (2D), right-drag to pan, scroll to zoom.</p></div>`);}
 $('#helpBtn').onclick=e=>openMenu(e.currentTarget,[{label:'Quick tutorial',fn:()=>showTutorial(0)},{label:'Guided walkthrough',fn:()=>startTour()},{label:'Settings',fn:showSettings},{label:'What’s new',fn:showNewsModal},{label:'Keyboard shortcuts',fn:showKeys}]);
 $('#acctBtn').onclick=showAccount;
 $('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;$('#exportBtn').onclick=showExport;
