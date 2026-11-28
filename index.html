@@ -288,7 +288,15 @@ input.tgl:checked::after{transform:translateX(18px)}
 .tv-clean{opacity:1;animation:tvB 3.6s ease-in-out infinite}
 @keyframes tvA{0%,40%{opacity:1}52%,100%{opacity:0}}
 @keyframes tvB{0%,46%{opacity:0}58%,100%{opacity:1}}
-@media (max-width:820px){#subbar{top:54px}#shapeFly{top:100px}#drawTip{display:none}}
+#sides{position:absolute;right:12px;top:58px;z-index:3;display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+#sides button{position:relative;border:0;background:transparent;color:var(--mute);height:28px;padding:0 10px;border-radius:7px;font-weight:600;font-size:12.5px;transition:background-color .15s,color .15s}
+#sides button:hover{color:var(--ink);background:var(--panel3)}
+#sides button.on{background:var(--accbg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+#sides button i{position:absolute;top:4px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--ok)}
+#sides button.ret{padding:0 7px;color:var(--acclt)}#sides button.ret svg.i{width:17px;height:17px}
+#drawTip{top:104px}
+.sidechips{display:flex;flex-wrap:wrap;gap:6px}.sidechips .btn{padding:0 9px}.sidechips .btn svg.i{width:14px;height:14px;color:var(--ok)}.sidechips .btn.has{border-color:rgba(34,197,94,.45)}
+@media (max-width:820px){#subbar{top:54px}#shapeFly{top:100px}#drawTip{display:none}#sides{top:12px}#sides button{padding:0 7px;font-size:12px}}
 @media (max-width:760px){
   #dash{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
   .dside{flex-direction:row;align-items:center;gap:4px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
@@ -313,7 +321,7 @@ input.tgl:checked::after{transform:translateX(18px)}
   #news{left:60px;right:10px;width:auto}
 }
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js","three-bvh-csg":"https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.16/build/index.module.js"}}</script>
 </head>
 <body>
 <div id="bootErr">Loading Vexel…</div>
@@ -379,7 +387,8 @@ input.tgl:checked::after{transform:translateX(18px)}
       <div class="seg" id="viewSeg" data-tip="2D / 3D|Switch between a flat drawing board and the 3D space|Tab"><button data-view="2d">2D</button><button data-view="3d">3D</button></div>
       <div id="subbar"></div>
       <div id="shapeFly" class="hidden"></div>
-      <div id="drawTip" class="hidden"><button class="iconbtn" id="dtClose" aria-label="Hide tip"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tip!</b><p>Draw freely — Vexel will automatically perfect your shapes.</p></div>
+      <div id="sides"></div>
+      <div id="drawTip" class="hidden"><button class="iconbtn" id="dtClose" aria-label="Hide tip"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tip!</b><p>Draw freely — Vexel perfects your shapes. In 3D, turn around and draw on another side to build a 3D model.</p></div>
       <svg id="axes" viewBox="-36 -36 72 72" aria-hidden="true"></svg>
       <div id="hint"></div>
       <div id="viewbtns">
@@ -526,7 +535,7 @@ function fixRect(c,st){const g=[c.reduce((s,p)=>s+p[0],0)/4,c.reduce((s,p)=>s+p[
   if(Math.abs(a)<0.18)a=0;else if(Math.abs(Math.abs(a)-Math.PI/4)<0.1)a=Math.sign(a)*Math.PI/4;
   const r=c.map(p=>rot2(p,g,-a));const xs=r.map(p=>p[0]).sort((x,y)=>x-y),zs=r.map(p=>p[1]).sort((x,y)=>x-y);
   let x0=(xs[0]+xs[1])/2,x1=(xs[2]+xs[3])/2,z0=(zs[0]+zs[1])/2,z1=(zs[2]+zs[3])/2;let w=x1-x0,h=z1-z0,kind='rectangle';
-  if(w/h>0.84&&w/h<1.19){const s=(w+h)/2;w=h=s;kind='square';}
+  if(w/h>0.9&&w/h<1.11){const s=(w+h)/2;w=h=s;kind='square';}
   let cx=(x0+x1)/2,cz=(z0+z1)/2;
   if(a===0&&st){cx=snapv(cx,st/2);cz=snapv(cz,st/2);w=Math.max(st,snapv(w,st));h=kind==='square'?w:Math.max(st,snapv(h,st));
     // keep edges on grid when possible
@@ -626,8 +635,8 @@ function zipBytes(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
 //#CORE-END
 
 /* ================= Vexel app ================= */
-const VERSION='1.1.0';
-const WHATS_NEW={'1.1.0':{title:'A fresh new look',items:['Cleaner dark design with a purple accent','New projects dashboard with search','A Quick Tutorial with step-by-step pictures','“Shape corrected!” notifications when Vexel tidies a drawing','A simpler Export window: pick a format and download','Settings for auto-correct, snapping and tips'],tour:null},'1.0.0':{title:'Welcome to Vexel 1.0',items:['2D drawing with automatic shape correction','Give any drawing depth to make it 3D','Select single faces and edges and push them around','Radial Array with linked copies','Normal, Low Poly and Minecraft modes','Export for Roblox Studio and Minecraft'],tour:null}};
+const VERSION='1.2.0';
+const WHATS_NEW={'1.2.0':{title:'Draw your way into 3D',items:['Draw on the front, sides, back and top of your creation','Switching between 2D and 3D is now one smooth camera move','Turn around your drawing in 3D and draw straight onto another side','Yellow guides line your sides up with each other','Your side drawings join into a real 3D model automatically','Side buttons (top right) swing you to any side, and back to your last drawing view'],tour:null},'1.1.0':{title:'A fresh new look',items:['Cleaner dark design with a purple accent','New projects dashboard with search','A Quick Tutorial with step-by-step pictures','“Shape corrected!” notifications when Vexel tidies a drawing','A simpler Export window: pick a format and download','Settings for auto-correct, snapping and tips'],tour:null},'1.0.0':{title:'Welcome to Vexel 1.0',items:['2D drawing with automatic shape correction','Give any drawing depth to make it 3D','Select single faces and edges and push them around','Radial Array with linked copies','Normal, Low Poly and Minecraft modes','Export for Roblox Studio and Minecraft'],tour:null}};
 const COLORS=['#e9e4da','#f2a65a','#6cc3a0','#7aa7ff','#e8718d','#f2d16b','#a38cf0','#8fd3e8','#5b6270'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -693,8 +702,8 @@ const cam3=new THREE.PerspectiveCamera(48,1,0.05,3000);cam3.position.set(10,8.5,
 const cam2=new THREE.OrthographicCamera(-12,12,12,-12,-2000,2000);cam2.position.set(0,500,0);cam2.up.set(0,0,-1);cam2.lookAt(0,0,0);
 const orb3=new OrbitControls(cam3,canvas);orb3.enableDamping=true;orb3.dampingFactor=.12;orb3.zoomToCursor=true;
 orb3.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};orb3.maxPolarAngle=Math.PI*0.495;
-const orb2=new OrbitControls(cam2,canvas);orb2.enableRotate=false;orb2.screenSpacePanning=true;orb2.zoomToCursor=true;
-orb2.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};orb2.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};orb2.enabled=false;
+function makeOrb2(){const o=new OrbitControls(cam2,canvas);o.enableRotate=false;o.screenSpacePanning=true;o.zoomToCursor=true;o.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};o.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};return o;}
+let orb2=makeOrb2();orb2.enabled=false;
 const camA=()=>view==='2d'?cam2:cam3,ctlA=()=>view==='2d'?orb2:orb3;
 scene.add(new THREE.HemisphereLight(0xe4ecff,0x2b2e35,1.05));
 const sun=new THREE.DirectionalLight(0xffffff,1.55);sun.position.set(14,24,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -723,7 +732,7 @@ const views=new Map();
 function resize(){const w=stage.clientWidth||1,h=stage.clientHeight||1;renderer.setSize(w,h,false);cam3.aspect=w/h;cam3.updateProjectionMatrix();const a=w/h,hh=12;Object.assign(cam2,{left:-hh*a,right:hh*a,top:hh,bottom:-hh});cam2.updateProjectionMatrix();lineMats.forEach(m=>m.resolution.set(w,h));}
 new ResizeObserver(resize).observe(stage);
 let lastT=0;
-function loop(t){requestAnimationFrame(loop);if(!P)return;ctlA().update();renderer.render(scene,camA());updateAxes();}
+function loop(t){requestAnimationFrame(loop);if(!P)return;if(anim)stepAnim(performance.now());else{ctlA().update();if(view==='3d'&&tool==='draw'&&drawSheet==='auto'&&!gesture){const s=pickAutoSheet();if(s!==autoSheet3){autoSheet3=s;updateSheetVis();renderSides();updateHint();renderSubbar();}}}renderer.render(scene,camA());updateAxes();}
 requestAnimationFrame(loop);
 
 /* ---------- geometry -> three ---------- */
@@ -755,6 +764,7 @@ function buildView(o){
     const line=fatLines(segPositions(s.pts,s.closed,0.02),lineMat(new THREE.Color(s.color),3));g.add(line);v.line=line;
     if(s.closed&&s.pts.length>2){const pos=[];let tris=[];try{tris=THREE.ShapeUtils.triangulateShape(s.pts.map(p=>new THREE.Vector2(p[0],p[1])),[])}catch(e){}tris.forEach(t=>t.forEach(i=>pos.push(s.pts[i][0],0.01,s.pts[i][1])));const fg=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const fm=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({color:s.color,transparent:true,opacity:isMC()?0.05:0.16,side:THREE.DoubleSide,depthWrite:false}));g.add(fm);v.fill=fm;}
   }
+  if(onSide(o)&&P.hideSketch)g.visible=false;
   scene.add(g);views.set(o.id,v);
 }
 function rebuildAll(){[...views.keys()].forEach(disposeView);objs().forEach(buildView);refreshSel();markVox();}
@@ -796,12 +806,13 @@ function selVertIdx(o){const s=geoSrc(o);if(sel.type==='face')return [...new Set
 function vLocal(o,i){const s=geoSrc(o);return o.kind==='mesh'?new THREE.Vector3(...s.verts[i]):new THREE.Vector3(s.pts[i][0],0,s.pts[i][1]);}
 function setVLocal(o,i,p){const s=geoSrc(o);if(o.kind==='mesh')s.verts[i]=[p.x,p.y,p.z];else s.pts[i]=[p.x,p.z];}
 function syncGizmo(){
-  tc.detach();if(!P||!sel||!['move','scale','rotate'].includes(tool))return;const o=byId(sel.id);if(!o)return;const v=views.get(o.id);
+  tc.detach();if(!P||anim||!sel||!['move','scale','rotate'].includes(tool))return;const o=byId(sel.id);if(!o)return;const v=views.get(o.id);if(!v||!v.group.visible)return;
   tc.setMode({move:'translate',scale:'scale',rotate:'rotate'}[tool]);
-  const flat=o.kind==='shape2d'||view==='2d';
-  if(tool==='rotate'){tc.showX=!flat;tc.showZ=!flat;tc.showY=true;}else{tc.showX=true;tc.showZ=true;tc.showY=!flat;}
+  const is2=o.kind==='shape2d',ax2=!is2&&view==='2d'?SHEETS[sheet2d].ax:-1;
+  if(is2||ax2<0){const flat=is2;if(tool==='rotate'){tc.showX=!flat;tc.showZ=!flat;tc.showY=true;}else{tc.showX=true;tc.showZ=true;tc.showY=!flat;}}
+  else{const k=['showX','showY','showZ'];k.forEach((n,i)=>tc[n]=tool==='rotate'?i===ax2:i!==ax2);}
   const mc=isMC();tc.setTranslationSnap(mc?1:(snapOn?0.25:null));tc.setRotationSnap(mc?Math.PI/2:(snapOn?Math.PI/12:null));tc.setScaleSnap(mc?0.25:(snapOn?0.05:null));
-  if(sel.type==='object'){tc.setSpace(tool==='scale'?'local':'world');tc.attach(v.group);}
+  if(sel.type==='object'){tc.setSpace(tool==='scale'||o.kind==='shape2d'?'local':'world');tc.attach(v.group);}
   else{v.group.updateMatrixWorld(true);const idx=selVertIdx(o);const c=new THREE.Vector3();idx.forEach(i=>c.add(vLocal(o,i).applyMatrix4(v.group.matrixWorld)));c.divideScalar(idx.length||1);pivot.position.copy(c);pivot.quaternion.copy(v.group.quaternion);pivot.scale.set(1,1,1);pivot.updateMatrixWorld(true);tc.setSpace('local');tc.attach(pivot);}
 }
 tc.addEventListener('dragging-changed',e=>{ctlA().enabled=!e.value;});
@@ -814,6 +825,131 @@ tc.addEventListener('mouseUp',()=>{if(!gizStart)return;const wasSub=sel&&sel.typ
 function rebuildFamilyLive(o){familyOf(o).forEach(x=>{buildView(x);markVox(x.id)});const keepTc=tc.object;clearOverlays();refreshSelLight();if(keepTc===pivot)tc.attach(pivot);}
 function refreshSelLight(){const g=tc.object;refreshSel();if(g===pivot&&!tc.object)tc.attach(pivot);}
 
+/* ================= v1.2 sketch sides: draw on every side, fly between 2D and 3D, build 3D from drawings ================= */
+const SHEETS={front:{label:'Front',ax:2,u:[1,0,0],v:[0,1,0],n:[0,0,1]},right:{label:'Right',ax:0,u:[0,0,-1],v:[0,1,0],n:[1,0,0]},back:{label:'Back',ax:2,u:[-1,0,0],v:[0,1,0],n:[0,0,-1]},left:{label:'Left',ax:0,u:[0,0,1],v:[0,1,0],n:[-1,0,0]},top:{label:'Top',ax:1,u:[1,0,0],v:[0,0,-1],n:[0,1,0]},floor:{label:'Floor',ax:1,u:[1,0,0],v:[0,0,-1],n:[0,1,0]}};
+const SIDE_IDS=['front','right','back','left','top'];
+const sheetOf=o=>o&&o.kind==='shape2d'?(SHEETS[o.sheet]?o.sheet:'floor'):null;
+const onSide=o=>{const s=sheetOf(o);return !!s&&s!=='floor';};
+function objMatrix(o){const s=geoSrc(o);return new THREE.Matrix4().compose(new THREE.Vector3(...o.pos),new THREE.Quaternion(...o.quat),new THREE.Vector3(...(s.scl||o.scl)));}
+function worldPts2D(o){const s=geoSrc(o),M=objMatrix(o);return s.pts.map(p=>new THREE.Vector3(p[0],0,p[1]).applyMatrix4(M));}
+/* the "sketch box": the creation's frame. Side drawings sit on its faces. */
+let BOX=null;
+function computeBox(){const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];const add=(p,skip)=>{for(let k=0;k<3;k++){if(k===skip)continue;lo[k]=Math.min(lo[k],p[k]);hi[k]=Math.max(hi[k],p[k]);}};
+  objs().forEach(o=>{if(onSide(o)){const ax=SHEETS[sheetOf(o)].ax;worldPts2D(o).forEach(p=>add(p.toArray(),ax));}else if(o.kind==='mesh'&&!o.hull){const s=geoSrc(o),M=objMatrix(o),v=new THREE.Vector3();s.verts.forEach(q=>add(v.fromArray(q).applyMatrix4(M).toArray(),-1));}});
+  if(!(hi[0]>lo[0])){const c=isFinite(lo[0])?lo[0]:0;lo[0]=c-2;hi[0]=c+2;}
+  lo[1]=Math.min(0,isFinite(lo[1])?lo[1]:0);hi[1]=Math.max(isFinite(hi[1])?hi[1]:3,lo[1]+1);
+  if(!(hi[2]>lo[2])){const c=isFinite(lo[2])?(lo[2]+hi[2])/2:0;const h=Math.max(1.5,(hi[0]-lo[0])*0.35);lo[2]=c-h;hi[2]=c+h;}
+  BOX={lo,hi};return BOX;}
+const box=()=>BOX||computeBox();
+const boxCenter=()=>{const b=box();return new THREE.Vector3((b.lo[0]+b.hi[0])/2,(b.lo[1]+b.hi[1])/2,(b.lo[2]+b.hi[2])/2);};
+function frame(id){const S=SHEETS[id]||SHEETS.floor,b=box();const U=new THREE.Vector3(...S.u),Vv=new THREE.Vector3(...S.v),N=new THREE.Vector3(...S.n);const O=new THREE.Vector3();
+  if(id==='front')O.z=b.hi[2];else if(id==='back')O.z=b.lo[2];else if(id==='right')O.x=b.hi[0];else if(id==='left')O.x=b.lo[0];else if(id==='top')O.y=b.hi[1];
+  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(U,N,Vv.clone().negate()));return {id,O,U,V:Vv,N,q,ax:S.ax};}
+const toLocal2=(f,p)=>{const d=p.clone().sub(f.O);return [d.dot(f.U),-d.dot(f.V)];};
+const fromLocal2=(f,x,z)=>f.O.clone().addScaledVector(f.U,x).addScaledVector(f.V,-z);
+/* keep each side drawing on its face as the box grows or shrinks */
+function placeSheets(){computeBox();objs().forEach(o=>{if(!onSide(o))return;const f=frame(sheetOf(o));const val=f.O.getComponent(f.ax);if(Math.abs(o.pos[f.ax]-val)>1e-6){o.pos[f.ax]=val;const v=views.get(o.id);if(v)v.group.position.fromArray(o.pos);}});}
+function rayPlane(p,n){const d=ray.ray.direction,den=d.dot(n);if(Math.abs(den)<1e-6)return null;const t=p.clone().sub(ray.ray.origin).dot(n)/den;if(t<0)return null;return ray.ray.origin.clone().addScaledVector(d,t);}
+/* which side is being drawn on */
+let sheet2d='front',drawSheet='auto',autoSheet3='front';
+function pickAutoSheet(){const d=cam3.position.clone().sub(orb3.target).normalize();if(d.y>0.8)return 'top';let best=autoSheet3==='top'?'front':autoSheet3,bs=-2;['front','right','back','left'].forEach(id=>{const s=d.dot(new THREE.Vector3(...SHEETS[id].n))+(id===autoSheet3?0.12:0);if(s>bs){bs=s;best=id;}});if(autoSheet3==='top'&&d.y>0.72)return 'top';return best;}
+const activeSheet=()=>view==='2d'?sheet2d:(drawSheet==='auto'?autoSheet3:drawSheet);
+/* guides so sides line up: every corner of the other drawings, projected onto this side */
+function sheetGuides(id){const f=frame(id),us=new Set(),vs=new Set();const b=box();
+  objs().forEach(o=>{if(!onSide(o)||sheetOf(o)===id)return;if(id==='floor')return;worldPts2D(o).forEach(p=>{const d=p.clone().sub(f.O);us.add(+d.dot(f.U).toFixed(3));vs.add(+d.dot(f.V).toFixed(3));});});
+  if(id!=='floor'){for(const x of [b.lo[0],b.hi[0]])for(const y of [b.lo[1],b.hi[1]])for(const z of [b.lo[2],b.hi[2]]){const d=new THREE.Vector3(x,y,z).sub(f.O);us.add(+d.dot(f.U).toFixed(3));vs.add(+d.dot(f.V).toFixed(3));}vs.add(+(-f.O.y*f.V.y).toFixed(3));}
+  return {us:[...us],vs:[...vs]};}
+function snapToGuides(pts,id,tol){const g=sheetGuides(id);const near=(val,list)=>{let b=val,bd=tol;list.forEach(q=>{const d=Math.abs(q-val);if(d<bd){bd=d;b=q;}});return b;};
+  return pts.map(p=>[near(p[0],g.us),-near(-p[1],g.vs)]);}
+/* sheet visuals: the drawing surface you're on */
+const sheetVis=new THREE.Group();scene.add(sheetVis);
+const sgMinor=new THREE.GridHelper(400,400,0x1f1f28,0x1c1c24),sgMajor=new THREE.GridHelper(400,80,0x2c2c3a,0x2c2c3a);[sgMinor,sgMajor].forEach(g=>{g.material.depthWrite=false;g.visible=false;scene.add(g);});
+const panelMat=new THREE.MeshBasicMaterial({color:0x8a5cff,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false});
+const panelGridMat=new THREE.LineBasicMaterial({color:0xa78bfa,transparent:true,opacity:.16,depthWrite:false});
+const guideMat=new THREE.LineDashedMaterial({color:0xf2c46b,transparent:true,opacity:.5,dashSize:.25,gapSize:.18,depthWrite:false});
+function clearSheetVis(){sheetVis.children.slice().forEach(c=>{sheetVis.remove(c);c.geometry&&c.geometry.dispose();if(lineMats.includes(c.material)){c.material.dispose();lineMats.splice(lineMats.indexOf(c.material),1);}});}
+function updateSheetVis(){clearSheetVis();sgMinor.visible=sgMajor.visible=false;if(!P||anim)return;const id=view==='2d'?sheet2d:(tool==='draw'?activeSheet():null);if(!id)return;const f=frame(id);
+  if(view==='2d'&&id!=='floor'&&id!=='top'){[sgMinor,sgMajor].forEach((g,i)=>{g.visible=true;g.quaternion.copy(f.q);g.position.copy(f.O).addScaledVector(f.N,-0.02+i*0.001);});}
+  if(view==='3d'&&id!=='floor'){const b=box();let u0=Infinity,u1=-Infinity,v0=Infinity,v1=-Infinity;for(const x of [b.lo[0],b.hi[0]])for(const y of [b.lo[1],b.hi[1]])for(const z of [b.lo[2],b.hi[2]]){const d=new THREE.Vector3(x,y,z).sub(f.O);const u=d.dot(f.U),v=d.dot(f.V);u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v);}
+    const m=2;u0=Math.floor(u0-m);u1=Math.ceil(u1+m);v1=Math.ceil(v1+m);v0=id==='top'?Math.floor(v0-m):Math.min(Math.floor(v0),0);
+    const P4=(u,v)=>fromLocal2(f,u,-v).addScaledVector(f.N,-0.005);
+    const c=[P4(u0,v0),P4(u1,v0),P4(u1,v1),P4(u0,v1)];const pg=new THREE.BufferGeometry().setFromPoints([c[0],c[1],c[2],c[0],c[2],c[3]]);const pm=new THREE.Mesh(pg,panelMat);pm.renderOrder=2;sheetVis.add(pm);
+    const gl=[];for(let u=u0;u<=u1;u++)gl.push(P4(u,v0),P4(u,v1));for(let v=v0;v<=v1;v++)gl.push(P4(u0,v),P4(u1,v));sheetVis.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gl),panelGridMat));
+    const bl=fatLines([...c[0].toArray(),...c[1].toArray(),...c[1].toArray(),...c[2].toArray(),...c[2].toArray(),...c[3].toArray(),...c[3].toArray(),...c[0].toArray()],lineMat(0x8a5cff,2));sheetVis.add(bl);}
+  if(tool==='draw'&&id!=='floor'){const g=sheetGuides(id);const R=view==='2d'?60:12;const pts=[];const cu=view==='2d'?orb2.target.clone().sub(f.O).dot(f.U):0,cv=view==='2d'?orb2.target.clone().sub(f.O).dot(f.V):0;
+    g.vs.forEach(v=>pts.push(fromLocal2(f,cu-R,-v),fromLocal2(f,cu+R,-v)));g.us.forEach(u=>pts.push(fromLocal2(f,u,-(cv-R)),fromLocal2(f,u,-(cv+R))));
+    if(pts.length){const l=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(p=>p.addScaledVector(f.N,0.01))),guideMat);l.computeLineDistances();l.renderOrder=3;sheetVis.add(l);}}}
+/* ---------- camera flights ---------- */
+let anim=null,lastDrawPose=null;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function headDir(id){const n=new THREE.Vector3(...SHEETS[id].n);if(id==='top'||id==='floor')n.set(0,1,0.002).normalize();return n;}
+function orbitDir(id){if(id==='top'||id==='floor')return new THREE.Vector3(0.45,0.78,0.6).normalize();const n=new THREE.Vector3(...SHEETS[id].n).applyAxisAngle(new THREE.Vector3(0,1,0),0.62);return n.multiplyScalar(Math.cos(0.42)).add(new THREE.Vector3(0,Math.sin(0.42),0)).normalize();}
+const visH=()=>2*cam3.position.distanceTo(orb3.target)*Math.tan(cam3.fov*Math.PI/360);
+function fly(to,dur,fovFn,done){const d0=cam3.position.clone().sub(orb3.target).normalize();anim={t0:performance.now(),dur,d0,d1:to.dir.clone().normalize(),c0:orb3.target.clone(),c1:to.target.clone(),h0:visH(),h1:to.H,fovFn:fovFn||(()=>48),done};orb3.enabled=false;tc.detach();clearSheetVis();sgMinor.visible=sgMajor.visible=false;}
+function stepAnim(now){const a=anim;let t=Math.min(1,(now-a.t0)/a.dur);const e=ease(t);const q=new THREE.Quaternion().setFromUnitVectors(a.d0,a.d1);const dir=a.d0.clone().applyQuaternion(new THREE.Quaternion().slerp(q,e));
+  const tg=a.c0.clone().lerp(a.c1,e),H=a.h0*Math.pow(a.h1/a.h0,e),fov=a.fovFn(t,e);const dist=H/(2*Math.tan(fov*Math.PI/360));
+  cam3.fov=fov;cam3.near=Math.max(0.05,dist*0.01);cam3.far=dist*30+600;cam3.updateProjectionMatrix();orb3.target.copy(tg);cam3.position.copy(tg).addScaledVector(dir,dist);cam3.up.set(0,1,0);cam3.lookAt(tg);
+  if(t>=1){anim=null;cam3.near=0.05;cam3.far=3000;cam3.updateProjectionMatrix();if(view==='3d')orb3.enabled=true;a.done&&a.done();}}
+function setup2DCam(id,C,H){const f=frame(id);cam2.up.copy(id==='top'||id==='floor'?new THREE.Vector3(0,0,-1):f.V);cam2.position.copy(C).addScaledVector(f.N,500);cam2.lookAt(C);cam2.zoom=Math.max(0.05,Math.min(40,24/H));cam2.updateProjectionMatrix();const en=orb2.enabled;orb2.dispose();orb2=makeOrb2();orb2.target.copy(C);orb2.enabled=en;orb2.update();}
+function onPlane(id,p){const f=frame(id);const d=p.clone().sub(f.O);return p.clone().addScaledVector(f.N,-d.dot(f.N));}
+function defaultCenter(id){const b=box(),c=boxCenter();if(id==='top'||id==='floor')return onPlane(id,c);const p=onPlane(id,c);p.y=Math.max(p.y,4);return p;}
+/* 3D → 2D: fly head-on to the side, flatten the lens, hand over to the flat camera */
+function flyTo2D(id,done){sheet2d=id;const C=onPlane(id,orb3.target);const H=Math.max(8,Math.min(120,visH()));
+  fly({dir:headDir(id),target:C,H},620,(t)=>t<.62?48:48+(6-48)*ease((t-.62)/.38),()=>{setup2DCam(id,C,H);cam3.fov=48;cam3.updateProjectionMatrix();done&&done();});}
+/* 2D → 3D: start exactly where the flat view is, open the lens and swing around */
+function flyFrom2D(done){const id=sheet2d,C=orb2.target.clone(),H=24/cam2.zoom;const dist=H/(2*Math.tan(3*Math.PI/180));orb3.target.copy(C);cam3.fov=6;cam3.position.copy(C).addScaledVector(headDir(id),dist);cam3.updateProjectionMatrix();cam3.lookAt(C);
+  lastDrawPose={dir:headDir(id),target:C.clone(),H,sheet:id};
+  const hasStuff=objs().length>0;const tg=hasStuff?C.clone().lerp(boxCenter(),id==='floor'?0:0.8):C;
+  fly({dir:orbitDir(id),target:tg,H:H*1.25},760,(t)=>t>.4?48:6+(48-6)*ease(t/.4),done);}
+/* in 3D: swing around to face a side */
+function flySide(id){if(anim||!P)return;if(view==='2d'){spin2D(id);return;}const b=box();const span=Math.max(b.hi[0]-b.lo[0],b.hi[1]-b.lo[1],b.hi[2]-b.lo[2]);drawSheet='auto';
+  const d=id==='top'?new THREE.Vector3(0.15,1,0.5).normalize():new THREE.Vector3(...SHEETS[id].n).applyAxisAngle(new THREE.Vector3(0,1,0),0.3).multiplyScalar(Math.cos(0.32)).add(new THREE.Vector3(0,Math.sin(0.32),0)).normalize();
+  fly({dir:d,target:boxCenter(),H:Math.max(9,span*2.4)},650,null,()=>{autoSheet3=id;afterFly();});}
+function spin2D(id){if(id===sheet2d)return;const C0=orb2.target.clone(),H=24/cam2.zoom,from=sheet2d;const dist=H/(2*Math.tan(3*Math.PI/180));orb3.target.copy(C0);cam3.fov=6;cam3.position.copy(C0).addScaledVector(headDir(from),dist);cam3.updateProjectionMatrix();cam3.lookAt(C0);
+  applyView('3d',true);document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view==='2d'));sheet2d=id;const C=onPlane(id,boxCenter());if(id!=='top'&&id!=='floor')C.y=C0.y;
+  fly({dir:headDir(id),target:C,H},700,(t)=>6+30*Math.sin(Math.PI*t),()=>{setup2DCam(id,C,H);cam3.fov=48;cam3.updateProjectionMatrix();applyView('2d',true);scheduleSave();emit('sheet:'+id);});}
+function returnToDrawing(){if(!lastDrawPose||anim)return;if(view==='2d')return;const L=lastDrawPose;drawSheet='auto';fly({dir:L.dir,target:L.target,H:L.H},600,null,()=>{autoSheet3=L.sheet;afterFly();});}
+function afterFly(){updateSheetVis();syncGizmo();renderSubbar();updateHint();renderSides();}
+/* ---------- build 3D from the side drawings (visual hull) ---------- */
+let CSG=null,hullBusy=false,hullAgain=false;
+const loadCSG=()=>CSG?Promise.resolve(CSG):import('three-bvh-csg').then(m=>(CSG=m));
+function polyToGeom(m,M){const pos=[],v=new THREE.Vector3();m.faces.forEach(f=>{triangulateFace(m.verts,f).forEach(t=>t.forEach(i=>{v.fromArray(m.verts[i]);if(M)v.applyMatrix4(M);pos.push(v.x,v.y,v.z);}));});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;}
+function geomToPoly(g){const p=g.attributes.position,idx=g.index;const map=new Map(),verts=[],tris=[];const key=(x,y,z)=>Math.round(x*1e3)+','+Math.round(y*1e3)+','+Math.round(z*1e3);
+  const vid=i=>{const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=key(x,y,z);let id=map.get(k);if(id==null){id=verts.length;verts.push([x,y,z]);map.set(k,id);}return id;};
+  const n=idx?idx.count:p.count;for(let i=0;i<n;i+=3){const a=vid(idx?idx.getX(i):i),b=vid(idx?idx.getX(i+1):i+1),c=vid(idx?idx.getX(i+2):i+2);if(a===b||b===c||a===c)continue;const cr=V3a.cross(V3a.sub(verts[b],verts[a]),V3a.sub(verts[c],verts[a])),L=Math.hypot(...cr);if(L<1e-8)continue;const nn=cr.map(q=>q/L);tris.push({v:[a,b,c],n:nn,d:V3a.dot(nn,verts[a])});}
+  const ek=(a,b)=>a<b?a+'_'+b:b+'_'+a;const emap=new Map();tris.forEach((t,ti)=>t.v.forEach((a,k)=>{const kk=ek(a,t.v[(k+1)%3]);let e=emap.get(kk);if(!e)emap.set(kk,e=[]);e.push(ti);}));
+  const grp=new Int32Array(tris.length).fill(-1),groups=[];
+  tris.forEach((t,ti)=>{if(grp[ti]>=0)return;const gi=groups.length,list=[ti];grp[ti]=gi;for(let q=0;q<list.length;q++){const u=tris[list[q]];u.v.forEach((a,k)=>{(emap.get(ek(a,u.v[(k+1)%3]))||[]).forEach(tj=>{if(grp[tj]>=0)return;const w=tris[tj];if(V3a.dot(w.n,t.n)>0.9999&&Math.abs(w.d-t.d)<2e-3){grp[tj]=gi;list.push(tj);}});});}groups.push(list);});
+  let faces=[];groups.forEach(list=>{if(list.length===1){faces.push(tris[list[0]].v.slice());return;}const cnt=new Map();list.forEach(ti=>{const v=tris[ti].v;for(let k=0;k<3;k++){const a=v[k],b=v[(k+1)%3];if(cnt.has(b+'_'+a))cnt.delete(b+'_'+a);else cnt.set(a+'_'+b,[a,b]);}});
+    const next=new Map();let ok=true;cnt.forEach(([a,b])=>{if(next.has(a))ok=false;next.set(a,b);});
+    if(ok&&next.size>=3){const st=next.keys().next().value,loop=[st];let c=next.get(st),g2=0;while(c!==st&&c!=null&&g2++<1e4){loop.push(c);c=next.get(c);}if(c===st&&loop.length===next.size){faces.push(loop);return;}}
+    list.forEach(ti=>faces.push(tris[ti].v.slice()));});
+  const corner=new Uint8Array(verts.length);faces.forEach(f=>f.forEach((vi,i)=>{const a=verts[f[(i-1+f.length)%f.length]],b=verts[vi],c=verts[f[(i+1)%f.length]];const u=V3a.sub(b,a),w=V3a.sub(c,b);const cr=Math.hypot(...V3a.cross(u,w));if(cr>1e-5*Math.hypot(...u)*Math.hypot(...w))corner[vi]=1;}));
+  faces=faces.map(f=>f.filter(vi=>corner[vi])).filter(f=>f.length>=3);const remap=new Map(),nv=[];faces=faces.map(f=>f.map(vi=>{if(!remap.has(vi)){remap.set(vi,nv.length);nv.push(verts[vi]);}return remap.get(vi);}));
+  return {verts:nv,faces};}
+function silhouettes(){const out=[];objs().forEach(o=>{if(!onSide(o))return;const s=geoSrc(o);if(!s.closed||s.pts.length<3)return;out.push(o);});return out;}
+function hullSig(list){const b=box();return JSON.stringify([b.lo,b.hi].map(a=>a.map(x=>+x.toFixed(3))))+list.map(o=>{const s=geoSrc(o);return sheetOf(o)+JSON.stringify([s.pts,o.pos,o.quat,s.scl||o.scl].map(a=>a.map(x=>Array.isArray(x)?x.map(y=>+y.toFixed(3)):+x.toFixed(3))));}).join('|');}
+const hullObj=()=>objs().find(o=>o.hull);
+function scheduleHull(){if(!P)return;if(hullBusy){hullAgain=true;return;}const sil=silhouettes();const axes=new Set(sil.map(o=>SHEETS[sheetOf(o)].ax));const h=hullObj();
+  if(h&&(h.edited||h.link||h.pos.some(x=>Math.abs(x)>1e-6)||h.scl.some(x=>Math.abs(x-1)>1e-6)||Math.abs(h.quat[3])<0.999999)){h.hull=false;P.sketch3d=false;toast('Your 3D model is hand-edited now, so new drawings won’t change it');renderSide();return;}
+  if(P.sketch3d===false||axes.size<2){if(h&&!h.edited){removeObj(h.id);if(sel&&sel.id===h.id)sel=null;refreshSel();renderSide();amendHist();markVox();}return;}
+  const sig=hullSig(sil);if(h&&h.sig===sig)return;hullBusy=true;const first=!h;
+  loadCSG().then(C=>{const b=box(),ev=new C.Evaluator();ev.useGroups=false;ev.attributes=['position','normal'];const byAx=new Map();
+    sil.forEach(o=>{const f=frame(sheetOf(o)),s=geoSrc(o);const lo=b.lo[f.ax]-1,hi=b.hi[f.ax]+1;const L=hi-lo;const m=extrudeMesh(s.pts,true,L);const M=objMatrix(o);const T=new THREE.Vector3(...o.pos);T.setComponent(f.ax,(lo+hi)/2);M.setPosition(T);
+      const br=new C.Brush(polyToGeom(m,M));br.updateMatrixWorld();const cur=byAx.get(f.ax);byAx.set(f.ax,cur?ev.evaluate(cur,br,C.ADDITION):br);});
+    let acc=null;byAx.forEach(u=>{acc=acc?ev.evaluate(acc,u,C.INTERSECTION):u;});
+    const res=acc&&acc.geometry.attributes.position&&acc.geometry.attributes.position.count?geomToPoly(acc.geometry):null;
+    if(!P)return;let ho=hullObj();
+    if(!res||!res.faces.length){if(ho){removeObj(ho.id);}toast('Those drawings don’t overlap yet — line them up with the yellow guides');}
+    else{if(!ho){ho={id:uid(),kind:'mesh',name:'3D model',color:isMC()?'#e8e2d8':'#e9e4da',pos:[0,0,0],quat:[0,0,0,1],scl:[1,1,1],verts:[],faces:[],src:{type:'hull'},edited:false,link:null,hull:true};P.objects.unshift(ho);}
+      ho.verts=res.verts;ho.faces=res.faces;ho.sig=sig;buildView(ho);markVox(ho.id);}
+    refreshSel();renderSide();amendHist();if(first&&ho&&res)toast('Your drawings became 3D!','ok');emit('hull-built');
+  }).catch(e=>{console.error(e);toast('Couldn’t build 3D right now — check your internet connection');}).finally(()=>{hullBusy=false;if(hullAgain){hullAgain=false;scheduleHull();}});}
+function amendHist(){if(!P||!hist.length)return;hist[hi]=snapState();scheduleSave();}
+/* sides widget (top right of the canvas) */
+function renderSides(){const el=$('#sides');if(!el||!P)return;const cur=view==='2d'?sheet2d:(tool==='draw'?activeSheet():null);const has=new Set(objs().filter(onSide).map(sheetOf));
+  el.innerHTML=(view==='2d'?[...SIDE_IDS,'floor']:SIDE_IDS).map(id=>`<button data-side="${id}" class="${cur===id?'on':''}" data-tip="${SHEETS[id].label} side|${view==='2d'?'Flip the drawing board to this side':'Swing around to face this side'}">${SHEETS[id].label}${has.has(id)?'<i></i>':''}</button>`).join('')+(view==='3d'&&lastDrawPose?`<button data-side="back-to" class="ret" data-tip="Return|Go back to your last drawing view">${ICON('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}</button>`:'');}
+
 /* ---------- raycasting & picking ---------- */
 const ray=new THREE.Raycaster();const ndc=new THREE.Vector2();
 function setRay(ev){const r=canvas.getBoundingClientRect();ndc.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camA());}
@@ -825,11 +961,13 @@ function pick(ev,mode){
   const hits=ray.intersectObjects(meshes,false);
   if(hits.length){const h=hits[0];const id=h.object.userData.id,v=views.get(id),o=byId(id);best={id,dist:h.distance,point:h.point.clone(),kind:'mesh',face:v.triFace[h.faceIndex]};
     if(mode==='edge'){const s=geoSrc(o),f=s.faces[best.face];v.group.updateMatrixWorld(true);let bd=Infinity,be=null;for(let i=0;i<f.length;i++){const a=new THREE.Vector3(...s.verts[f[i]]).applyMatrix4(v.group.matrixWorld),b=new THREE.Vector3(...s.verts[f[(i+1)%f.length]]).applyMatrix4(v.group.matrixWorld);const d=new THREE.Line3(a,b).closestPointToPoint(h.point,true,new THREE.Vector3()).distanceTo(h.point);if(d<bd){bd=d;be=[f[i],f[(i+1)%f.length]]}}best.edge=be;}}
-  const gp=rayPlaneY(0);
-  if(gp){const tol=9*worldPerPixel(gp),gd=ray.ray.origin.distanceTo(gp);let sb=null;
-    objs().forEach(o=>{if(o.kind!=='shape2d')return;const v=views.get(o.id);if(!v)return;v.group.updateMatrixWorld(true);const s=geoSrc(o);const lp=v.group.worldToLocal(gp.clone());const lpt=[lp.x,lp.z];const sc=Math.max(Math.abs(v.group.scale.x),Math.abs(v.group.scale.z),1e-3);
+  {let sb=null;const vis2=view==='2d'?sheet2d:null;
+    objs().forEach(o=>{if(o.kind!=='shape2d')return;const v=views.get(o.id);if(!v||!v.group.visible)return;v.group.updateMatrixWorld(true);const s=geoSrc(o);
+      const nrm=new THREE.Vector3(0,1,0).applyQuaternion(v.group.quaternion);const gp=rayPlane(v.group.position,nrm);if(!gp)return;const tol=9*worldPerPixel(gp),gd=ray.ray.origin.distanceTo(gp);
+      const lp=v.group.worldToLocal(gp.clone());const lpt=[lp.x,lp.z];const sc=Math.max(Math.abs(v.group.scale.x),Math.abs(v.group.scale.z),1e-3);
       const n=s.pts.length,m=s.closed?n:n-1;let md=Infinity,mi=-1;for(let i=0;i<m;i++){const d=segDist(lpt,s.pts[i],s.pts[(i+1)%n]);if(d<md){md=d;mi=i}}
-      const onLine=md*sc<tol,inside=s.closed&&n>2&&pointInPoly(lpt,s.pts);if(onLine||inside){const score=onLine?md*sc:tol+0.001;if(!sb||score<sb.score)sb={id:o.id,dist:gd,point:gp.clone(),kind:'shape',seg:mi,score,onLine};}});
+      const side=onSide(o);if(vis2&&sheetOf(o)!==vis2&&side)return;
+      const onLine=md*sc<tol,inside=s.closed&&n>2&&pointInPoly(lpt,s.pts)&&(!side||view==='2d'||!best);if(onLine||inside){const score=onLine?md*sc:tol+0.001;if(!sb||score<sb.score-1e-9||(Math.abs(score-sb.score)<1e-9&&gd<sb.dist))sb={id:o.id,dist:gd,point:gp.clone(),kind:'shape',seg:mi,score,onLine};}});
     if(sb&&(!best||sb.dist<=best.dist+0.05||(sb.onLine&&view==='2d')))best=sb;}
   return best;
 }
@@ -846,13 +984,14 @@ window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function onDown(ev){
   if(!P||ev.target!==canvas)return;hideTip();closeMenu();
+  if(anim){ev.stopPropagation();return;}
   if(ev.button!==0)return;
   if(tc.object&&!tc.dragging){setRay(ev);tc.pointerHover({x:ndc.x,y:ndc.y,button:0});if(tc.axis)return;}
   if(tc.dragging)return;
-  if(tool==='draw'){ctlA().enabled=false;setRay(ev);const p=rayPlaneY(0);gesture={kind:'draw',pts:p?[[p.x,p.z]]:[]};return;}
-  if(tool==='shape'){ctlA().enabled=false;setRay(ev);const p=rayPlaneY(0);if(p)placeShape(p);gesture={kind:'none'};return;}
+  if(tool==='draw'){ctlA().enabled=false;setRay(ev);const f=frame(activeSheet());const p=rayPlane(f.O,f.N);gesture={kind:'draw',f,pts:p?[toLocal2(f,p)]:[]};return;}
+  if(tool==='shape'){ctlA().enabled=false;setRay(ev);const p=shapePlaneHit();if(p)placeShape(p);gesture={kind:'none'};return;}
   if(tool==='radial'){
-    if(radial.picking){ctlA().enabled=false;const h=pick(ev,'object');let o=null;if(h&&h.kind==='mesh'){const ob=byId(h.id);if(ob&&(!sel||ob.id!==sel.id)){const b=new THREE.Box3().setFromObject(views.get(ob.id).group);o=b.getCenter(new THREE.Vector3());}else o=h.point;}if(!o){setRay(ev);o=rayPlaneY(0);}if(o){const st=isMC()?0.5:0.25;radial.origin=[snapv(o.x,st),snapv(o.y,st),snapv(o.z,st)];radial.originSet=true;radial.picking=false;renderSide();updateRadialPreview();emit('radial-origin');}gesture={kind:'none'};return;}
+    if(radial.picking){ctlA().enabled=false;const h=pick(ev,'object');let o=null;if(h&&h.kind==='mesh'){const ob=byId(h.id);if(ob&&(!sel||ob.id!==sel.id)){const b=new THREE.Box3().setFromObject(views.get(ob.id).group);o=b.getCenter(new THREE.Vector3());}else o=h.point;}if(!o){setRay(ev);o=view==='2d'?rayPlane(frame(sheet2d).O,frame(sheet2d).N):rayPlaneY(0);}if(o){const st=isMC()?0.5:0.25;radial.origin=[snapv(o.x,st),snapv(o.y,st),snapv(o.z,st)];radial.originSet=true;radial.picking=false;renderSide();updateRadialPreview();emit('radial-origin');}gesture={kind:'none'};return;}
     const h=pick(ev,'object');if(h){ctlA().enabled=false;select({id:h.id,type:'object'});gesture={kind:'none'};}else gesture={kind:'empty',x:ev.clientX,y:ev.clientY};return;}
   const h=pick(ev,selMode);
   if(h){ctlA().enabled=false;const ns=selFromHit(h,selMode);const same=sel&&ns&&sel.id===ns.id&&sel.type===ns.type&&sel.face===ns.face&&String(sel.edge)===String(ns.edge)&&sel.seg===ns.seg;if(!same)select(ns);
@@ -861,38 +1000,45 @@ function onDown(ev){
 }
 function onMove(ev){
   if(!P)return;
-  if(gesture&&gesture.kind==='draw'){setRay(ev);const p=rayPlaneY(0);if(p){gesture.pts.push([p.x,p.z]);drawPreview(gesture.pts);}return;}
+  if(gesture&&gesture.kind==='draw'){setRay(ev);const f=gesture.f,p=rayPlane(f.O,f.N);if(p){gesture.pts.push(toLocal2(f,p));drawPreview(gesture.pts,f);}return;}
   if(gesture&&gesture.kind==='drag'){applyDrag(ev);return;}
   if(ev.target!==canvas||ev.buttons)return;
-  if(tool==='shape'){setRay(ev);const p=rayPlaneY(0);moveGhost(p);return;}
+  if(tool==='shape'){setRay(ev);moveGhost(shapePlaneHit());return;}
   if(['select','move','scale','rotate'].includes(tool)&&selMode!=='object'&&!tc.dragging){if(!onMove.raf){onMove.raf=requestAnimationFrame(()=>{onMove.raf=0;const h=pick(ev,selMode);const s=h&&h.kind?selFromHit(h,selMode):null;const hv=s&&s.type!=='object'?s:null;if(JSON.stringify(hv)!==JSON.stringify(hover))setHover(hv);});}}
 }
 function onUp(ev){
   if(!P||!gesture){return;}const g=gesture;gesture=null;ctlA().enabled=true;if(isMC())setTimeout(renderMcStats,40);
-  if(g.kind==='draw'){clearPreview();finishStroke(g.pts);}
+  if(g.kind==='draw'){clearPreview();finishStroke(g.pts,g.f);}
   else if(g.kind==='drag'){if(g.moved){commit();emit(sel&&sel.type==='face'?'face-edited':'transformed');}syncGizmo();}
   else if(g.kind==='empty'){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)<4){select(null);}}
 }
 function rayLineT(P0,d){const o=ray.ray.origin,r=ray.ray.direction,w=P0.clone().sub(o);const a=d.dot(d),b=d.dot(r),c=r.dot(r),dd=d.dot(w),e=r.dot(w),den=a*c-b*b;if(Math.abs(den)<1e-8)return null;return (b*e-c*dd)/den;}
 function startDrag(h,ev){const o=byId(sel.id);if(!o)return {kind:'none'};const v=views.get(o.id);v.group.updateMatrixWorld(true);setRay(ev);
   const base={kind:'drag',o,moved:false,sx:ev.clientX,sy:ev.clientY};
-  if(sel.type==='object'){const y=o.kind==='shape2d'?0:h.point.y;const p0=rayPlaneY(y);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'obj',y,p0,pos0:o.pos.slice()});}
+  const dp=dragPlane(o,h,v);
+  if(sel.type==='object'){const p0=rayPlane(dp.p,dp.n);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'obj',dp,p0,pos0:o.pos.slice()});}
   const idx=selVertIdx(o),world=idx.map(i=>vLocal(o,i).applyMatrix4(v.group.matrixWorld)),oInv=v.group.matrixWorld.clone().invert();
   if(sel.type==='face'){const s=geoSrc(o),f=s.faces[sel.face];const n=new THREE.Vector3(...newell(s.verts,f)).transformDirection(v.group.matrixWorld);const c=new THREE.Vector3(...faceCenter(s.verts,f)).applyMatrix4(v.group.matrixWorld);const t0=rayLineT(c,n);if(t0==null)return {kind:'none'};return Object.assign(base,{mode:'normal',axO:c,axD:n,t0,idx,world,oInv});}
-  const y=o.kind==='shape2d'?0:h.point.y,p0=rayPlaneY(y);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'plane',y,p0,idx,world,oInv});}
+  const p0=rayPlane(dp.p,dp.n);if(!p0)return {kind:'none'};return Object.assign(base,{mode:'plane',dp,p0,idx,world,oInv});}
+function dragPlane(o,h,v){if(o.kind==='shape2d')return {p:v.group.position.clone(),n:new THREE.Vector3(0,1,0).applyQuaternion(v.group.quaternion)};if(view==='2d')return {p:h.point.clone(),n:frame(sheet2d).N};return {p:h.point.clone(),n:new THREE.Vector3(0,1,0)};}
+function snapDelta(p,p0,st){const d=p.clone().sub(p0);return new THREE.Vector3(snapv(d.x,st),snapv(d.y,st),snapv(d.z,st));}
+function shapePlaneHit(){if(view==='2d'){const f=frame(sheet2d);return rayPlane(f.O,f.N);}return rayPlaneY(0);}
 function applyDrag(ev){const g=gesture;if(!g.moved&&Math.hypot(ev.clientX-g.sx,ev.clientY-g.sy)<4)return;g.moved=true;setRay(ev);const o=g.o;const st=tStep();
-  if(g.mode==='obj'){const p=rayPlaneY(g.y);if(!p)return;const dx=snapv(p.x-g.p0.x,st),dz=snapv(p.z-g.p0.z,st);o.pos=[g.pos0[0]+dx,g.pos0[1],g.pos0[2]+dz];views.get(o.id).group.position.fromArray(o.pos);markVox(o.id);updateSideLive();return;}
+  if(g.mode==='obj'){const p=rayPlane(g.dp.p,g.dp.n);if(!p)return;const d=snapDelta(p,g.p0,st);if(o.kind==='shape2d'){const n=g.dp.n;d.addScaledVector(n,-d.dot(n));}o.pos=[g.pos0[0]+d.x,g.pos0[1]+d.y,g.pos0[2]+d.z];views.get(o.id).group.position.fromArray(o.pos);markVox(o.id);updateSideLive();return;}
   let delta;if(g.mode==='normal'){const t=rayLineT(g.axO,g.axD);if(t==null)return;const d=snapv(t-g.t0,isMC()?0.5:st);delta=g.axD.clone().multiplyScalar(d);}
-  else{const p=rayPlaneY(g.y);if(!p)return;delta=new THREE.Vector3(snapv(p.x-g.p0.x,st),0,snapv(p.z-g.p0.z,st));}
+  else{const p=rayPlane(g.dp.p,g.dp.n);if(!p)return;delta=snapDelta(p,g.p0,st);delta.addScaledVector(g.dp.n,-delta.dot(g.dp.n));}
   g.idx.forEach((i,k)=>{const p=g.world[k].clone().add(delta).applyMatrix4(g.oInv);if(o.kind==='shape2d')p.y=0;setVLocal(o,i,p);});geoSrc(o).edited=true;rebuildFamilyLive(o);}
 
 /* ---------- drawing ---------- */
 let strokeLine=null;const strokeMat=lineMat(0xa78bfa,3,{depthTest:false});
-function drawPreview(pts){if(strokeLine){fxGroup.remove(strokeLine);strokeLine.geometry.dispose();}const pos=[];for(let i=1;i<pts.length;i++)pos.push(pts[i-1][0],0.04,pts[i-1][1],pts[i][0],0.04,pts[i][1]);strokeLine=fatLines(pos,strokeMat);strokeLine.renderOrder=9;fxGroup.add(strokeLine);}
+function drawPreview(pts,f){if(strokeLine){fxGroup.remove(strokeLine);strokeLine.geometry.dispose();}const pos=[];const W=pts.map(q=>fromLocal2(f,q[0],q[1]).addScaledVector(f.N,0.04).toArray());for(let i=1;i<W.length;i++)pos.push(...W[i-1],...W[i]);strokeLine=fatLines(pos,strokeMat);strokeLine.renderOrder=9;fxGroup.add(strokeLine);}
 function clearPreview(){if(strokeLine){fxGroup.remove(strokeLine);strokeLine.geometry.dispose();strokeLine=null;}}
 const circleSegs=()=>isLow()?10:40;
-function finishStroke(raw){if(raw.length<2)return;const st=isMC()?1:(snapOn?0.25:0);const r=recognizeStroke(raw,{fix:autoFix,snap:st,circleSegs:circleSegs()});if(!r){return;}
-  const o=newShape2D(r.kind,r.pts,r.closed,r.param);P.objects.push(o);buildView(o);select({id:o.id,type:'object'});commit();const fixed=autoFix&&['square','rectangle','circle','ellipse','triangle','line'].includes(r.kind);toast(fixed?'Shape corrected!':autoFix?label(r.kind)+' added':'Drawing added',fixed?'ok':'');emit('shape-drawn');}
+function finishStroke(raw,f){if(raw.length<2)return;if(f.id!=='floor'){const tol=14*worldPerPixel(fromLocal2(f,raw[0][0],raw[0][1]));raw=snapToGuides(raw,f.id,tol);}const st=isMC()?1:(snapOn?0.25:0);const r=recognizeStroke(raw,{fix:autoFix,snap:st,circleSegs:circleSegs()});if(!r){return;}
+  if(f.id!=='floor'&&!r.param){const mid=fromLocal2(f,r.pts[0][0],r.pts[0][1]);r.pts=snapToGuides(r.pts,f.id,14*worldPerPixel(mid));}
+  const o=newShape2D(r.kind,r.pts,r.closed,r.param);if(f.id!=='floor')o.sheet=f.id;o.pos=fromLocal2(f,o.pos[0],o.pos[2]).toArray();o.quat=f.q.toArray();P.objects.push(o);buildView(o);
+  if(view==='3d')lastDrawPose={dir:cam3.position.clone().sub(orb3.target).normalize(),target:orb3.target.clone(),H:visH(),sheet:f.id};
+  select({id:o.id,type:'object'});commit();const fixed=autoFix&&['square','rectangle','circle','ellipse','triangle','line'].includes(r.kind);toast(fixed?'Shape corrected!':autoFix?label(r.kind)+' added':'Drawing added',fixed?'ok':'');emit('shape-drawn');renderSides();}
 const label=k=>({square:'Square',rectangle:'Rectangle',circle:'Circle',ellipse:'Oval',triangle:'Triangle',line:'Straight line',polyline:'Line',polygon:'Shape',hexagon:'Hexagon',star:'Star'}[k]||'Shape');
 function newShape2D(kind,worldPts,closed,param){const c=closed&&worldPts.length>2?polyCentroid(worldPts):[bbox2(worldPts).cx,bbox2(worldPts).cz];let cx=c[0],cz=c[1];if(param&&param.cx!=null){cx=param.cx;cz=param.cz;}
   const pts=worldPts.map(p=>[p[0]-cx,p[1]-cz]);const prm=param?{type:'ellipse',rx:param.rx,rz:param.rz}:null;
@@ -905,17 +1051,18 @@ let ghost=null;
 function shapes2DPts(name){const n=circleSegs();switch(name){case 'rectangle':return [[-1.5,-1],[1.5,-1],[1.5,1],[-1.5,1]];case 'circle':return ellipsePts(0,0,1,1,n);case 'triangle':return [0,1,2].map(i=>[Math.cos(-Math.PI/2+i*2*Math.PI/3)*1.2,Math.sin(-Math.PI/2+i*2*Math.PI/3)*1.2+0.2]);case 'hexagon':return Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3)*1.2,Math.sin(i*Math.PI/3)*1.2]);case 'star':return Array.from({length:10},(_,i)=>{const r=i%2?0.55:1.3,a=-Math.PI/2+i*Math.PI/5;return [Math.cos(a)*r,Math.sin(a)*r]});default:return [[-1,-1],[1,-1],[1,1],[-1,1]];}}
 function primScale(name){return isMC()&&['sphere','cylinder','cone'].includes(name)?2:1;}
 function moveGhost(p){if(!shapeChoice||!p){if(ghost)ghost.visible=false;return;}if(!ghost||ghost.userData.k!==shapeChoice+view){if(ghost){fxGroup.remove(ghost);ghost.geometry.dispose();}let geom;if(view==='2d'){const pts=shapes2DPts(shapeChoice);const pos=[];THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]).forEach(t=>t.forEach(i=>pos.push(pts[i][0],0.02,pts[i][1])));geom=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geom.computeVertexNormals();}else{const m=makePrim(shapeChoice,isLow());geom=meshGeometry(m.verts,m.faces,'#ffffff',true,false).geom;}ghost=new THREE.Mesh(geom,matPreview);ghost.userData.k=shapeChoice+view;fxGroup.add(ghost);}
-  const st=isMC()?1:0.5,s=primScale(shapeChoice);ghost.visible=true;ghost.scale.setScalar(s);ghost.position.set(snapv(p.x,st),view==='2d'?0:s,snapv(p.z,st));}
+  const st=isMC()?1:0.5,s=primScale(shapeChoice);ghost.visible=true;if(view==='2d'){const f=frame(sheet2d),l=toLocal2(f,p);ghost.scale.setScalar(1);ghost.quaternion.copy(f.q);ghost.position.copy(fromLocal2(f,snapv(l[0],st),snapv(l[1],st)));return;}ghost.quaternion.identity();ghost.scale.setScalar(s);ghost.position.set(snapv(p.x,st),s,snapv(p.z,st));}
 function placeShape(p){if(!shapeChoice)return;const st=isMC()?1:0.5;const x=snapv(p.x,st),z=snapv(p.z,st);let o;
-  if(view==='2d'){const k=shapeChoice;const pts=shapes2DPts(k);o={id:uid(),kind:'shape2d',name:nextName(label(k)),color:nextColor(),pos:[x,0,z],quat:[0,0,0,1],scl:[1,1,1],pts,closed:true,shapeKind:k,param:k==='circle'?{type:'ellipse',rx:1,rz:1}:null,link:null};}
+  if(view==='2d'){const k=shapeChoice;const pts=shapes2DPts(k);const f=frame(sheet2d),l=toLocal2(f,p);o={id:uid(),kind:'shape2d',name:nextName(label(k)),color:nextColor(),pos:fromLocal2(f,snapv(l[0],st),snapv(l[1],st)).toArray(),quat:f.q.toArray(),scl:[1,1,1],pts,closed:true,shapeKind:k,param:k==='circle'?{type:'ellipse',rx:1,rz:1}:null,link:null};if(sheet2d!=='floor')o.sheet=sheet2d;}
   else{const m=makePrim(shapeChoice,isLow());const s=primScale(shapeChoice);o={id:uid(),kind:'mesh',name:nextName(SHAPES3D.find(q=>q[0]===shapeChoice)[1]),color:nextColor(),pos:[x,s,z],quat:[0,0,0,1],scl:[s,s,s],verts:m.verts,faces:m.faces,src:{type:'prim',name:shapeChoice},edited:false,link:null};}
   P.objects.push(o);buildView(o);if(ghost)ghost.visible=false;setTool('move');select({id:o.id,type:'object'});commit();emit('shape-added');}
 
 /* ---------- object ops ---------- */
-function giveDepth(o,depth){const d=depth||(isMC()?3:2);const m=extrudeMesh(o.pts,o.closed,d,isMC()?1:0.3);const n={id:o.id,kind:'mesh',name:o.name,color:o.color,pos:[o.pos[0],d/2,o.pos[2]],quat:o.quat.slice(),scl:[o.scl[0],1,o.scl[2]],verts:m.verts,faces:m.faces,src:{type:'extrude',pts:clone(o.pts),closed:o.closed,param:o.param||null,depth:d},edited:false,link:null};
-  objs().filter(x=>x.link===o.id).forEach(x=>{x.kind='mesh';x.pos[1]=d/2;});
+function giveDepth(o,depth){const d=depth||(isMC()?3:2);const m=extrudeMesh(o.pts,o.closed,d,isMC()?1:0.3);const side=onSide(o);const dir=side?new THREE.Vector3(...SHEETS[o.sheet].n).negate().toArray():[0,1,0];const off=(x,k)=>x+dir[k]*d/2;
+  const n={id:o.id,kind:'mesh',name:o.name,color:o.color,pos:o.pos.map(off),quat:o.quat.slice(),scl:[o.scl[0],1,o.scl[2]],verts:m.verts,faces:m.faces,src:{type:'extrude',pts:clone(o.pts),closed:o.closed,param:o.param||null,depth:d,dir},edited:false,link:null};
+  objs().filter(x=>x.link===o.id).forEach(x=>{x.kind='mesh';const xd=new THREE.Vector3(0,1,0).applyQuaternion(new THREE.Quaternion(...x.quat)).multiplyScalar(side?-d/2:d/2);x.pos=[x.pos[0]+xd.x,x.pos[1]+xd.y,x.pos[2]+xd.z];});
   const i=P.objects.indexOf(o);P.objects[i]=n;if(view==='2d')setView('3d');familyOf(n).forEach(buildView);select({id:n.id,type:'object'});markVox();commit();emit('extruded');toast('Now it’s 3D — drag the Depth slider or pull faces');}
-function setDepth(o,d){const s=geoSrc(o);if(!s.src||s.src.type!=='extrude'||s.edited)return;const old=s.src.depth;const pts=s.src.param&&s.src.closed?ellipsePts(0,0,s.src.param.rx,s.src.param.rz,circleSegs()):s.src.pts;const m=extrudeMesh(pts,s.src.closed,d,isMC()?1:0.3);s.verts=m.verts;s.faces=m.faces;s.src.depth=d;familyOf(o).forEach(x=>{const sy=(geoSrc(x).scl||x.scl)[1];x.pos[1]+=(d-old)/2*sy;});rebuildFamily(o);}
+function setDepth(o,d){const s=geoSrc(o);if(!s.src||s.src.type!=='extrude'||s.edited)return;const old=s.src.depth;const pts=s.src.param&&s.src.closed?ellipsePts(0,0,s.src.param.rx,s.src.param.rz,circleSegs()):s.src.pts;const m=extrudeMesh(pts,s.src.closed,d,isMC()?1:0.3);s.verts=m.verts;s.faces=m.faces;s.src.depth=d;const sgn=s.src.dir&&s.src.dir[1]<0.5?-1:1;familyOf(o).forEach(x=>{const sy=(geoSrc(x).scl||x.scl)[1];const ld=new THREE.Vector3(0,1,0).applyQuaternion(new THREE.Quaternion(...x.quat)).multiplyScalar(sgn*(d-old)/2*sy);x.pos=[x.pos[0]+ld.x,x.pos[1]+ld.y,x.pos[2]+ld.z];});rebuildFamily(o);}
 function regenLowPoly(){let n=0;objs().forEach(o=>{if(o.link||o.edited)return;if(o.kind==='mesh'&&o.src){if(o.src.type==='prim'){const m=makePrim(o.src.name,isLow());o.verts=m.verts;o.faces=m.faces;n++;}else if(o.src.type==='extrude'&&o.src.param){const m=extrudeMesh(ellipsePts(0,0,o.src.param.rx,o.src.param.rz,circleSegs()),true,o.src.depth);o.verts=m.verts;o.faces=m.faces;n++;}}else if(o.kind==='shape2d'&&o.param){o.pts=ellipsePts(0,0,o.param.rx,o.param.rz,circleSegs());n++;}});rebuildAll();commit();toast(n?`Updated ${n} shape${n>1?'s':''}`:'Nothing to update — edited shapes keep their faces');}
 function unlinkObj(o){if(!o.link)return;const s=byId(o.link);if(s){['verts','faces','pts','closed','param','src','edited','color','shapeKind'].forEach(k=>{if(s[k]!==undefined)o[k]=clone(s[k])});o.scl=s.scl.slice();o.kind=s.kind;}o.link=null;}
 function removeObj(id){const deps=objs().filter(x=>x.link===id);if(deps.length){const heir=deps[0];heir.link=id;unlinkObj(heir);deps.slice(1).forEach(d=>d.link=heir.id);}disposeView(id);voxCache.delete(id);P.objects=P.objects.filter(x=>x.id!==id);}
@@ -945,7 +1092,7 @@ function applyRadial(){if(!sel)return toast('Select the object you want to copy 
 /* ---------- Minecraft voxels ---------- */
 function markVox(id){if(!isMC())return;if(id)voxDirty.add(id);else voxAll=true;if(!voxRaf)voxRaf=requestAnimationFrame(()=>{voxRaf=0;updateVoxels();});}
 function voxelizeObj(o){const v=views.get(o.id);if(!v)return [];const bi=nearestBlock(geoSrc(o).color);v.group.updateMatrixWorld(true);
-  if(o.kind==='shape2d'){const s=geoSrc(o);const w=s.pts.map(p=>{const q=new THREE.Vector3(p[0],0,p[1]).applyMatrix4(v.group.matrixWorld);return [q.x,q.z]});const r=rasterShape(w,s.closed);r.forEach(c=>{c.t='tile';c.y=0;c.b=bi});return r;}
+  if(o.kind==='shape2d'){if(onSide(o))return [];const s=geoSrc(o);const w=s.pts.map(p=>{const q=new THREE.Vector3(p[0],0,p[1]).applyMatrix4(v.group.matrixWorld);return [q.x,q.z]});const r=rasterShape(w,s.closed);r.forEach(c=>{c.t='tile';c.y=0;c.b=bi});return r;}
   const r=voxelizeMesh(v.mesh);r.forEach(c=>c.b=bi);return r;}
 function updateVoxels(){if(!isMC()){return;}if(voxAll){voxCache.clear();objs().forEach(o=>voxCache.set(o.id,voxelizeObj(o)));voxAll=false;voxDirty.clear();}else{voxDirty.forEach(id=>{const o=byId(id);if(o)voxCache.set(id,voxelizeObj(o));else voxCache.delete(id)});voxDirty.clear();}
   [...voxCache.keys()].forEach(k=>{if(!byId(k))voxCache.delete(k)});rebuildVoxelMeshes();if(!gesture&&!tc.dragging)renderMcStats();}
@@ -968,22 +1115,23 @@ function renderMcStats(){const box=$('#mcStats');if(!box||!isMC())return;const v
 
 /* ---------- history & saving ---------- */
 const snapState=()=>JSON.stringify(P.objects);
-function commit(){hist=hist.slice(0,hi+1);hist.push(snapState());if(hist.length>150)hist.shift();hi=hist.length-1;updUndo();scheduleSave();renderSide();}
-function restore(){P.objects=JSON.parse(hist[hi]);if(sel&&!byId(sel.id))sel=null;if(sel){const o=byId(sel.id),s=geoSrc(o);if(sel.type==='face'&&!(s.faces&&s.faces[sel.face]))sel={id:o.id,type:'object'};}rebuildAll();updUndo();scheduleSave();renderSide();}
+function commit(){placeSheets();hist=hist.slice(0,hi+1);hist.push(snapState());if(hist.length>150)hist.shift();hi=hist.length-1;updUndo();scheduleSave();renderSide();scheduleHull();updateSheetVis();renderSides();}
+function restore(){P.objects=JSON.parse(hist[hi]);if(sel&&!byId(sel.id))sel=null;if(sel){const o=byId(sel.id),s=geoSrc(o);if(sel.type==='face'&&!(s.faces&&s.faces[sel.face]))sel={id:o.id,type:'object'};}placeSheets();rebuildAll();updUndo();scheduleSave();renderSide();scheduleHull();updateSheetVis();renderSides();}
 function undo(){if(hi>0){hi--;restore();toast('Undone');}}
 function redo(){if(hi<hist.length-1){hi++;restore();toast('Redone');}}
 function updUndo(){$('#undoBtn').disabled=hi<=0;$('#redoBtn').disabled=hi>=hist.length-1;}
 let saveT=0,cloudT=0,thumbT=0;
 function scheduleSave(){if(!P)return;setSaveState(true);clearTimeout(saveT);saveT=setTimeout(saveNow,500);}
-function saveNow(){if(!P)return;clearTimeout(saveT);P.updated=Date.now();P.view=view;const thumb=makeThumb();const ok=saveLocal(P,thumb);setSaveState(false,ok);clearTimeout(cloudT);cloudT=setTimeout(()=>cloudPush(P,thumb),2500);}
+function saveNow(){if(!P)return;clearTimeout(saveT);P.updated=Date.now();P.view=view;P.sheet=sheet2d;const thumb=makeThumb();const ok=saveLocal(P,thumb);setSaveState(false,ok);clearTimeout(cloudT);cloudT=setTimeout(()=>cloudPush(P,thumb),2500);}
 function setSaveState(saving,ok=true){const s=$('#saveState');s.classList.toggle('saving',saving);s.querySelector('span').textContent=saving?'Saving…':!ok?'Not saved — storage full':(DB?(cloudState==='error'?'Saved on this device':'Saved & synced'):'Saved on this device');}
 function makeThumb(){try{const keep=tc.visible;tc.visible=false;fxGroup.visible=false;renderer.render(scene,camA());const c=document.createElement('canvas');c.width=320;c.height=200;const g=c.getContext('2d');const s=canvas,sw=s.width,sh=s.height,ar=320/200;let w=sw,h=sw/ar;if(h>sh){h=sh;w=sh*ar}g.drawImage(s,(sw-w)/2,(sh-h)/2,w,h,0,0,320,200);tc.visible=keep;fxGroup.visible=true;return c.toDataURL('image/jpeg',0.72);}catch(e){return ''}}
 const IDX='vexel.index';
 function listLocal(){const a=LS.get(IDX,[]);return Array.isArray(a)?a:[];}
 function loadLocal(id){return LS.get('vexel.p.'+id,null);}
-function saveLocal(p,thumb){const okP=LS.set('vexel.p.'+p.id,{id:p.id,name:p.name,created:p.created,updated:p.updated,mode:p.mode,view:p.view,objects:p.objects});const idx=listLocal().filter(e=>e.id!==p.id);const old=listLocal().find(e=>e.id===p.id);idx.unshift({id:p.id,name:p.name,updated:p.updated,created:p.created,mode:p.mode,thumb:thumb||(old&&old.thumb)||''});let ok=LS.set(IDX,idx);if(!ok){idx.forEach((e,i)=>{if(i>5)e.thumb=''});ok=LS.set(IDX,idx);}return okP&&ok;}
+function saveLocal(p,thumb){const okP=LS.set('vexel.p.'+p.id,{id:p.id,name:p.name,created:p.created,updated:p.updated,mode:p.mode,view:p.view,sheet:p.sheet,sketch3d:p.sketch3d,hideSketch:p.hideSketch,objects:p.objects});const idx=listLocal().filter(e=>e.id!==p.id);const old=listLocal().find(e=>e.id===p.id);idx.unshift({id:p.id,name:p.name,updated:p.updated,created:p.created,mode:p.mode,thumb:thumb||(old&&old.thumb)||''});let ok=LS.set(IDX,idx);if(!ok){idx.forEach((e,i)=>{if(i>5)e.thumb=''});ok=LS.set(IDX,idx);}return okP&&ok;}
 function removeLocal(id){LS.del('vexel.p.'+id);LS.set(IDX,listLocal().filter(e=>e.id!==id));}
-function normalizeProject(p){p.objects=(Array.isArray(p.objects)?p.objects:[]).filter(o=>o&&typeof o==='object'&&(o.kind==='mesh'||o.kind==='shape2d')).map(o=>{o.id=String(o.id||uid());o.name=String(o.name||'Object').slice(0,60);o.color=/^#[0-9a-f]{6}$/i.test(o.color||'')?o.color:'#e9e4da';o.pos=Array.isArray(o.pos)&&o.pos.length===3?o.pos.map(Number):[0,0,0];o.quat=Array.isArray(o.quat)&&o.quat.length===4?o.quat.map(Number):[0,0,0,1];o.scl=Array.isArray(o.scl)&&o.scl.length===3?o.scl.map(Number):[1,1,1];if(!o.link){if(o.kind==='mesh'&&!(Array.isArray(o.verts)&&Array.isArray(o.faces)))return null;if(o.kind==='shape2d'&&!Array.isArray(o.pts))return null;}return o;}).filter(Boolean);p.objects.forEach(o=>{if(o.link&&!p.objects.find(x=>x.id===o.link&&!x.link))o.link=null;});p.objects=p.objects.filter(o=>o.link||(o.kind==='mesh'?o.verts:o.pts));p.mode=['normal','lowpoly','minecraft'].includes(p.mode)?p.mode:'normal';p.view=p.view==='2d'?'2d':'3d';p.name=String(p.name||'Untitled').slice(0,60);return p;}
+function normalizeProject(p){p.objects=(Array.isArray(p.objects)?p.objects:[]).filter(o=>o&&typeof o==='object'&&(o.kind==='mesh'||o.kind==='shape2d')).map(o=>{o.id=String(o.id||uid());o.name=String(o.name||'Object').slice(0,60);o.color=/^#[0-9a-f]{6}$/i.test(o.color||'')?o.color:'#e9e4da';o.pos=Array.isArray(o.pos)&&o.pos.length===3?o.pos.map(Number):[0,0,0];o.quat=Array.isArray(o.quat)&&o.quat.length===4?o.quat.map(Number):[0,0,0,1];o.scl=Array.isArray(o.scl)&&o.scl.length===3?o.scl.map(Number):[1,1,1];if(!o.link){if(o.kind==='mesh'&&!(Array.isArray(o.verts)&&Array.isArray(o.faces)))return null;if(o.kind==='shape2d'&&!Array.isArray(o.pts))return null;}return o;}).filter(Boolean);p.objects.forEach(o=>{if(o.link&&!p.objects.find(x=>x.id===o.link&&!x.link))o.link=null;});p.objects=p.objects.filter(o=>o.link||(o.kind==='mesh'?o.verts:o.pts));p.mode=['normal','lowpoly','minecraft'].includes(p.mode)?p.mode:'normal';p.objects.forEach(o=>{if(o.sheet!==undefined&&!(o.kind==='shape2d'&&SHEETS[o.sheet]&&o.sheet!=='floor'))delete o.sheet;o.hull=!!o.hull&&o.kind==='mesh';});
+  if(!SHEETS[p.sheet])p.sheet=p.objects.some(o=>o.kind==='shape2d'&&!o.sheet&&!o.link)&&!p.objects.some(o=>o.sheet)?'floor':'front';p.sketch3d=p.sketch3d!==false;p.hideSketch=!!p.hideSketch;p.view=p.view==='2d'?'2d':'3d';p.name=String(p.name||'Untitled').slice(0,60);return p;}
 
 /* ---------- cloud sync (Claude account, when available) ---------- */
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
@@ -994,11 +1142,11 @@ async function cloudInit(){const [db,user]=await Promise.all([capUse('db'),capUs
   try{const snap=await withTimeout(cloudCol().get(),12000);const local=new Map(listLocal().map(e=>[e.id,e]));const cloud=new Map();
     snap.docs.forEach(d=>{const b=d.data();if(!b)return;cloud.set(d.id,b);const le=local.get(d.id);
       if(b.deleted){if(le&&(le.updated||0)<=(b.updated||0)&&(!P||P.id!==d.id))removeLocal(d.id);return;}
-      if(!le||(b.updated||0)>(le.updated||0)){if(P&&P.id===d.id)return;try{const data=JSON.parse(String(b.data||'{}'));const p=normalizeProject({id:d.id,name:b.name,created:b.created||b.updated,updated:+b.updated||Date.now(),mode:data.mode,view:data.view,objects:data.objects});saveLocal(p,safeThumb(b.thumb));}catch(e){}}});
+      if(!le||(b.updated||0)>(le.updated||0)){if(P&&P.id===d.id)return;try{const data=JSON.parse(String(b.data||'{}'));const p=normalizeProject({id:d.id,name:b.name,created:b.created||b.updated,updated:+b.updated||Date.now(),mode:data.mode,view:data.view,sheet:data.sheet,sketch3d:data.sketch3d,hideSketch:data.hideSketch,objects:data.objects});saveLocal(p,safeThumb(b.thumb));}catch(e){}}});
     listLocal().forEach(le=>{const cb=cloud.get(le.id);if(!cb||(!cb.deleted&&(cb.updated||0)<(le.updated||0))){const p=loadLocal(le.id);if(p)cloudPush(p,le.thumb);}});
     cloudState='ok';}catch(e){cloudState='error';}
   updateAccountUI();if(!P)renderDash();}
-function cloudPush(p,thumb){if(!DB||!p)return;const body={name:p.name,created:p.created||p.updated,updated:p.updated,thumb:thumb||'',data:JSON.stringify({mode:p.mode,view:p.view,objects:p.objects})};
+function cloudPush(p,thumb){if(!DB||!p)return;const body={name:p.name,created:p.created||p.updated,updated:p.updated,thumb:thumb||'',data:JSON.stringify({mode:p.mode,view:p.view,sheet:p.sheet,sketch3d:p.sketch3d,hideSketch:p.hideSketch,objects:p.objects})};
   if(JSON.stringify(body).length>250000)body.thumb='';if(JSON.stringify(body).length>250000){cloudState='toobig';updateAccountUI();return;}
   cloudChain=cloudChain.then(()=>cloudCol().doc(p.id).set(body)).then(()=>{cloudState='ok';updateAccountUI();if(P)setSaveState(false);}).catch(e=>{cloudState=e&&e.code==='quota_exceeded'?'full':'error';updateAccountUI();});}
 function cloudDelete(id){if(!DB)return;cloudChain=cloudChain.then(()=>cloudCol().doc(id).set({deleted:true,updated:Date.now()})).catch(()=>{});}
@@ -1047,7 +1195,7 @@ function showExport(){if(!P)return;const items=exportItems(false);const tris=ite
     $('#exWarn').innerHTML=w.map(x=>`<p class="warn" style="margin:8px 0 0">${esc(x)}</p>`).join('');
     $('#exGo').innerHTML=cur==='mc'&&!isMC()?'Switch to Minecraft mode':ICON('<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>')+'Download';};
   $('#exFmt').onchange=upd;upd();
-  $('#exGo').onclick=async()=>{const blocks=!!($('#exBlocks')&&$('#exBlocks').checked);if(cur==='mc'){if(!isMC()){closeModal();setMode('minecraft');return;}exportMC();}else if(cur==='json')saveFile(safeName(P.name)+'.vexel.json',JSON.stringify({vexel:VERSION,project:{id:P.id,name:P.name,mode:P.mode,view:P.view,objects:P.objects}}),'application/json');else await doExport(cur,blocks);};
+  $('#exGo').onclick=async()=>{const blocks=!!($('#exBlocks')&&$('#exBlocks').checked);if(cur==='mc'){if(!isMC()){closeModal();setMode('minecraft');return;}exportMC();}else if(cur==='json')saveFile(safeName(P.name)+'.vexel.json',JSON.stringify({vexel:VERSION,project:{id:P.id,name:P.name,mode:P.mode,view:P.view,sheet:P.sheet,sketch3d:P.sketch3d,hideSketch:P.hideSketch,objects:P.objects}}),'application/json');else await doExport(cur,blocks);};
   emit('export-open');}
 
 /* ---------- UI: tools, subbar, side ---------- */
@@ -1055,21 +1203,22 @@ function renderTools(){$('#tools').innerHTML=TOOLS.map(([id,name,desc,key],i)=>`
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool);});
 function setTool(t){if(!P)return;tool=t;radial.picking=false;if(t!=='shape'){$('#shapeFly').classList.add('hidden');if(ghost)ghost.visible=false;}else{if(!shapeChoice||!(view==='2d'?SHAPES2D:SHAPES3D).some(s=>s[0]===shapeChoice))shapeChoice=view==='2d'?'square':'cube';renderShapeFly();}
   if(t==='radial'){if(sel&&sel.type!=='object')sel={id:sel.id,type:'object'};if(sel&&!radial.originSet){const b=new THREE.Box3().setFromObject(views.get(sel.id).group);const c=b.getCenter(new THREE.Vector3());radial.origin=[snapv(c.x,1),snapv(b.min.y,0.5),snapv(c.z,1)];}}
-  if(t==='draw'){setHover(null);showDrawTip();}else $('#drawTip').classList.add('hidden');
-  renderTools();renderSubbar();renderSide();refreshSel();updateRadialPreview();updateHint();emit('tool:'+t);}
+  if(t==='draw'){setHover(null);showDrawTip();if(view==='3d'&&drawSheet==='auto')autoSheet3=pickAutoSheet();}else $('#drawTip').classList.add('hidden');
+  orb3.mouseButtons.RIGHT=t==='draw'?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;
+  renderTools();renderSubbar();renderSide();refreshSel();updateRadialPreview();updateHint();updateSheetVis();renderSides();emit('tool:'+t);}
 function renderShapeFly(){const list=view==='2d'?SHAPES2D:SHAPES3D;const f=$('#shapeFly');f.classList.remove('hidden');f.innerHTML=`<div class="ttl">${view==='2d'?'2D shapes':'3D shapes'} — pick one, then click the grid</div>`+list.map(([id,n,svg])=>`<button class="shp${shapeChoice===id?' on':''}" data-shape="${id}"><svg viewBox="0 0 24 24">${svg}</svg>${n}</button>`).join('');}
 $('#shapeFly').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(!b)return;shapeChoice=b.dataset.shape;renderShapeFly();renderSubbar();});
 function renderSubbar(){const sb=$('#subbar');let h='';
   if(['select','move','scale','rotate'].includes(tool)){h=`<span class="lbl">Select</span><div class="seg" id="selSeg">${[['object','Object','1'],['face','Face','2'],['edge','Edge','3']].map(([m,n,k])=>`<button data-sm="${m}" class="${selMode===m?'on':''}" data-tip="${n}|${m==='object'?'Pick whole objects':m==='face'?'Pick one side of a 3D object':'Pick one edge or one line of a drawing'}|${k}">${n}</button>`).join('')}</div>`;}
-  else if(tool==='draw'){h=`<label class="chk"><input type="checkbox" id="optFix" ${autoFix?'checked':''}> Auto-correct shapes</label><label class="chk" style="margin-left:6px"><input type="checkbox" id="optSnap" ${snapOn||isMC()?'checked':''} ${isMC()?'disabled':''}> Snap to grid</label>`;}
+  else if(tool==='draw'){const lab=id=>id==='floor'?'Floor':SHEETS[id].label+' side';h=(view==='3d'?`<span class="lbl">Draw on</span><select id="drawOn" style="width:auto;height:28px;font-size:13px">${['auto','front','right','back','left','top','floor'].map(id=>`<option value="${id}"${drawSheet===id?' selected':''}>${id==='auto'?'Side facing me ('+SHEETS[autoSheet3].label+')':lab(id)}</option>`).join('')}</select><span class="tsep2"></span>`:`<span class="lbl">Drawing on <b style="color:var(--ink)">${lab(sheet2d)}</b></span><span class="tsep2"></span>`)+`<label class="chk"><input type="checkbox" id="optFix" ${autoFix?'checked':''}> Auto-correct shapes</label><label class="chk" style="margin-left:6px"><input type="checkbox" id="optSnap" ${snapOn||isMC()?'checked':''} ${isMC()?'disabled':''}> Snap to grid</label>`;}
   else if(tool==='shape'){const n=(view==='2d'?SHAPES2D:SHAPES3D).find(s=>s[0]===shapeChoice);h=`<span class="lbl">Click the grid to place a <b style="color:var(--ink)">${n?n[1]:'shape'}</b></span><button class="btn sm ghost" id="shapeDone">Done</button>`;}
   else if(tool==='radial'){h=`<span class="lbl">Radial Array — ${sel?'<b style="color:var(--ink)">'+esc(byId(sel.id).name)+'</b> selected':'click the object to copy'}</span>`;}
   sb.innerHTML=h;sb.classList.toggle('hidden',!h);
   const ss=$('#selSeg');if(ss)ss.onclick=e=>{const b=e.target.closest('[data-sm]');if(b)setSelMode(b.dataset.sm);};
-  if($('#optFix'))$('#optFix').onchange=e=>{autoFix=e.target.checked;};if($('#optSnap'))$('#optSnap').onchange=e=>{snapOn=e.target.checked;syncGizmo();};if($('#shapeDone'))$('#shapeDone').onclick=()=>setTool('move');}
+  if($('#optFix'))$('#optFix').onchange=e=>{autoFix=e.target.checked;};if($('#optSnap'))$('#optSnap').onchange=e=>{snapOn=e.target.checked;syncGizmo();};if($('#shapeDone'))$('#shapeDone').onclick=()=>setTool('move');if($('#drawOn'))$('#drawOn').onchange=e=>{drawSheet=e.target.value;if(drawSheet==='auto')autoSheet3=pickAutoSheet();updateSheetVis();updateHint();renderSides();renderSubbar();};}
 function setSelMode(m){selMode=m;if(sel){const o=byId(sel.id);if(o&&m==='object')sel={id:o.id,type:'object'};else if(o&&sel.type==='object'&&m!=='object')sel=null;}renderSubbar();refreshSel();renderSide();updateHint();emit('selmode:'+m);}
-function updateHint(){const h=$('#hint');const nav=view==='2d'?'Drag empty space to pan · Scroll to zoom':'Drag empty space to orbit · Right-drag to pan · Scroll to zoom';const t={draw:'Hold and draw. Release to finish.',shape:'Click the grid to place the shape.',radial:radial.picking?'Click a point — or an object to use its centre.':'Pick an object, then set the origin and count on the right.'}[tool];
-  h.textContent=t?t+(tool==='draw'?' · Right-drag to look around':''):(selMode==='face'?'Click a face, then drag it to push or pull · ':selMode==='edge'?'Click an edge or line, then drag it · ':'')+nav;}
+function updateHint(){const h=$('#hint');const nav=view==='2d'?'Drag empty space to pan · Scroll to zoom':'Drag empty space to orbit · Right-drag to pan · Scroll to zoom';const sh=activeSheet(),on=sh==='floor'?'the floor':'the '+SHEETS[sh].label+' side';const t={draw:view==='3d'?`Drawing on ${on} · Right-drag to turn around and draw on another side`:`Drawing on ${on} · Hold and draw, release to finish`,shape:'Click the grid to place the shape.',radial:radial.picking?'Click a point — or an object to use its centre.':'Pick an object, then set the origin and count on the right.'}[tool];
+  h.textContent=t?t:(selMode==='face'?'Click a face, then drag it to push or pull · ':selMode==='edge'?'Click an edge or line, then drag it · ':'')+nav;}
 function select(s){sel=s;if(s&&tool==='radial'&&!radial.originSet&&byId(s.id)){const b=new THREE.Box3().setFromObject(views.get(s.id).group);const c=b.getCenter(new THREE.Vector3());radial.origin=[snapv(c.x,1),snapv(b.min.y,0.5),snapv(c.z,1)];}
   refreshSel();renderSide();renderSubbar();updateRadialPreview();if(s)emit('selected:'+s.type);}
 function renderModes(){$('#modeList').innerHTML=MODES.map(([id,n,d])=>`<button class="mode${P&&P.mode===id?' on':''}" data-mode="${id}" data-tip="${esc(n)}|${esc(d)}"><span class="mi">${ICON(IC[id==='minecraft'?'mc':id])}</span><b>${n}</b></button>`).join('');}
@@ -1086,28 +1235,37 @@ function renderSide(){const c=$('#ctx');if(!P)return;renderModes();let h='';cons
     ${view==='2d'?'':`<div class="fld"><label>Spin around</label><div class="seg" id="rAxis">${['x','y','z'].map(a=>`<button data-a="${a}" class="${radial.axis===a?'on':''}">${a==='y'?'Up (Y)':a.toUpperCase()}</button>`).join('')}</div></div>`}
     <div class="fld"><label class="chk"><input type="checkbox" id="rLinked" ${radial.linked?'checked':''}> Keep copies linked</label><p class="note" style="margin-top:4px">${radial.linked?'Editing the original’s shape, colour or size changes every copy.':'Copies become independent objects.'}</p></div>
     <button class="btn primary wide" id="rGo" style="margin-top:12px" ${o?'':'disabled'}>Create ${radial.count-1} cop${radial.count-1>1?'ies':'y'}</button></section>`;}
-  else if(o&&sel.type==='object'){const s=geoSrc(o),[w,hh,d]=sizeOf(o),rot=new THREE.Euler().setFromQuaternion(new THREE.Quaternion(...o.quat),'YXZ');const st=isMC()?1:0.25;
+  else if(o&&sel.type==='object'){const s=geoSrc(o),[w,hh,d]=sizeOf(o),rot=new THREE.Euler().setFromQuaternion(new THREE.Quaternion(...o.quat),'YXZ');const st=isMC()?1:0.25;const dis=o.kind==='shape2d'?SHEETS[sheetOf(o)].ax:-1;
     h+=`<section class="sec"><h3>${o.kind==='mesh'?'3D object':'2D drawing'}${o.link?` <span class="pill">${ICON(IC.link).replace('class="i"','class="i" style="width:12px;height:12px"')} linked to ${esc(byId(o.link).name)}</span>`:''}</h3>
       <div class="fld"><input type="text" id="fName" value="${esc(o.name)}" maxlength="60" aria-label="Name"></div>
       ${o.kind==='shape2d'?`<button class="btn primary wide" id="fDepth" style="margin-top:10px">${ICON(IC.shape)} Give depth (make 3D)</button>`:''}
       ${o.kind==='mesh'&&s.src&&s.src.type==='extrude'&&!s.edited?`<div class="fld" style="margin-top:12px"><label>Depth: <b id="depLbl" style="color:var(--ink)">${fmt(s.src.depth)}</b></label><input type="range" id="fDep" min="${isMC()?1:0.1}" max="${isMC()?32:12}" step="${isMC()?1:0.05}" value="${s.src.depth}"></div>`:''}
       <div class="fld" style="margin-top:12px"><label>Colour</label>${swatches(s.color)}</div>
       <div class="fld"><label>Size</label><div class="trip"><div data-a="W"><input type="number" id="fW" step="${st}" value="${fmt(w)}"></div><div data-a="H"><input type="number" id="fH" step="${st}" value="${fmt(hh)}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="D"><input type="number" id="fD" step="${st}" value="${fmt(d)}"></div></div></div>
-      <div class="fld"><label>Position</label><div class="trip"><div data-a="X"><input type="number" id="fX" step="${st}" value="${fmt(o.pos[0])}"></div><div data-a="Y"><input type="number" id="fY" step="${st}" value="${fmt(o.pos[1])}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="Z"><input type="number" id="fZ" step="${st}" value="${fmt(o.pos[2])}"></div></div></div>
-      <details style="margin-top:10px"><summary class="flbl" style="cursor:pointer;display:list-item">Rotation</summary><div class="trip" style="margin-top:6px"><div data-a="X"><input type="number" id="fRX" step="15" value="${fmt(rot.x*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="Y"><input type="number" id="fRY" step="15" value="${fmt(rot.y*180/Math.PI)}"></div><div data-a="Z"><input type="number" id="fRZ" step="15" value="${fmt(rot.z*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div></div></details>
+      <div class="fld"><label>Position</label><div class="trip"><div data-a="X"><input type="number" id="fX" step="${st}" value="${fmt(o.pos[0])}" ${dis===0?'disabled':''}></div><div data-a="Y"><input type="number" id="fY" step="${st}" value="${fmt(o.pos[1])}" ${dis===1?'disabled':''}></div><div data-a="Z"><input type="number" id="fZ" step="${st}" value="${fmt(o.pos[2])}" ${dis===2?'disabled':''}></div></div></div>
+      ${onSide(o)?`<p class="note" style="margin-top:8px">Drawn on the <b>${SHEETS[o.sheet].label}</b> side.</p>`:''}<details style="margin-top:10px;${onSide(o)?'display:none':''}"><summary class="flbl" style="cursor:pointer;display:list-item">Rotation</summary><div class="trip" style="margin-top:6px"><div data-a="X"><input type="number" id="fRX" step="15" value="${fmt(rot.x*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div><div data-a="Y"><input type="number" id="fRY" step="15" value="${fmt(rot.y*180/Math.PI)}"></div><div data-a="Z"><input type="number" id="fRZ" step="15" value="${fmt(rot.z*180/Math.PI)}" ${o.kind==='shape2d'?'disabled':''}></div></div></details>
       <div class="row" style="margin-top:14px"><button class="btn sm" id="fDup">${ICON(IC.copy)}Duplicate</button>${o.link?`<button class="btn sm" id="fUnlink">Unlink</button>`:''}<span class="spacer"></span><button class="btn sm danger" id="fDel">${ICON(IC.trash)}</button></div></section>`;}
   else if(o&&sel.type==='face'){h+=`<section class="sec"><h3>One face of ${esc(o.name)}</h3><p class="note">Drag the face to push or pull it — only this side moves. Or use the buttons:</p>
       <div class="flbl" style="margin-top:12px">Push / pull</div><div class="row"><button class="btn sm" id="pIn">${ICON(IC.minus)} In</button><button class="btn sm" id="pOut">${ICON(IC.plus)} Out</button></div>
       <div class="flbl" style="margin-top:12px">Grow a new section from this face</div><button class="btn wide" id="pExt">Extrude face</button>
       ${o.link?'<p class="note" style="margin-top:10px">This copy is linked — the change applies to all linked copies.</p>':''}</section>`;}
   else if(o&&(sel.type==='edge'||sel.type==='seg')){h+=`<section class="sec"><h3>${sel.type==='edge'?'One edge':'One line'} of ${esc(o.name)}</h3><p class="note">Drag it to move just this ${sel.type==='edge'?'edge':'line'}. Pick the Move, Scale or Rotate tool for exact handles.</p></section>`;}
-  else if(tool==='draw'){h+=`<section class="sec"><h3>${ICON(IC.draw)} Draw</h3><p class="note">Sketch on the grid. Vexel turns rough drawings into clean <b>lines, squares, rectangles, triangles, circles and ovals</b>. Turn off auto-correct at the top to keep your strokes as drawn.</p><p class="note" style="margin-top:8px">Then press <b>Give depth</b> to make your drawing 3D.</p></section>`;}
+  else if(tool==='draw'){h+=`<section class="sec"><h3>${ICON(IC.draw)} Draw</h3><p class="note">Sketch on the glowing surface. Vexel turns rough drawings into clean <b>lines, squares, rectangles, triangles, circles and ovals</b>. Turn off auto-correct at the top to keep your strokes as drawn.</p><p class="note" style="margin-top:8px">Draw two or more sides and they join into a 3D model — or press <b>Give depth</b> on a single drawing.</p></section>`;}
   if(!o&&tool!=='radial'){const list=objs();h+=`<section class="sec"><h3>Tools</h3><div class="tlist">${TOOLS.map(([id,n,d,k])=>`<button class="${tool===id?'on':''}" data-tool="${id}" data-tip="${esc(n)}|${esc(d)}|${k}">${ICON(IC[id])}<span>${n}</span></button>`).join('')}</div></section><section class="sec"><h3>Objects <span class="pill">${list.length}</span></h3>${list.length?`<div class="olist">${list.map(x=>`<button class="oitem" data-oid="${esc(x.id)}"><i style="background:${geoSrc(x).color}"></i><span>${esc(x.name)}</span>${x.link?'<em>linked</em>':x.kind==='shape2d'?'<em>2D</em>':''}</button>`).join('')}</div>`:`<p class="note">Nothing here yet. Try the <b>Draw</b> tool, or add a <b>Shape</b>.</p>`}</section>`;}
+  if(tool!=='radial'&&(tool==='draw'||objs().some(onSide)))h+=sketchSection();
   if(isLow())h+=`<section class="sec"><h3>${ICON(IC.lowpoly)} Low Poly</h3><p class="note">New round shapes use fewer faces. Make existing round shapes match:</p><button class="btn sm" id="lpGo" style="margin-top:10px">Make shapes low-poly</button></section>`;
   if(isMC())h+=`<section class="sec"><h3>${ICON(IC.mc)} Your build</h3><div id="mcStats"></div><p class="note" style="margin-top:10px">Every shape is shown as full blocks and slabs on a 1-block grid. Slopes become steps. What you see can be built in Java and Bedrock.</p></section>`;
   h+=`<section class="sec" style="border-bottom:0"><p class="note">${tool==='draw'?'':'Tip: '}<span class="kbd">Ctrl</span> <span class="kbd">Z</span> undo · <span class="kbd">Ctrl</span> <span class="kbd">Y</span> redo · <span class="kbd">Del</span> delete</p></section>`;
   c.innerHTML=h;bindSide(o);if(isMC())renderMcStats();}
-function bindSide(o){const on=(id,ev,f)=>{const e=document.getElementById(id);if(e)e[ev]=f;};document.querySelectorAll('#ctx [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+function sketchSection(){const sides=new Set(objs().filter(onSide).map(sheetOf)),closedAx=new Set(silhouettes().map(o=>SHEETS[sheetOf(o)].ax)),h=hullObj();
+  const msg=!sides.size?'Draw an outline on one side first — like the front of a house.':closedAx.size<2?(view==='2d'?'Now switch to <b>3D</b>, turn around your drawing and draw another side. Vexel joins the sides into one 3D shape.':'Turn around (right-drag) or pick a side below, then draw that side. Vexel joins the sides into one 3D shape.'):h?'Your sides are joined into a 3D model. Keep drawing to refine it — windows and doors stay as drawings on the surface.':P.sketch3d===false?'Building 3D from drawings is off.':'Building your 3D model…';
+  return `<section class="sec"><h3>${ICON(IC.shape)} Draw into 3D</h3><div class="sidechips">${SIDE_IDS.map(id=>`<button class="btn sm${sides.has(id)?' has':''}" data-fly="${id}">${sides.has(id)?ICON('<path d="M20 6 9 17l-5-5"/>'):''}${SHEETS[id].label}</button>`).join('')}</div><p class="note" style="margin-top:10px">${msg}</p>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="skBuild"${P.sketch3d!==false?' checked':''}> Build 3D from my drawings</label><label class="chk" style="margin-top:8px"><input type="checkbox" id="skShow"${P.hideSketch?'':' checked'}> Show drawings</label>${h?`<button class="btn sm" id="skSel" style="margin-top:12px">Select 3D model</button>`:''}</section>`;}
+function bindSide(o){const on=(id,ev,f)=>{const e=document.getElementById(id);if(e)e[ev]=f;};
+  document.querySelectorAll('#ctx [data-fly]').forEach(b=>b.onclick=()=>flySide(b.dataset.fly));
+  on('skBuild','onchange',e=>{P.sketch3d=e.target.checked;if(P.sketch3d){const h=hullObj();if(h)h.sig='';}scheduleHull();scheduleSave();renderSide();});
+  on('skShow','onchange',e=>{P.hideSketch=!e.target.checked;objs().forEach(x=>{if(onSide(x)){const v=views.get(x.id);if(v)v.group.visible=!P.hideSketch;}});if(P.hideSketch&&sel&&onSide(byId(sel.id)))select(null);scheduleSave();});
+  on('skSel','onclick',()=>{const h=hullObj();if(h){if(tool==='draw')setTool('select');select({id:h.id,type:'object'});}});document.querySelectorAll('#ctx [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
   document.querySelectorAll('[data-oid]').forEach(b=>b.onclick=()=>{select({id:b.dataset.oid,type:'object'});if(selMode!=='object'){selMode='object';renderSubbar();}});
   on('lpGo','onclick',regenLowPoly);
   if(tool==='radial'){on('rPick','onclick',()=>{radial.picking=!radial.picking;renderSide();updateHint();});on('rZero','onclick',()=>{radial.origin=[0,0,0];radial.originSet=true;renderSide();updateRadialPreview();});
@@ -1132,12 +1290,20 @@ function bindSide(o){const on=(id,ev,f)=>{const e=document.getElementById(id);if
 function updateSideLive(){if(!sel||sel.type!=='object')return;const o=byId(sel.id);if(!o)return;const set=(id,v)=>{const e=document.getElementById(id);if(e&&document.activeElement!==e)e.value=fmt(v)};set('fX',o.pos[0]);set('fY',o.pos[1]);set('fZ',o.pos[2]);const [w,h,d]=sizeOf(o);set('fW',w);set('fH',h);set('fD',d);}
 
 /* ---------- view switching ---------- */
-function setView(v,silent){view=v;orb3.enabled=v==='3d';orb2.enabled=v==='2d';tc.camera=camA();document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+function applyView(v,silent){view=v;orb3.enabled=v==='3d'&&!anim;orb2.enabled=v==='2d';tc.camera=camA();document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   sun.castShadow=v==='3d';shadowPlane.visible=v==='3d';if(tool==='shape'){shapeChoice=v==='2d'?'square':'cube';renderShapeFly();if(ghost){fxGroup.remove(ghost);ghost=null;}}
-  if(v==='2d'&&radial.axis!=='y')radial.axis='y';syncGizmo();renderSubbar();renderSide();updateHint();updateRadialPreview();if(!silent){scheduleSave();emit('view:'+v);}}
+  if(v==='2d')radial.axis='xyz'[SHEETS[sheet2d].ax];if(P)P.sheet=sheet2d;syncGizmo();renderSubbar();renderSide();updateHint();updateRadialPreview();updateSheetVis();renderSides();if(!silent){scheduleSave();emit('view:'+v);}}
+function setView(v,silent){if(!P||anim)return;
+  if(silent){if(v==='2d'){const H=24/(cam2.zoom||1);setup2DCam(sheet2d,defaultCenter(sheet2d),24);}applyView(v,true);return;}
+  if(v===view)return;
+  if(v==='2d'){const id=tool==='draw'?activeSheet():sheet2d;flyTo2D(id,()=>applyView('2d'));}
+  else{flyFrom2D(()=>{autoSheet3=sheet2d==='floor'?pickAutoSheet():sheet2d;applyView('3d',true);scheduleSave();emit('view:3d');});applyView('3d',true);}}
+$('#sides').addEventListener('click',e=>{const b=e.target.closest('[data-side]');if(!b||!P)return;if(b.dataset.side==='back-to')returnToDrawing();else flySide(b.dataset.side);});
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&P)setView(b.dataset.view);});
-function fitView(){const box=new THREE.Box3();views.forEach(v=>box.expandByObject(v.group));if(box.isEmpty())box.set(new THREE.Vector3(-4,0,-4),new THREE.Vector3(4,3,4));const c=box.getCenter(new THREE.Vector3()),r=Math.max(2.5,box.getSize(new THREE.Vector3()).length()/2);
-  if(view==='3d'){const dir=cam3.position.clone().sub(orb3.target).normalize();orb3.target.copy(c);cam3.position.copy(c).addScaledVector(dir,r/Math.sin(cam3.fov*Math.PI/360)*1.1);}else{orb2.target.set(c.x,0,c.z);cam2.position.set(c.x,500,c.z);cam2.zoom=Math.min(8,12/(r*1.15));cam2.updateProjectionMatrix();}}
+function fitView(){if(anim)return;const bb=new THREE.Box3();views.forEach(v=>{if(v.group.visible)bb.expandByObject(v.group)});if(bb.isEmpty())bb.set(new THREE.Vector3(-4,0,-4),new THREE.Vector3(4,3,4));const c=bb.getCenter(new THREE.Vector3()),r=Math.max(2.5,bb.getSize(new THREE.Vector3()).length()/2);
+  if(view==='3d'){const dir=cam3.position.clone().sub(orb3.target).normalize();orb3.target.copy(c);cam3.position.copy(c).addScaledVector(dir,r/Math.sin(cam3.fov*Math.PI/360)*1.1);}
+  else{const f=frame(sheet2d);let u0=Infinity,u1=-Infinity,v0=Infinity,v1=-Infinity;for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){const d=new THREE.Vector3(x,y,z).sub(f.O);const u=d.dot(f.U),w=d.dot(f.V);u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,w);v1=Math.max(v1,w);}
+    const C=f.O.clone().addScaledVector(f.U,(u0+u1)/2).addScaledVector(f.V,(v0+v1)/2);const a=(stage.clientWidth||1)/(stage.clientHeight||1);const H=Math.max(5,(v1-v0)*1.3,(u1-u0)*1.3/a);setup2DCam(sheet2d,C,H);updateSheetVis();}}
 function zoomBy(f){if(view==='3d'){const d=cam3.position.clone().sub(orb3.target);cam3.position.copy(orb3.target).addScaledVector(d,1/f);}else{cam2.zoom=Math.max(0.05,Math.min(40,cam2.zoom*f));cam2.updateProjectionMatrix();}}
 $('#zoomIn').onclick=()=>zoomBy(1.25);$('#zoomOut').onclick=()=>zoomBy(0.8);$('#fitBtn').onclick=fitView;
 
@@ -1170,7 +1336,7 @@ const TOUR=[
  {t:'Welcome to Vexel',d:'This is your workspace — everything you make appears here. Drag empty space to look around and scroll to zoom.',el:'#stage'},
  {t:'Your tools',d:'All tools live on the left. Hover one to see what it does and its keyboard shortcut.',el:'#tools'},
  {t:'2D and 3D',d:'Switch between a flat drawing board and 3D space any time.',el:'#viewSeg',wait:'view:2d',task:'Click 2D'},
- {t:'Draw freely',d:'Pick the Draw tool and sketch a rough square. Vexel straightens the lines and fixes the corners for you.',el:'[data-tool=draw]',wait:'shape-drawn',task:'Draw a square'},
+ {t:'Draw freely',d:'Pick the Draw tool and sketch a rough square on the glowing surface. Vexel straightens the lines and fixes the corners for you.',el:'[data-tool=draw]',wait:'shape-drawn',task:'Draw a square'},
  {t:'Back to 3D',d:'Now look at your drawing in 3D.',el:'#viewSeg',wait:'view:3d',task:'Click 3D'},
  {t:'Give it depth',d:'With your drawing selected, press Give depth on the right. Your square becomes a 3D block.',el:'#ctx',wait:'extruded',task:'Press Give depth'},
  {t:'Ready-made shapes',d:'Open the Shape tool, pick Cube and click on the grid to place it.',el:'[data-tool=shape]',wait:'shape-added',task:'Place a cube'},
@@ -1202,6 +1368,7 @@ const tvTile=(x,label,on,inner)=>`<rect x="${x-28}" y="22" width="56" height="78
 const TUT=[
  {t:'Welcome to Vexel!',d:'Let’s learn the basics. This tutorial will show you how to create your first model.',v:tvCube(100,64,34)+tvArr(100,30,100,6,'#22c55e')+tvArr(129.6,81,158,97,'#ef4444')+tvArr(70.4,81,42,97,'#3b82f6')},
  {t:'Draw freely',d:'Pick the Draw tool and sketch. Wobbly lines straighten out, and rough squares, circles and triangles snap into perfect shapes.',v:`<path class="tv-rough" d="M64 33C86 27 112 36 137 31C141 52 134 74 139 95C112 99 90 91 61 96C65 74 58 52 64 33" fill="none" stroke="#d4d4d8" stroke-width="2.4" stroke-linecap="round"/><g class="tv-clean"><rect x="62" y="30" width="76" height="64" fill="none" stroke="#f5f5f7" stroke-width="2.4"/>${[[62,30],[138,30],[138,94],[62,94]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f5f5f7" stroke="#713bfa" stroke-width="1.5"/>`).join('')}<rect x="54" y="103" width="92" height="20" rx="10" fill="rgba(34,197,94,.14)" stroke="#22c55e"/><text x="100" y="116.5" text-anchor="middle" fill="#4ade80">Shape corrected!</text></g>`},
+ {t:'Draw every side',d:'Draw the front, switch to 3D and turn around. Draw on the side and Vexel joins your drawings into one 3D model.',v:`<path d="M40 50h40v40H40z" fill="none" stroke="#f5f5f7" stroke-width="2"/><path d="M40 50l20-18 20 18" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linejoin="round"/>`+tvArr(88,70,108,70,'#a78bfa')+`<path d="M122 60l26 14v34l-26-14z" fill="#5c5c69" stroke="#8a5cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M148 74l26-14v34l-26 14z" fill="#737380" stroke="#8a5cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M122 60l13-16 26 14 13 2-26 14z" fill="#9a9aa8" stroke="#8a5cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M135 44l26 14 13 2" fill="none" stroke="#8a5cff" stroke-width="1.6"/>`},
  {t:'Give it depth',d:'Select a drawing and press Give depth to turn it into a 3D shape. Then pull any face to reshape it.',v:`<path d="M52 52l22.6 13L52 78l-22.6-13z" fill="rgba(167,139,250,.12)" stroke="#f5f5f7" stroke-width="2" stroke-linejoin="round"/>`+tvArr(86,65,114,65,'#a78bfa')+tvCube(150,66,30)},
  {t:'Move, scale & rotate',d:'Drag the coloured handles to move, resize or turn anything. Red, green and blue match the X, Y and Z directions.',v:tvCube(100,68,30)+tvArr(100,38,100,8,'#22c55e')+tvArr(126,83,156,100,'#ef4444')+tvArr(74,83,44,100,'#3b82f6')},
  {t:'Pick a modeling mode',d:'Normal gives full freedom, Low Poly keeps things faceted, and Minecraft shows everything as real blocks you can build.',v:tvTile(40,'Normal',true,'<circle cx="40" cy="52" r="17" fill="#7d7d8a"/><circle cx="34" cy="46" r="6" fill="#a4a4b0" opacity=".7"/>')+tvTile(100,'Low Poly',false,'<path d="M100 35l14.7 8.5v17L100 69l-14.7-8.5v-17z" fill="#6e6e7a"/><path d="M100 35l14.7 8.5L100 52z" fill="#9a9aa8"/><path d="M85.3 43.5 100 52l-14.7 8.5z" fill="#83838f"/><path d="M100 35v34M85.3 43.5l29.4 17M114.7 43.5l-29.4 17" stroke="#55555f" stroke-width="1"/>')+tvTile(160,'Minecraft',false,tvCube(160,52,16,'#1c1c24',['#6aa84f','#8b6a4a','#6f5338']))},
@@ -1234,7 +1401,7 @@ function updateAxes(){_aq.copy(camA().quaternion).invert();const parts=_ax.map((
   $('#axes').innerHTML=parts.filter(p=>Math.hypot(p.x,p.y)>3).map(p=>`<line x1="0" y1="0" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${p.c}" stroke-width="2" stroke-linecap="round"/><text x="${(p.x*1.34).toFixed(1)}" y="${(p.y*1.34+3.5).toFixed(1)}" fill="${p.c}" text-anchor="middle">${p.n}</text>`).join('');}
 function maybeNews(){const seen=LS.get('vexel.lastSeen',null);if(!seen||seen===VERSION)return;const w=WHATS_NEW[VERSION];if(!w)return LS.set('vexel.lastSeen',VERSION);const n=$('#news');n.innerHTML=`<div class="tstep" style="font-size:12px;color:var(--acc);font-weight:600">What’s new</div><h4 style="margin:4px 0 0;font-size:16px">${esc(w.title)}</h4><ul>${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="row"><button class="btn sm ghost" id="nOff">Not now</button><span class="spacer"></span>${w.tour?'<button class="btn sm primary" id="nGo">Show me</button>':'<button class="btn sm primary" id="nOk">Got it</button>'}</div>`;n.classList.remove('hidden');const close=()=>{n.classList.add('hidden');LS.set('vexel.lastSeen',VERSION);};$('#nOff').onclick=close;if($('#nOk'))$('#nOk').onclick=close;if($('#nGo'))$('#nGo').onclick=()=>{close();startTour(w.tour);};}
 function showNewsModal(){const w=WHATS_NEW[VERSION];showModal(`<div class="mhead"><h2>What’s new in ${esc(VERSION)}</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody"><p>${esc(w.title)}</p><ul class="note">${w.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div class="mfoot">${w.tour?'<button class="btn" id="nGo2">Show me</button>':''}<button class="btn primary" data-close>Close</button></div>`);if($('#nGo2'))$('#nGo2').onclick=()=>startTour(w.tour);}
-function showKeys(){const rows=[['V','Select'],['D','Draw'],['S','Shape'],['W','Move'],['R','Scale'],['E','Rotate'],['A','Radial Array'],['1 / 2 / 3','Object / Face / Edge'],['Tab','Switch 2D / 3D'],['F','Show everything'],['Ctrl+Z','Undo'],['Ctrl+Y','Redo'],['Ctrl+D','Duplicate'],['Delete','Delete selection'],['Esc','Back to Select / deselect']];showModal(`<div class="mhead"><h2>Keyboard shortcuts</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody">${rows.map(([k,n])=>`<div class="stat"><span>${n}</span><span class="kbd">${k}</span></div>`).join('')}<p class="note" style="margin-top:12px">Mouse: drag empty space to orbit (3D) or pan (2D), right-drag to pan, scroll to zoom.</p></div>`);}
+function showKeys(){const rows=[['V','Select'],['D','Draw'],['S','Shape'],['W','Move'],['R','Scale'],['E','Rotate'],['A','Radial Array'],['1 / 2 / 3','Object / Face / Edge'],['Tab','Switch 2D / 3D'],['Right-drag','Turn around while drawing'],['F','Show everything'],['Ctrl+Z','Undo'],['Ctrl+Y','Redo'],['Ctrl+D','Duplicate'],['Delete','Delete selection'],['Esc','Back to Select / deselect']];showModal(`<div class="mhead"><h2>Keyboard shortcuts</h2><button class="iconbtn" data-close>${ICON(IC.close)}</button></div><div class="mbody">${rows.map(([k,n])=>`<div class="stat"><span>${n}</span><span class="kbd">${k}</span></div>`).join('')}<p class="note" style="margin-top:12px">Mouse: drag empty space to orbit (3D) or pan (2D), right-drag to pan, scroll to zoom.</p></div>`);}
 $('#helpBtn').onclick=e=>openMenu(e.currentTarget,[{label:'Quick tutorial',fn:()=>showTutorial(0)},{label:'Guided walkthrough',fn:()=>startTour()},{label:'Settings',fn:showSettings},{label:'What’s new',fn:showNewsModal},{label:'Keyboard shortcuts',fn:showKeys}]);
 $('#acctBtn').onclick=showAccount;
 $('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;$('#exportBtn').onclick=showExport;
@@ -1251,10 +1418,10 @@ function turbineSample(){const prim=(name,k,color,pos,scl)=>{const m=makePrim(na
   const list=[prim('cylinder','Base','#5b6270',[0,0.2,0],[1.4,0.2,1.4]),prim('cylinder','Tower','#e9e4da',[0,4.4,0],[0.32,4,0.32]),prim('cube','Nacelle','#e9e4da',[0,8.75,0.25],[0.55,0.45,1.1]),prim('sphere','Hub','#7aa7ff',[0,8.75,1.55],[0.42,0.42,0.42])];
   const blade=prim('cube','Blade 1','#e9e4da',[0,8.75+0.3+2.7,1.55],[0.32,2.7,0.07]);list.push(blade);
   radialMatrices(new THREE.Matrix4().compose(new THREE.Vector3(...blade.pos),new THREE.Quaternion(),new THREE.Vector3(...blade.scl)),[0,8.75,1.55],[0,0,1],3).forEach((M,k)=>{const p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();M.decompose(p,q,s);list.push({id:uid(),kind:'mesh',name:'Blade '+(k+2),pos:p.toArray(),quat:q.toArray(),scl:s.toArray(),link:blade.id});});return list;}
-function openProject(p,fresh){$('#drawTip').classList.add('hidden');P=normalizeProject(clone(p));sel=null;hover=null;tool='select';selMode='object';shapeChoice=null;mcLayer=null;radial.originSet=false;radial.picking=false;voxCache.clear();
+function openProject(p,fresh){$('#drawTip').classList.add('hidden');P=normalizeProject(clone(p));sel=null;hover=null;tool='select';selMode='object';shapeChoice=null;mcLayer=null;radial.originSet=false;radial.picking=false;voxCache.clear();anim=null;lastDrawPose=null;drawSheet='auto';BOX=null;
   $('#dash').classList.add('hidden');$('#app').classList.remove('hidden');$('#projName').value=P.name;resize();
-  orb3.target.set(0,P.mode==='minecraft'?1:0.8,0);cam3.position.set(10,8.5,12);orb2.target.set(0,0,0);cam2.position.set(0,500,0);cam2.zoom=1;cam2.updateProjectionMatrix();
-  rebuildAll();setView(P.view,true);hist=[snapState()];hi=0;updUndo();renderTools();renderModes();renderSubbar();renderSide();updateHint();setSaveState(false);
+  orb3.target.set(0,P.mode==='minecraft'?1:0.8,0);cam3.position.set(10,8.5,12);cam3.fov=48;cam3.near=0.05;cam3.far=3000;cam3.updateProjectionMatrix();orb3.enabled=true;
+  sheet2d=SHEETS[P.sheet]?P.sheet:'front';autoSheet3='front';computeBox();rebuildAll();setView(P.view,true);orb3.mouseButtons.RIGHT=THREE.MOUSE.PAN;hist=[snapState()];hi=0;updUndo();renderTools();renderModes();renderSubbar();renderSide();updateHint();setSaveState(false);
   if(P.objects.length)setTimeout(fitView,30);
   if(!LS.get('vexel.tutorialDone',false))setTimeout(offerTour,350);else setTimeout(maybeNews,600);}
 function closeProject(){if(P){saveNow();}clearRadial();tc.detach();[...views.keys()].forEach(disposeView);voxMeshes.forEach(m=>scene.remove(m));voxMeshes=[];P=null;sel=null;if(tour)endTour();$('#app').classList.add('hidden');$('#news').classList.add('hidden');$('#dash').classList.remove('hidden');renderDash();}
