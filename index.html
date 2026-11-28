@@ -486,6 +486,60 @@ details.mx[open]>summary::after{transform:rotate(45deg)}details.mx.sub{border-to
   .hide-sm{display:none!important}
   #news{left:60px;right:10px;width:auto}
 }
+/* ---------- v1.7 Modpacks ---------- */
+.tool.mpbtn .mpdot{position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+.tool.mpbtn .mpnew{position:absolute;right:-2px;top:-3px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.03em;padding:1px 4px;border-radius:6px;background:var(--acc);color:#fff;line-height:12px}
+#mpDock{position:absolute;left:12px;bottom:92px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(23,25,29,.95);border:1px solid var(--line2);border-radius:14px;padding:5px;box-shadow:0 8px 26px rgba(0,0,0,.38);animation:fIn .18s ease-out;max-height:calc(100% - 210px);overflow-y:auto;scrollbar-width:none}
+#mpDock::-webkit-scrollbar{display:none}
+#mpDock .mpdh{width:42px;height:38px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc);display:grid;place-items:center;cursor:pointer}
+#mpDock .mpdh:hover{background:color-mix(in srgb,var(--pc) 26%,transparent)}
+#mpDock .mpdh svg.i{width:21px;height:21px}
+#mpDock .mpdn{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pc);margin:0 0 3px}
+#mpDock .tool{width:42px;height:40px}
+#mpDock .tool.on{background:color-mix(in srgb,var(--pc) 22%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--pc) 70%,transparent)}
+#mpDock .tsep{width:30px;margin:3px 0}
+#mpDock .mpdx{width:34px;height:30px}
+#mpDock .mpdx svg.i{width:16px;height:16px}
+.mpchip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:20px;font-size:12px;font-weight:700;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);white-space:nowrap}
+.mpchip svg.i{width:14px;height:14px}
+.mph{flex-wrap:wrap}.mph svg.i{color:var(--acclt)}
+.mppill{margin-left:auto;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);font-weight:600}
+.mpsec .mphow{margin-top:8px;color:var(--ink);opacity:.85}
+.mpprm{display:flex;flex-direction:column;gap:10px}
+.mpprm .fld{margin:0}
+.mpprm .seg{display:flex;flex-wrap:wrap;width:100%}
+.mpprm .seg button{flex:1 1 auto;padding:0 8px;font-size:12.5px}
+.mpprm select{width:100%}
+.mpchk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);cursor:pointer}
+.mpcol{display:flex;align-items:center;justify-content:space-between;gap:8px}.mpcol>label{margin:0}
+.mpadv{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.mpadv summary{cursor:pointer;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:8px;list-style:revert}
+.mpadv summary:hover{color:var(--ink)}
+.mpitems{display:flex;flex-wrap:wrap;gap:5px}
+.btn.wide{width:100%;justify-content:center}
+.modal.mpm{width:min(900px,100%)}
+.mpm h2.mpt{display:flex;align-items:center;gap:9px}.mpm h2.mpt svg.i{color:var(--acclt)}
+.mpm .mbody>p{margin-top:0}
+.mpsearch{width:100%;margin:12px 0 16px}
+.mpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mpcard{border:1px solid var(--line2);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,transform .15s}
+.mpcard:hover{border-color:color-mix(in srgb,var(--pc) 60%,transparent);transform:translateY(-1px)}
+.mpcard.act{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc) inset}
+.mpcb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:14px 14px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 12%,transparent),transparent 70%)}
+.mpcb b{font-size:15.5px;color:var(--ink)}
+.mpic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,transparent);margin-bottom:4px;flex:none}
+.mpic svg.i{width:22px;height:22px}
+.mpicons{display:flex;gap:6px;margin-top:6px;color:var(--mute)}.mpicons svg.i{width:18px;height:18px}
+.mpcf{display:flex;align-items:center;gap:6px;padding:9px 12px;border-top:1px solid var(--line)}.mpcf .note{margin-right:auto;font-size:12px}
+.mpdet{display:flex;gap:14px;align-items:flex-start;margin:10px 0 14px;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);background:color-mix(in srgb,var(--pc) 8%,transparent)}
+.mpdet h3{margin:2px 0 4px;font-size:17px}.mpdet>div{flex:1}
+.mptl{display:flex;flex-direction:column;gap:6px}
+.mptr{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.mptr:hover{border-color:var(--line2)}
+.mpti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 15%,transparent);flex:none}.mpti svg.i{width:20px;height:20px}
+.mptx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.mptx b{font-size:14px}.mptx span{color:var(--mute);font-size:12.5px;line-height:1.4}
+.mptr .mppill{margin-left:0}
+@media (max-width:820px){#mpDock{bottom:auto;top:150px;max-height:calc(100% - 230px)}.mptr .mppill{display:none}}
 </style>
 <script id="vxgen">
 /* ================= v1.6 — procedural PBR material textures (seamless, tileable) =================
@@ -1096,8 +1150,8 @@ function sharpEdges(m,deg=30){const fn=m.faces.map(f=>newell(m.verts,f)),c=Math.
 //#CORE-END
 
 /* ================= Vexel app ================= */
-const VERSION='1.6.0';
-const WHATS_NEW={'1.6.0':{title:'Real materials',items:['A big material library: 8 woods, 10 metals, 8 stones and 13 more — plastic, rubber, glass, ceramic, fabric, leather, paper, cardboard, water, ice, asphalt, grass and sand','Every material has real surface detail: grain, veins, pores, bumps and shine that react to light from any angle','Your colour always stays: a blue cube with wood on it is blue wood. Switch to the material’s own colours any time — your colour comes back when you switch back','Texture strength, tint, bumps, size and turn — and removing a texture never touches your colour','Glow: make signs, screens, lamps and neon that light up, with a soft halo and real light on things nearby','A tidier material editor with a live preview ball','Glowing materials and the new textures come along when you export to Roblox'],tour:null},'1.5.0':{title:'Built for low poly',items:['Vexel is now a low-poly modeling studio — one clean way of working, no modes to switch','Selection modes on 1 2 3 4: Object, Point, Edge and Face — with buttons at the top left','Pick lots at once: Shift-click to add or take away, or drag a box over points, edges or faces (Shift adds, Ctrl takes away)','Loop cuts are much easier to see, and you can dissolve any loop — Alt-click it with Loop Cut, or pick an edge and press Dissolve loop','Dissolve points, edges and faces without leaving holes (Ctrl+Delete)','A colour wheel with hex codes, an eyedropper, a palette and saved colours','Colour and texture single faces — patterns or your own pictures, with size, turn and position','The Sculpt tool (B): Move, Smooth, Grab, Inflate, Flatten and Crease brushes with a live preview — it never adds faces','Right-click the model for quick actions'],tour:null}};
+const VERSION='1.7.0';
+const WHATS_NEW={'1.7.0':{title:'Modpacks',items:['Modpacks: collections of special tools for one kind of model — open them from the new button under More, or press Q','Nature: trees, branches that taper and split, leaves that follow branches, grass, foliage scatter and rocks','Architecture: walls, roofs, windows and doors that cut real openings, stairs and floors','Mechanical, Environment and Organic Modeling packs: gears, pipes, springs, terrain, roads, water, cliffs, creature parts, limbs and more','Everything they make is a normal shape — edit points and faces, and change its settings any time']},'1.6.0':{title:'Real materials',items:['A big material library: 8 woods, 10 metals, 8 stones and 13 more — plastic, rubber, glass, ceramic, fabric, leather, paper, cardboard, water, ice, asphalt, grass and sand','Every material has real surface detail: grain, veins, pores, bumps and shine that react to light from any angle','Your colour always stays: a blue cube with wood on it is blue wood. Switch to the material’s own colours any time — your colour comes back when you switch back','Texture strength, tint, bumps, size and turn — and removing a texture never touches your colour','Glow: make signs, screens, lamps and neon that light up, with a soft halo and real light on things nearby','A tidier material editor with a live preview ball','Glowing materials and the new textures come along when you export to Roblox'],tour:null},'1.5.0':{title:'Built for low poly',items:['Vexel is now a low-poly modeling studio — one clean way of working, no modes to switch','Selection modes on 1 2 3 4: Object, Point, Edge and Face — with buttons at the top left','Pick lots at once: Shift-click to add or take away, or drag a box over points, edges or faces (Shift adds, Ctrl takes away)','Loop cuts are much easier to see, and you can dissolve any loop — Alt-click it with Loop Cut, or pick an edge and press Dissolve loop','Dissolve points, edges and faces without leaving holes (Ctrl+Delete)','A colour wheel with hex codes, an eyedropper, a palette and saved colours','Colour and texture single faces — patterns or your own pictures, with size, turn and position','The Sculpt tool (B): Move, Smooth, Grab, Inflate, Flatten and Crease brushes with a live preview — it never adds faces','Right-click the model for quick actions'],tour:null}};
 const COLORS=['#e9e4da','#f2a65a','#6cc3a0','#7aa7ff','#e8718d','#f2d16b','#a38cf0','#8fd3e8','#5b6270'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2964,8 +3018,9 @@ function updTopX(){const sb=xget('snapBtn');if(sb)sb.classList.toggle('on',anySn
 function toolbarList(){const L=pins.filter(id=>ALLT.has(id)&&id!=='block'&&!isSc(id)&&id!=='sculpt');const ci=L.map(id=>TGRP[id]).lastIndexOf('c');L.splice(ci>=0?ci+1:L.length,0,'sculpt');return L;}
 function renderTools(){let prevG=null,h='';toolbarList().forEach(id=>{if(id==='|'){h+='<div class="tsep"></div>';prevG='|';return;}const t=ALLT.get(id);if(!t)return;const g=TGRP[id]||t[4];if(prevG&&prevG!=='|'&&g!==prevG)h+='<div class="tsep"></div>';prevG=g;
     h+=`<button class="tool${tool===id||(id==='sculpt'&&isSc(tool))?' on':''}" data-tool="${id}" data-tip="${esc(t[1])}|${esc(t[2])}|${t[3]}" aria-label="${esc(t[1])}">${ICON(IC[id])}</button>`;});
-  const open=!$('#moreFly').classList.contains('hidden');h+=`<div class="tsep"></div><button class="tool more${open?' on':''}" id="moreBtn" data-tip="More tools|Extrude, inset, loop cut, curves, 3D text, array, paint, measure and more — pin your favourites to this toolbar|/" aria-label="More tools">${ICON(IC.more)}</button>`;$('#tools').innerHTML=h;}
+  const open=!$('#moreFly').classList.contains('hidden');h+=`<div class="tsep"></div><button class="tool more${open?' on':''}" id="moreBtn" data-tip="More tools|Extrude, inset, loop cut, curves, 3D text, array, paint, measure and more — pin your favourites to this toolbar|/" aria-label="More tools">${ICON(IC.more)}</button>`+mpRailBtn();$('#tools').innerHTML=h;mpRenderDock();}
 function CMDS(){const o=sel&&byId(sel.id);return [
+  {id:'modpacks',n:'Modpacks',d:'Special tool collections: Nature, Architecture, Mechanical, Environment and Organic Modeling',ic:'modpack',fly:1,run:()=>mpShowBrowser()},
   {id:'mirror',n:'Mirror',d:'Live symmetry across X, Y or Z — edit one side and the other follows',ic:'mirror',fly:1,run:()=>{if(!o||o.kind!=='mesh')return toast('Select a 3D object, then turn on Mirror in its panel');toggleMirror(o,'x');}},
   {id:'combine',n:'Combine objects',d:'Join, cut away or keep the overlap of two or more objects (boolean)',ic:'boolean',fly:1,run:()=>{if(isMulti())return focusSide('bools');toast('Shift-click two or more 3D objects, then choose Join, Cut away or Keep overlap');}},
   {id:'group',n:'Group',d:'Bundle the picked objects so they move together',ic:'group',k:'Ctrl+G',fly:1,run:doGroup},
@@ -3002,7 +3057,7 @@ function toggleMore(force){const f=$('#moreFly'),show=force!=null?force:f.classL
   f.innerHTML=h;f.classList.remove('hidden');renderTools();}
 $('#moreFly').addEventListener('click',e=>{const t=e.target.closest('[data-mt]');if(t){toggleMore(false);setTool(t.dataset.mt);return;}const pn=e.target.closest('[data-pin]');if(pn){const id=pn.dataset.pin;pins=pins.includes(id)?pins.filter(x=>x!==id):pins.concat([id]);if(!pins.length)pins=['select'];LS.set('vexel.pins',pins);toggleMore(true);return;}
   const c=e.target.closest('[data-mc]');if(c){toggleMore(false);const cmd=CMDS().find(x=>x.id===c.dataset.mc);if(cmd)cmd.run();return;}if(e.target.closest('#mfReset')){pins=DEF_PINS.slice();LS.set('vexel.pins',pins);toggleMore(true);toast('Toolbar reset');return;}if(e.target.closest('#mfSearch')){toggleMore(false);showSearch();return;}if(e.target.closest('#mfClose'))toggleMore(false);});
-$('#tools').addEventListener('click',e=>{if(e.target.closest('#moreBtn'))toggleMore();});
+$('#tools').addEventListener('click',e=>{if(e.target.closest('#moreBtn'))toggleMore();else if(e.target.closest('#mpBtn')){hideTip();mpShowBrowser();}});
 const SYN={'Material library':'wood oak pine metal steel gold stone marble brick concrete glass water grass sand texture surface','Glow effects on / off':'emission neon light bloom halo emissive','Divide':'subdivide split cut more faces','Bevel':'round chamfer smooth edge corner','Extrude':'pull push grow out','Inset':'window frame border panel door','Loop Cut':'cut ring edge loop slice','Curve':'pipe tube road cable path rope wire rail','3D Text':'letters words font type writing name','Array':'repeat copies row grid duplicate fence stairs','Paint':'colour color brush texture','Measure':'ruler distance angle size length','Radial Array':'circle ring turbine wheel','Mirror':'symmetry flip reflect','Combine objects':'boolean union subtract difference intersect cut hole merge join','Group':'bundle together','Draw':'sketch pencil','Shape':'cube sphere cylinder primitive add','Move':'drag translate position','Scale':'resize bigger smaller size','Rotate':'turn spin angle','Select':'pick choose','Add a light':'lamp bulb lighting','Reference image':'photo picture background blueprint','Asset library':'save reuse library parts','Sculpt':'brush clay shape organic','Move brush':'sculpt push pull','Grab brush':'sculpt drag','Inflate brush':'sculpt build up puff','Crease brush':'sculpt groove dent ridge line','Flatten brush':'sculpt press flat','Smooth brush':'sculpt even out','Dissolve':'remove delete edge loop merge faces clean up','Colour wheel':'color picker hex eyedropper palette','Texture faces':'image picture pattern material','Spin a drawing into 3D':'lathe revolve vase bottle'};
 function showSearch(){if(!P)return;closePop();const items=[...ALLT.values()].filter(t=>toolAvail(t[0])).map(t=>({n:t[1],d:t[2],k:t[3],ic:t[0],run:()=>setTool(t[0])})).concat(CMDS().map(c=>({n:c.n,d:c.d,k:c.k||'',ic:c.ic,run:c.run})));
   showModal(`<div class="cmdk"><label class="search">${ICON(IC.search)}<input type="text" id="ckIn" placeholder="Search tools and actions — try “round”, “window” or “pipe”" autocomplete="off"></label><div class="cklist" id="ckList"></div><p class="note" style="margin-top:10px">↑ ↓ to choose · Enter to use · Esc to close</p></div>`,'narrow cmdm');
@@ -3026,7 +3081,7 @@ function smartList(){if(!P||smartOff||bev||ext||ins||anim||curveDraft||selLight)
   if(!sel)return null;const o=byId(sel.id);if(!o)return null;const s=geoSrc(o);
   if(sel.type==='object'){if(o.kind==='shape2d')return s.closed?{sig:'2dc',items:[['Give depth',IC.shape,()=>giveDepth(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Make a tube',IC.curve,()=>lineToCurve(o)],['Duplicate',IC.copy,duplicateSel]]}:{sig:'2do',items:[['Make a tube',IC.curve,()=>lineToCurve(o)],['Spin into 3D',IC.lathe,()=>latheObj(o)],['Give depth',IC.shape,()=>giveDepth(o)],['Close shape',IC.fill,doFill]]};
     if(isMC())return {sig:'mc',items:[['Place blocks',IC.block,()=>setTool('block')],['Duplicate',IC.copy,duplicateSel]]};
-    if(isCurve(s))return {sig:'curve',items:[['Thickness',IC.curve,()=>focusSide('cvR')],['Make it a road',IC.curve,()=>{s.src.prof='flat';s.src.r=Math.max(s.src.r,0.8);rebuildFamily(o);xLabel='Curve → road';commit();}],['Copy along it',IC.array,()=>{arr.path=o.id;arr.mode='path';toast('Now pick the object to copy along this curve');setTool('array');select(null);}],['Convert to mesh',IC.shape,()=>convertCurve(o)]]};
+    if(mpIsObj(s)){const r=mpSmart(o,s);if(r)return r;}if(isCurve(s))return {sig:'curve',items:[['Thickness',IC.curve,()=>focusSide('cvR')],['Make it a road',IC.curve,()=>{s.src.prof='flat';s.src.r=Math.max(s.src.r,0.8);rebuildFamily(o);xLabel='Curve → road';commit();}],['Copy along it',IC.array,()=>{arr.path=o.id;arr.mode='path';toast('Now pick the object to copy along this curve');setTool('array');select(null);}],['Convert to mesh',IC.shape,()=>convertCurve(o)]]};
     if(s.src&&s.src.type==='text'&&!s.edited)return {sig:'text',items:[['Edit text',IC.text,()=>focusSide('txT')],['Depth',IC.extrude,()=>focusSide('txD')],['Material',IC.matball,()=>focusSide('matDet')],['Convert to shape',IC.shape,()=>convertText(o)]]};
     const it=[['Extrude a face',IC.extrude,()=>{setTool('extrude');toast('Click a face to pull it out');}],['Round edges',IC.bevel,bevelNow],['Subdivide',IC.divide,()=>doDivide({id:o.id,type:'object'})],['Mirror',IC.mirror,()=>toggleMirror(o,'x')],['Duplicate',IC.copy,duplicateSel]];
     if(isLow()&&triOf(s)>300)it.unshift(['Simplify',IC.lowpoly,()=>focusSide('lpKeep')]);return {sig:'obj',items:it};}
@@ -3245,9 +3300,9 @@ function sideExtraBottom(o){let h='';
   if(isMC()){const v=allVoxels(),ck=mcCheck(v);if(ck.length)h+=`<section class="sec"><h3>${ICON(IC.precision)} Build check</h3>${ck.map(([ok,t])=>`<div class="bc ${ok?'ok':'no'}">${ICON(ok?'<path d="M20 6 9 17l-5-5"/>':'<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>')}<span>${esc(t)}</span></div>`).join('')}</section>`;}
   if(P.mode==='precision'&&!o){h+=`<section class="sec"><h3>${ICON(IC.precision)} Precision</h3><div class="fld"><label>Grid step</label><select id="pStep">${[0.05,0.1,0.25,0.5,1,2].map(s=>`<option value="${s}"${snapCfg.step===s?' selected':''}>${s}</option>`).join('')}</select></div><div class="fld"><label>Turn in steps of</label><select id="pAng">${[1,5,10,15,30,45,90].map(s=>`<option value="${s}"${snapCfg.ang===s?' selected':''}>${s}°</option>`).join('')}</select></div><button class="btn sm" id="pMeas" style="margin-top:10px">${ICON(IC.measure)}Measure tool</button><p class="note" style="margin-top:8px">Select an object to type exact sizes, positions, angles and scale. Its dimensions show in the scene.</p></section>`;}
   return h;}
-function xSideTop(o){if(selLight)return lightHtml();if(isMulti())return multiHtml();if(['extrude','inset','loopcut','curve','text','paint','measure','block'].includes(tool)||isSc(tool))return (o&&tool!=='paint'&&tool!=='measure'&&tool!=='block'&&!isSc(tool))?'':toolPanelHtml();return '';}
-function xObjSections(o){let h='';const s=geoSrc(o);if(o.kind==='mesh'){if(isCurve(s))h+=curveHtml(o);if(s.src&&s.src.type==='text'&&!s.edited)h+=textHtml(o);if(!isMC())h+=matHtml(o);if(!isMC())h+=symHtml(o);}if(P.mode==='precision')h+=precHtml(o);return h;}
-function xBindSide(o){const multi=isMulti();
+function xSideTop(o){if(selLight)return lightHtml();if(mpIsTool(tool))return mpToolPanel(o);if(isMulti())return multiHtml();if(['extrude','inset','loopcut','curve','text','paint','measure','block'].includes(tool)||isSc(tool))return (o&&tool!=='paint'&&tool!=='measure'&&tool!=='block'&&!isSc(tool))?'':toolPanelHtml();return '';}
+function xObjSections(o){let h='';const s=geoSrc(o);if(o.kind==='mesh'){h+=mpObjHtml(o);if(isCurve(s))h+=curveHtml(o);if(s.src&&s.src.type==='text'&&!s.edited)h+=textHtml(o);if(!isMC())h+=matHtml(o);if(!isMC())h+=symHtml(o);}if(P.mode==='precision')h+=precHtml(o);return h;}
+function xBindSide(o){mpBindSide(o);const multi=isMulti();
   if(selLight){const L=lightById(selLight);if(!L)return;const upd=(re)=>{rebuildLights();if(re)commit();};onx('lName','onchange',e=>{L.name=e.target.value.trim().slice(0,40)||L.name;commit();renderSide();});
     const lt=xget('lType');if(lt)lt.onclick=e=>{const b=e.target.closest('[data-lt]');if(b){L.t=b.dataset.lt;if(L.t!=='point'&&!L.tgt)L.tgt=[0,0,0];xLabel='Light type';upd(true);syncGizmo();renderSide();}};
     document.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{L.c=b.dataset.lc;upd(true);renderSide();});onx('lColor','onchange',e=>{L.c=e.target.value;upd(true);renderSide();});
@@ -3309,7 +3364,7 @@ function bindArray(){const re=()=>{renderSide();updateArrPreview();},am=xget('ar
 /* ---------- subbar for new tools ---------- */
 const numIn=(id,val,step,lbl,w)=>`<span class="lbl">${lbl}</span><input type="number" id="${id}" step="${step}" value="${fmt(val)}" style="width:${w||72}px">`;
 function propHtml(){if(selMode==='object')return '';return `<span class="tsep2"></span><label class="chk" data-tip="Soft move|Nearby points follow smoothly — great for organic shapes|O"><input type="checkbox" id="propOn" ${prop.on?'checked':''}> Soft move</label>${prop.on?`<input type="range" id="propR" min="0.2" max="12" step="0.1" value="${prop.r}" style="width:90px" aria-label="Soft move radius"><b style="font-variant-numeric:tabular-nums;min-width:26px">${fmt(prop.r)}</b>`:''}`;}
-function xSubbarHtml(){
+function xSubbarHtml(){if(mpIsTool(tool))return mpSubbarHtml();
   if(tool==='extrude'){if(ext)return numIn('extD',ext.dist,isMC()?1:0.05,'Distance')+`<span class="tsep2"></span><button class="btn sm primary" id="extOk">Done</button><button class="btn sm ghost" id="extNo">Cancel</button>`;return selSegHtml()+`<span class="tsep2"></span><span class="lbl">Click a ${selMode==='edge'?'edge around an opening':'face'} to pull it</span>`;}
   if(tool==='inset'){if(ins)return numIn('insT',ins.t,0.05,'Thickness')+numIn('insD',ins.dep,0.05,'Depth')+`<span class="tsep2"></span><button class="btn sm primary" id="insOk">Done</button><button class="btn sm ghost" id="insNo">Cancel</button>`;return `<span class="lbl">Click a face to inset it</span>`;}
   if(tool==='loopcut'){const live=lastLoop&&lastLoop.after===hi,del=loopCfg.mode==='dissolve';return `<div class="seg" id="lcMode"><button data-lm="add" class="${del?'':'on'}" data-tip="Add cuts|Hover an edge to see the cut, click to add it">Add cut</button><button data-lm="dissolve" class="${del?'on':''}" data-tip="Dissolve cuts|Hover a loop to see what goes, click to remove it — the shape stays|Alt">${ICON(IC.dissolve)}Dissolve</button></div><span class="tsep2"></span>`+(del?`<span class="lbl">Hover a loop — the red line and faces show what gets removed</span>`:stepper('lcM','lcP',loopCfg.cuts,'Cuts')+(live&&loopCfg.cuts===1?`<span class="tsep2"></span><span class="lbl">Slide</span><input type="range" id="lcS" min="-1" max="1" step="0.02" value="${loopCfg.slide}">`:'')+(live?`<span class="tsep2"></span><button class="btn sm ghost" id="lcUndoCut" data-tip="Remove this cut|Dissolve the cut you just made">${ICON(IC.dissolve)}Remove this cut</button>`:`<span class="tsep2"></span><span class="lbl">Hover an edge, click to cut</span>`));}
@@ -3321,7 +3376,7 @@ function xSubbarHtml(){
   if(tool==='block')return `<div class="seg" id="bkM">${[['place','Place'],['break','Break'],['pick','Pick']].map(([k,n])=>`<button data-bm="${k}" class="${mcB.mode===k?'on':''}">${n}</button>`).join('')}</div><span class="tsep2"></span><i class="bksw" style="background:${MC_PALETTE[mcB.b].hex}"></i><span class="lbl"><b style="color:var(--ink)">${esc(MC_PALETTE[mcB.b].name)}</b></span><label class="chk" style="margin-left:6px"><input type="checkbox" id="bkSlab" ${mcB.slab?'checked':''}> Slab</label>`;
   if(isSc(tool)){const mk=sel&&sel.type!=='object'&&byId(sel.id)&&byId(sel.id).kind==='mesh';return `<div class="seg" id="scBr">${SC_TOOLS.map(b=>`<button data-br="${b}" class="${tool===b?'on':''}" aria-label="${esc(ALLT.get(b)[1])}" data-tip="${esc(ALLT.get(b)[1])}|${esc(ALLT.get(b)[2])}">${ICON(IC[b])}</button>`).join('')}</div><span class="tsep2"></span><span class="lbl" data-tip="Size|How big the brush is on screen|[ ]">Size</span><input type="range" id="scSz" min="8" max="300" step="1" value="${scS.size}" aria-label="Brush size" style="width:80px"><span class="lbl" data-tip="Strength|How much each stroke moves the surface">Strength</span><input type="range" id="scSt" min="0.05" max="1" step="0.01" value="${scS.str}" aria-label="Brush strength" style="width:80px"><span class="lbl" data-tip="Influence|Low: only the middle of the brush moves. High: the whole circle moves evenly.">Influence</span><input type="range" id="scIn" min="0" max="1" step="0.01" value="${scS.inf==null?0.5:scS.inf}" aria-label="Brush influence" style="width:80px"><span class="tsep2"></span><button class="btn sm${scS.sym?' primary':''}" id="scSym" data-tip="X symmetry|Sculpt both sides at once">X sym</button>${mk?`<label class="chk" style="margin-left:4px" data-tip="Only picked|Sculpt only the points, edges or faces you picked"><input type="checkbox" id="scMask" ${scS.mask!==false?'checked':''}> Only picked</label>`:''}`;}
   return '';}
-function xBindSubbar(){const on=(id,f)=>{const e=xget(id);if(e)e.onclick=f;};
+function xBindSubbar(){mpBindSubbar();const on=(id,f)=>{const e=xget(id);if(e)e.onclick=f;};
   on('extOk',()=>finishExtrude(true));on('extNo',()=>finishExtrude(false));onx('extD','onchange',e=>{if(!ext)return;ext.dist=+e.target.value||0;ext.typed=true;applyExt();});onx('extD','onkeydown',e=>{e.stopPropagation();if(e.key==='Enter'){ext&&(ext.dist=+e.target.value||0,ext.typed=true,applyExt());finishExtrude(true);}if(e.key==='Escape')finishExtrude(false);});
   on('insOk',()=>finishInset(true));on('insNo',()=>finishInset(false));['insT','insD'].forEach((id,k)=>{onx(id,'onchange',e=>{if(!ins)return;const v=+e.target.value||0;if(k)ins.dep=v;else ins.t=Math.max(0,v);ins.typed=true;applyIns();});onx(id,'onkeydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.target.onchange&&e.target.onchange(e);finishInset(true);}if(e.key==='Escape')finishInset(false);});});
   on('lcM',()=>{loopCfg.cuts=Math.max(1,loopCfg.cuts-1);if(!redoLoop()){if(loopHover){loopHover.k='';}renderSubbar();}});on('lcP',()=>{loopCfg.cuts=Math.min(12,loopCfg.cuts+1);if(!redoLoop()){if(loopHover)loopHover.k='';renderSubbar();}});onx('lcS','oninput',e=>{loopCfg.slide=+e.target.value;redoLoop();});const lm=xget('lcMode');if(lm)lm.onclick=e=>{const b=e.target.closest('[data-lm]');if(b)setLoopMode(b.dataset.lm);};on('lcUndoCut',()=>{const o=lastLoop&&byId(lastLoop.id);if(!o||!sel||sel.type!=='edge')return;applyDissolve(o,sel.edges,null,'the cut');lastLoop=null;renderSubbar();});
@@ -3333,7 +3388,7 @@ function xBindSubbar(){const on=(id,f)=>{const e=xget(id);if(e)e.onclick=f;};
   const bm=xget('bkM');if(bm)bm.onclick=e=>{const b=e.target.closest('[data-bm]');if(b){mcB.mode=b.dataset.bm;renderSubbar();}};onx('bkSlab','onchange',e=>{mcB.slab=e.target.checked;renderSide();});
   onx('scSz','oninput',e=>{scS.size=+e.target.value;LS.set('vexel.sculpt',scS);});onx('scSt','oninput',e=>{scS.str=+e.target.value;LS.set('vexel.sculpt',scS);});onx('scIn','oninput',e=>{scS.inf=+e.target.value;LS.set('vexel.sculpt',scS);if(lastPtr)scPreview(Object.assign({target:canvas},{clientX:lastPtr.x,clientY:lastPtr.y}));});onx('scMask','onchange',e=>{scS.mask=e.target.checked;LS.set('vexel.sculpt',scS);renderSide();});const sbr=xget('scBr');if(sbr)sbr.onclick=e=>{const b=e.target.closest('[data-br]');if(b)setTool(b.dataset.br);};on('scSym',()=>{scS.sym=!scS.sym;LS.set('vexel.sculpt',scS);renderSubbar();});on('scAdd',()=>scDetail());
   onx('propOn','onchange',e=>{prop.on=e.target.checked;LS.set('vexel.prop',prop);renderSubbar();updPropRing();});onx('propR','oninput',e=>{prop.r=+e.target.value;LS.set('vexel.prop',prop);const b=e.target.nextElementSibling;if(b)b.textContent=fmt(prop.r);updPropRing();});}
-function xHint(){return {extrude:ext?'Move the mouse along the arrow · Type a distance at the top · Click or Enter to finish · Esc to cancel':'Click a face to pull it out · Shift-click to pick several first',inset:ins?'Move the mouse away for a thicker frame · Scroll for depth · Click to finish · Esc to cancel':'Click a face to make a frame inside it',
+function xHint(){if(mpIsTool(tool))return mpHint();return {extrude:ext?'Move the mouse along the arrow · Type a distance at the top · Click or Enter to finish · Esc to cancel':'Click a face to pull it out · Shift-click to pick several first',inset:ins?'Move the mouse away for a thicker frame · Scroll for depth · Click to finish · Esc to cancel':'Click a face to make a frame inside it',
   loopcut:loopCfg.mode==='dissolve'?'Hover a loop to see what will be removed · Click to dissolve it · Switch back to Add cut at the top':'Hover an edge to preview the cut · Scroll for more cuts · Click to cut · Alt-click a loop to dissolve it',curve:curveDraft?'Click to add points · Enter or click the last point to finish · Backspace removes a point':'Click to place points along your path',text:'Click the grid to place text',array:'Click the object you want to copy',paint:'Click or drag to paint · Shift-drag erases · Alt-click picks a colour',measure:'Click two points · Shift-click a third for the angle',block:'Click to place · Shift-click breaks · Alt-click picks a block',
   sc_grab:'Grab: drag to move a large area · [ ] brush size',sc_move:'Move: drag to pull out · Ctrl to push in · Shift to smooth · [ ] size',sc_inflate:'Inflate: drag to puff out · Ctrl to shrink · [ ] size',sc_smooth:'Smooth: drag to even out · [ ] size',sc_flatten:'Flatten: drag to press flat · [ ] size',sc_crease:'Crease: drag to cut a groove · Ctrl for a ridge · [ ] size'}[tool]||'';}
 
@@ -3341,6 +3396,7 @@ function xHint(){return {extrude:ext?'Move the mouse along the arrow · Type a d
 function xDown(ev){
   if(ext){ev.stopPropagation();finishExtrude(ev.button===0);gesture=null;return true;}
   if(ins){ev.stopPropagation();finishInset(ev.button===0);gesture=null;return true;}
+  if(mpDown(ev))return true;
   if(ev.button!==0)return false;
   if(['select','move','scale','rotate'].includes(tool)&&lightHelpers.visible&&(P.lights||[]).length){setRay(ev);const hits=ray.intersectObjects(lightHelpers.children,true),hl=hits.find(x=>x.object.userData.light);if(hl){ctlA().enabled=false;selectLight(hl.object.userData.light);gesture={kind:'none'};return true;}}
   const empty=()=>{gesture={kind:'empty',x:ev.clientX,y:ev.clientY};return true;};
@@ -3363,7 +3419,7 @@ function xDown(ev){
   if(isSc(tool)){if(scStart(ev))return true;return empty();}
   return false;}
 let xmRaf=0,xmEv=null;
-function xMove(ev){updBrush(ev);if(isSc(tool)&&!scStroke){xMove.sp=ev;if(!xMove.sr)xMove.sr=requestAnimationFrame(()=>{xMove.sr=0;scPreview(xMove.sp);});}
+function xMove(ev){if(mpMove(ev))return true;updBrush(ev);if(isSc(tool)&&!scStroke){xMove.sp=ev;if(!xMove.sr)xMove.sr=requestAnimationFrame(()=>{xMove.sr=0;scPreview(xMove.sp);});}
   if(ext){if(ev.target===canvas||gesture)updateExt(ev);return true;}
   if(ins){updateIns(ev);return true;}
   if(scStroke){xmEv=ev;if(!xmRaf)xmRaf=requestAnimationFrame(()=>{xmRaf=0;if(scStroke&&xmEv){scMove(xmEv);scPreview(xmEv);}});return true;}
@@ -3375,12 +3431,13 @@ function xMove(ev){updBrush(ev);if(isSc(tool)&&!scStroke){xMove.sp=ev;if(!xMove.
   if(tool==='measure'&&meas.pts.length===1){measHover=measPoint(ev);drawMeas();return true;}
   if(tool==='block'){blockHover(ev);return true;}
   return false;}
-function xUp(ev){if(gesture&&gesture.kind==='xs'){gesture=null;ctlA().enabled=true;if(scStroke)scEnd();if(paintStroke){const ch=paintStroke.ch;paintStroke=null;if(ch){xLabel='Painted';commit();}}return true;}snapDot.visible=false;return false;}
+function xUp(ev){if(mpUp(ev))return true;if(gesture&&gesture.kind==='xs'){gesture=null;ctlA().enabled=true;if(scStroke)scEnd();if(paintStroke){const ch=paintStroke.ch;paintStroke=null;if(ch){xLabel='Painted';commit();}}return true;}snapDot.visible=false;return false;}
 function xWheel(e){if(ins){e.preventDefault();e.stopPropagation();ins.dep=+(ins.dep+(e.deltaY<0?0.05:-0.05)).toFixed(3);ins.typed=false;applyIns();return true;}
   if(tool==='loopcut'&&loopHover&&loopHover.ring.length&&!loopHover.del){e.preventDefault();e.stopPropagation();loopCfg.cuts=clamp(loopCfg.cuts+(e.deltaY<0?1:-1),1,12);loopHover.k='';showLoopPreview(loopHover.o,loopHover.ring,loopHover.edge);renderSubbar();return true;}
   if(isSc(tool)&&e.altKey){e.preventDefault();e.stopPropagation();scS.size=clamp(scS.size*(e.deltaY<0?1.1:0.9),8,300);renderSubbar();return true;}return false;}
 function xKey(e,k,mod){
   if(ext||ins){if(k==='escape'||(mod&&k==='z')){e.preventDefault();ext?finishExtrude(false):finishInset(false);return true;}if(k==='enter'){e.preventDefault();ext?finishExtrude(true):finishInset(true);return true;}return true;}
+  if(mpKeyDown(e,k,mod))return true;
   if(curveDraft&&tool==='curve'){if(k==='enter'){e.preventDefault();finishCurve();return true;}if(k==='escape'){curveDraft=null;drawCurveDraft();renderSubbar();updateHint();return true;}if(k==='backspace'||k==='delete'){e.preventDefault();curveDraft.pts.pop();if(!curveDraft.pts.length)curveDraft=null;drawCurveDraft();return true;}}
   if(mod&&k==='k'){e.preventDefault();showSearch();return true;}if(mod&&k==='g'){e.preventDefault();if(e.shiftKey)doUngroup();else doGroup();return true;}if(mod)return false;
   if(k==='/'){e.preventDefault();showSearch();return true;}
@@ -3397,10 +3454,10 @@ function xKey(e,k,mod){
   return false;}
 
 /* ---------- tool enter / leave ---------- */
-function xLeaveTool(next){if(ext)finishExtrude(false);if(ins)finishInset(false);if(tool==='curve'&&next!=='curve'&&curveDraft){if(curveDraft.pts.length>=2)finishCurve();else{curveDraft=null;drawCurveDraft();}}
+function xLeaveTool(next){mpLeave(next);if(ext)finishExtrude(false);if(ins)finishInset(false);if(tool==='curve'&&next!=='curve'&&curveDraft){if(curveDraft.pts.length>=2)finishCurve();else{curveDraft=null;drawCurveDraft();}}
   if(tool==='loopcut'&&next!=='loopcut'){clearLoopFx();loopHover=null;}if(isSc(tool)&&!isSc(next))scHidePreview();if(tool==='array'&&next!=='array')clearArr();if(tool==='block'&&next!=='block')blockGhost.visible=false;
   if(tool==='measure'&&next!=='measure'){meas={pts:[],list:[]};measHover=null;drawMeas();}if(!$('#moreFly').classList.contains('hidden'))toggleMore(false);}
-function xEnterTool(t){if(t!=='select'&&t!=='move'&&t!=='scale'&&t!=='rotate'&&selLight){selLight=null;rebuildLights();}showIntro(t);if(t==='array')updateArrPreview();if(!isSc(t)){const b=brushEl();if(b)b.classList.add('hidden');}if(t==='block')setTimeout(()=>setTool('select'),0);if(!isSc(t))scHidePreview();updOrbit();renderSmart();}
+function xEnterTool(t){mpEnter(t);if(t!=='select'&&t!=='move'&&t!=='scale'&&t!=='rotate'&&selLight){selLight=null;rebuildLights();}showIntro(t);if(t==='array')updateArrPreview();if(!isSc(t)){const b=brushEl();if(b)b.classList.add('hidden');}if(t==='block')setTimeout(()=>setTool('select'),0);if(!isSc(t))scHidePreview();updOrbit();renderSmart();}
 /* ---------- selection visuals for new things ---------- */
 function xRefreshSel(){if(!P)return;const ids=selIds();
   if(ids.length>1)ids.forEach(id=>{if(id===sel.id)return;const v=views.get(id),o=byId(id);if(!v||!o)return;if(v.mesh){matEach(v.mesh,m=>emHi(m,0x140a33));const l=fatLines(isMC()?v.edgePos:v.featPos,lineMat(0xa78bfa,1.6));v.group.add(l);overlays.push(l);}else if(v.line){const s=geoSrc(o);const l=fatLines(segPositions(s.pts,s.closed,0.025),lineMat(0xa78bfa,4));v.group.add(l);overlays.push(l);}});
@@ -3411,10 +3468,10 @@ function xRefreshSel(){if(!P)return;const ids=selIds();
 /* ---------- each frame ---------- */
 function xFrame(){if(lightHelpers.visible&&lightHelpers.children.length){const q=camA().quaternion;lightHelpers.children.forEach(hg=>hg.children.forEach(c=>{if(c.userData.bill)c.quaternion.copy(q);}));}if(P)updateDims();updateLabels();}
 /* ---------- project open / close ---------- */
-function xOpen(){selLight=null;ext=null;ins=null;curveDraft=null;loopHover=null;lastLoop=null;meas={pts:[],list:[]};measLab=[];dimLab=[];dimKey='';smartDis='';clearArr();clearLoopFx();drawCurveDraft();drawMeas();
+function xOpen(){mpOpenProject();selLight=null;ext=null;ins=null;curveDraft=null;loopHover=null;lastLoop=null;meas={pts:[],list:[]};measLab=[];dimLab=[];dimKey='';smartDis='';clearArr();clearLoopFx();drawCurveDraft();drawMeas();
   applyEnv();rebuildLights();rebuildRefs();scene.environment=null;const m=shadeOf();scene.environment=(m==='material'||m==='render')?getEnvTex():null;renderer.toneMapping=m==='render'?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;gridMinor.visible=gridMajor.visible=m!=='render';
   histL=['Opened project'];lastObjStr=objStrMap();updTopX();$('#moreFly').classList.add('hidden');$('#intro').classList.add('hidden');}
-function xClose(){selLight=null;if(ext)finishExtrude(false);if(ins)finishInset(false);curveDraft=null;drawCurveDraft();clearArr();clearLoopFx();meas={pts:[],list:[]};drawMeas();dimGroup.clear();dimLab=[];refreshLabels();lightRoot.clear();lightHelpers.clear();refRoot.clear();blockGhost.visible=false;snapDot.visible=false;propRing.visible=false;
+function xClose(){mpCloseProject();selLight=null;if(ext)finishExtrude(false);if(ins)finishInset(false);curveDraft=null;drawCurveDraft();clearArr();clearLoopFx();meas={pts:[],list:[]};drawMeas();dimGroup.clear();dimLab=[];refreshLabels();lightRoot.clear();lightHelpers.clear();refRoot.clear();blockGhost.visible=false;snapDot.visible=false;propRing.visible=false;
   $('#smart').classList.add('hidden');$('#moreFly').classList.add('hidden');$('#intro').classList.add('hidden');closePop();scene.environment=null;renderer.toneMapping=THREE.NoToneMapping;}
 $('#histBtn').onclick=e=>showHistory(e.currentTarget);$('#snapBtn').onclick=e=>showSnapPop(e.currentTarget);$('#pivotBtn').onclick=e=>showPivotPop(e.currentTarget);$('#shadeBtn').onclick=e=>showShadePop(e.currentTarget);$('#searchBtn').onclick=showSearch;
 
@@ -3685,6 +3742,879 @@ async function doExport(fmt,blocks){if(!P)return;const items=exportItems(false);
   try{if(fmt==='glb'){const glb=await toGLB(items);await saveFile(base+'_roblox.zip',new Blob(zipBytes([{name:base+'.glb',data:new Uint8Array(glb)},{name:'README.txt',data:robloxReadme(base+'.glb')}]),{type:'application/zip'}));}
     else{const {obj,mtl}=toOBJ(items);await saveFile(base+'_obj.zip',new Blob(zipBytes([{name:base+'.obj',data:obj},{name:'model.mtl',data:mtl},{name:'README.txt',data:robloxReadme(base+'.obj')}]),{type:'application/zip'}));}
     closeModal();emit('exported');}catch(e){console.error(e);toast('Couldn’t make that file — try the other format');}}
+
+/* ================= v1.7 — Modpacks: geometry generators =================
+   Pure functions: settings in, {verts, faces, fcol} out. Every part is a closed, outward-facing
+   low-poly solid, so generated models export cleanly and work with every existing edit tool. */
+const MPG=(()=>{
+const TAU=Math.PI*2,DEG=Math.PI/180,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]),nrm=a=>{const l=len(a);return l>1e-12?[a[0]/l,a[1]/l,a[2]/l]:[0,1,0];};
+const dist=(a,b)=>len(sub(a,b));
+const rotAx=(v,k,a)=>{const c=Math.cos(a),s=Math.sin(a);return add(add(mul(v,c),mul(cross(k,v),s)),mul(k,dot(k,v)*(1-c)));};
+const perp=v=>{const a=Math.abs(v[1])<0.9?[0,1,0]:[1,0,0];return nrm(cross(v,a));};
+const rng=seed=>{let a=((seed|0)*2654435761)^0x5bd1e995;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
+const hsh=(i,j,k,s)=>{let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,1274126177)+Math.imul(s|0,144665);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295*2-1;};
+function vnoise(x,y,z,s){const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),fx=x-i,fy=y-j,fz=z-k,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
+  const L=(a,b,t)=>a+(b-a)*t;return L(L(L(hsh(i,j,k,s),hsh(i+1,j,k,s),u),L(hsh(i,j+1,k,s),hsh(i+1,j+1,k,s),u),v),L(L(hsh(i,j,k+1,s),hsh(i+1,j,k+1,s),u),L(hsh(i,j+1,k+1,s),hsh(i+1,j+1,k+1,s),u),v),w);}
+function fbm(x,y,z,s,oct){let a=1,f=1,t=0,n=0;for(let o=0;o<(oct||3);o++){t+=vnoise(x*f,y*f,z*f,s+o*31)*a;n+=a;a*=0.5;f*=2.03;}return t/n;}
+/* hex colour helpers */
+const hx=h=>{const n=parseInt(String(h||'#888888').replace('#',''),16)||0;return [(n>>16)&255,(n>>8)&255,n&255];};
+const toHex=c=>'#'+c.map(v=>Math.round(cl(v,0,255)).toString(16).padStart(2,'0')).join('');
+const shade=(h,k)=>{const c=hx(h);return toHex(k>=0?c.map(v=>v+(255-v)*k):c.map(v=>v*(1+k)));};
+const mixC=(a,b,t)=>{const A=hx(a),B=hx(b);return toHex(A.map((v,i)=>v+(B[i]-v)*t));};
+
+/* ---------- solids ---------- */
+function signedVol(m){let v=0;m.faces.forEach(f=>{for(let i=1;i<f.length-1;i++){const a=m.verts[f[0]],b=m.verts[f[i]],c=m.verts[f[i+1]];v+=dot(a,cross(b,c));}});return v/6;}
+/* make every face agree with its neighbours, then turn each connected piece outward */
+function orient(m){const F=m.faces,nF=F.length;if(!nF)return m;const E=new Map();
+  F.forEach((f,fi)=>{for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],k=a<b?a+'_'+b:b+'_'+a;let L=E.get(k);if(!L)E.set(k,L=[]);L.push(fi);}});
+  const flip=new Uint8Array(nF),seen=new Uint8Array(nF),comps=[];const has=(f,a,b)=>{for(let i=0;i<f.length;i++)if(f[i]===a&&f[(i+1)%f.length]===b)return true;return false;};
+  for(let s=0;s<nF;s++){if(seen[s])continue;const comp=[s];seen[s]=1;for(let q=0;q<comp.length;q++){const fi=comp[q],f=F[fi];for(let i=0;i<f.length;i++){let a=f[i],b=f[(i+1)%f.length];if(flip[fi])[a,b]=[b,a];const L=E.get(a<b?a+'_'+b:b+'_'+a);if(!L||L.length!==2)continue;const g=L[0]===fi?L[1]:L[0];if(seen[g])continue;seen[g]=1;flip[g]=has(F[g],a,b)?1:0;comp.push(g);}}comps.push(comp);}
+  comps.forEach(comp=>{const ref=[0,0,0];let n=0;comp.forEach(fi=>F[fi].forEach(i=>{ref[0]+=m.verts[i][0];ref[1]+=m.verts[i][1];ref[2]+=m.verts[i][2];n++;}));ref[0]/=n;ref[1]/=n;ref[2]/=n;let v=0;
+    comp.forEach(fi=>{let f=F[fi];if(flip[fi])f=f.slice().reverse();for(let i=1;i<f.length-1;i++){v+=dot(sub(m.verts[f[0]],ref),cross(sub(m.verts[f[i]],ref),sub(m.verts[f[i+1]],ref)));}});
+    comp.forEach(fi=>{if(flip[fi]^(v<0?1:0))F[fi]=F[fi].slice().reverse();});});
+  return m;}
+class MB{constructor(){this.v=[];this.f=[];this.c=[];this.any=false;}
+  part(m,col,xf){if(!m||!m.faces.length)return this;orient(m);const o=this.v.length,f0=this.f.length;m.verts.forEach(p=>this.v.push(xf?xf(p):p.slice()));
+    m.faces.forEach((f,i)=>{this.f.push(f.map(k=>k+o));const c=(m.fcol&&m.fcol[i])||col||null;this.c.push(c);if(c)this.any=true;});
+    if(xf){/* a mirroring transform turns a part inside out: re-orient just this part */const ref=centroidOf(this.v.slice(o));let vv=0;
+      for(let fi=f0;fi<this.f.length;fi++){const f=this.f[fi];for(let i=1;i<f.length-1;i++){const a=sub(this.v[f[0]],ref),b=sub(this.v[f[i]],ref),c=sub(this.v[f[i+1]],ref);vv+=dot(a,cross(b,c));}}
+      if(vv<0)for(let fi=f0;fi<this.f.length;fi++)this.f[fi]=this.f[fi].slice().reverse();}
+    return this;}
+  out(){const m={verts:this.v,faces:this.f,fcol:this.any?this.c:null};return m;}}
+function centroidOf(V){const c=[0,0,0];V.forEach(p=>{c[0]+=p[0];c[1]+=p[1];c[2]+=p[2];});return mul(c,1/(V.length||1));}
+/* frame transform: p -> O + X*px + Y*py + Z*pz */
+const frameXf=(O,X,Y,Z,s)=>p=>{const k=s||1;return [O[0]+(X[0]*p[0]+Y[0]*p[1]+Z[0]*p[2])*k,O[1]+(X[1]*p[0]+Y[1]*p[1]+Z[1]*p[2])*k,O[2]+(X[2]*p[0]+Y[2]*p[1]+Z[2]*p[2])*k];};
+const moveXf=(d,s)=>p=>[p[0]*(s?s[0]:1)+d[0],p[1]*(s?s[1]:1)+d[1],p[2]*(s?s[2]:1)+d[2]];
+const rotYXf=(a,d)=>p=>{const c=Math.cos(a),s=Math.sin(a);return [p[0]*c+p[2]*s+(d?d[0]:0),p[1]+(d?d[1]:0),-p[0]*s+p[2]*c+(d?d[2]:0)];};
+function box(w,h,d,c){c=c||[0,0,0];const x=w/2,y=h/2,z=d/2;return {verts:[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]].map(p=>add(p,c)),faces:[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,4,7,3]]};}
+/* polygon (x,z) extruded from y0 to y1 */
+function prism(poly,y0,y1){const n=poly.length,verts=[];poly.forEach(p=>verts.push([p[0],y0,p[1]]));poly.forEach(p=>verts.push([p[0],y1,p[1]]));const faces=[[...Array(n).keys()].reverse(),[...Array(n).keys()].map(i=>i+n)];
+  let a=0;for(let i=0;i<n;i++){const q=poly[i],r=poly[(i+1)%n];a+=q[0]*r[1]-r[0]*q[1];}if(a>0)faces.forEach((f,i)=>{faces[i]=f.reverse();});
+  for(let i=0;i<n;i++){const j=(i+1)%n;faces.push(a>0?[i,i+n,j+n,j]:[i,j,j+n,i+n]);}return {verts,faces};}
+/* profile (u,v) in a plane, extruded along an axis: map(u,v,w) -> [x,y,z] */
+function extrudeProfile(prof,w0,w1,map){const n=prof.length,verts=[];prof.forEach(p=>verts.push(map(p[0],p[1],w0)));prof.forEach(p=>verts.push(map(p[0],p[1],w1)));
+  const faces=[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n).reverse()];for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,j+n,i+n]);}return fixFaces({verts,faces});}
+/* make a closed solid's faces consistent: flip each face so it points away from the solid's centre (convex-ish parts only) */
+function fixFaces(m){const c=centroidOf(m.verts);m.faces=m.faces.map(f=>{const n=newell(m.verts,f),fc=centroidOf(f.map(i=>m.verts[i]));return dot(n,sub(fc,c))<0?f.slice().reverse():f;});return m;}
+function newell(V,f){let x=0,y=0,z=0;for(let i=0;i<f.length;i++){const a=V[f[i]],b=V[f[(i+1)%f.length]];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}return nrm([x,y,z]);}
+function cyl(r,h,n,y0){y0=y0==null?-h/2:y0;const poly=Array.from({length:n},(_,i)=>{const a=TAU*i/n;return [Math.cos(a)*r,Math.sin(a)*r];});return prism(poly,y0,y0+h);}
+/* lathe: profile [[r,y],...] from bottom to top; r=0 points become poles */
+function lathe(prof,n,rot){const verts=[],R=[];rot=rot||0;prof.forEach(([r,y])=>{if(Math.abs(r)<1e-6){verts.push([0,y,0]);R.push(null);R[R.length-1]=verts.length-1;}else{const ring=[];for(let i=0;i<n;i++){const a=rot+TAU*i/n;verts.push([Math.cos(a)*r,y,Math.sin(a)*r]);ring.push(verts.length-1);}R.push(ring);}});
+  const faces=[];for(let j=0;j<prof.length-1;j++){const A=R[j],B=R[j+1];if(typeof A==='number'&&typeof B==='number')continue;for(let i=0;i<n;i++){const i2=(i+1)%n;if(typeof A==='number')faces.push([A,B[i2],B[i]]);else if(typeof B==='number')faces.push([A[i],A[i2],B]);else faces.push([A[i],A[i2],B[i2],B[i]]);}}
+  if(Array.isArray(R[0]))faces.push(R[0].slice().reverse());if(Array.isArray(R[R.length-1]))faces.push(R[R.length-1].slice());return orient({verts,faces});}
+/* icosphere */
+function ico(sub){const t=(1+Math.sqrt(5))/2;let V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(nrm);
+  let F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+  for(let s=0;s<(sub|0);s++){const cache=new Map(),mid=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;let i=cache.get(k);if(i==null){V.push(nrm(mul(add(V[a],V[b]),0.5)));i=V.length-1;cache.set(k,i);}return i;};const NF=[];F.forEach(([a,b,c])=>{const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);NF.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca]);});F=NF;}
+  return orient({verts:V.map(p=>p.slice()),faces:F});}
+function uvSphere(u,v){const verts=[[0,1,0]];for(let j=1;j<v;j++){const th=Math.PI*j/v;for(let i=0;i<u;i++){const ph=TAU*i/u;verts.push([Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)]);}}verts.push([0,-1,0]);const faces=[],bot=verts.length-1;
+  for(let i=0;i<u;i++)faces.push([0,1+(i+1)%u,1+i]);for(let j=0;j<v-2;j++)for(let i=0;i<u;i++){const a=1+j*u+i,b=1+j*u+(i+1)%u,c=1+(j+1)*u+(i+1)%u,d=1+(j+1)*u+i;faces.push([a,b,c,d]);}for(let i=0;i<u;i++)faces.push([bot,1+(v-2)*u+i,1+(v-2)*u+(i+1)%u]);return orient({verts,faces});}
+/* ---------- paths ---------- */
+function plen(P){let L=0;for(let i=1;i<P.length;i++)L+=dist(P[i],P[i-1]);return L;}
+function catmull(P,seg,closed){if(P.length<3||seg<=1)return P.map(p=>p.slice());const n=P.length,out=[],g=i=>closed?P[(i+n)%n]:P[cl(i,0,n-1)];const spans=closed?n:n-1;
+  for(let i=0;i<spans;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);for(let s=0;s<seg;s++){const t=s/seg,t2=t*t,t3=t2*t;out.push([0,1,2].map(k=>0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)));}}
+  if(!closed)out.push(P[n-1].slice());return out;}
+function resample(P,n){const L=plen(P);if(L<1e-9||n<2)return [P[0].slice(),P[P.length-1].slice()];const out=[P[0].slice()];let seg=1,acc=0;for(let k=1;k<n-1;k++){const target=L*k/(n-1);while(seg<P.length-1&&acc+dist(P[seg-1],P[seg])<target){acc+=dist(P[seg-1],P[seg]);seg++;}const a=P[seg-1],b=P[seg],d=dist(a,b)||1e-9,t=cl((target-acc)/d,0,1);out.push([0,1,2].map(i=>a[i]+(b[i]-a[i])*t));}out.push(P[P.length-1].slice());return out;}
+function along(P,u){const L=plen(P),target=cl(u,0,1)*L;let acc=0;for(let i=1;i<P.length;i++){const d=dist(P[i-1],P[i]);if(acc+d>=target||i===P.length-1){const t=d?cl((target-acc)/d,0,1):0;return {p:[0,1,2].map(k=>P[i-1][k]+(P[i][k]-P[i-1][k])*t),t:nrm(sub(P[i],P[i-1]))};}acc+=d;}return {p:P[0].slice(),t:[0,1,0]};}
+/* round off corners of a polyline with small arcs (pipes, walls, roads) */
+function fillet(P,r,k,closed){if(P.length<3||r<=1e-4||k<1)return P.map(p=>p.slice());const n=P.length,out=[];
+  for(let i=0;i<n;i++){const ends=!closed&&(i===0||i===n-1);if(ends){out.push(P[i].slice());continue;}const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],u=nrm(sub(a,b)),v=nrm(sub(c,b)),cs=cl(dot(u,v),-1,1),ang=Math.acos(cs);
+    if(ang>Math.PI-0.02||ang<0.02){out.push(b.slice());continue;}const tl=Math.min(r/Math.tan(ang/2),dist(a,b)*0.48,dist(c,b)*0.48),p0=add(b,mul(u,tl)),p1=add(b,mul(v,tl)),bis=nrm(add(u,v)),rr=tl*Math.tan(ang/2),cen=add(b,mul(bis,rr/Math.sin(ang/2)));
+    for(let s=0;s<=k;s++){const t=s/k;let q=add(mul(p0,1-t),mul(p1,t));q=add(cen,mul(nrm(sub(q,cen)),rr));out.push(q);}}
+  return out;}
+/* ---------- tubes along paths (parallel-transported rings) ---------- */
+function tube(P,R,K,o){o=o||{};const n=P.length;if(n<2)return null;const T=P.map((p,i)=>nrm(sub(P[Math.min(n-1,i+1)],P[Math.max(0,i-1)])));const closed=!!o.closed;
+  let N=o.up?nrm(sub(o.up,mul(T[0],dot(o.up,T[0])))):perp(T[0]);if(len(N)<0.5)N=perp(T[0]);const verts=[],rings=[];
+  for(let i=0;i<n;i++){if(i>0){N=sub(N,mul(T[i],dot(N,T[i])));if(len(N)<1e-6)N=perp(T[i]);N=nrm(N);}const B=cross(T[i],N),r=R[i];
+    if(r<1e-5){verts.push(P[i].slice());rings.push(verts.length-1);continue;}const ring=[],sx=o.sx||1;for(let k=0;k<K;k++){const a=(o.rot||0)+TAU*k/K;verts.push(add(P[i],add(mul(N,Math.cos(a)*r*sx),mul(B,Math.sin(a)*r))));ring.push(verts.length-1);}rings.push(ring);}
+  const faces=[],segs=closed?n:n-1;for(let i=0;i<segs;i++){const A=rings[i],B=rings[(i+1)%n];if(typeof A==='number'&&typeof B==='number')continue;for(let k=0;k<K;k++){const k2=(k+1)%K;if(typeof A==='number')faces.push([A,B[k],B[k2]]);else if(typeof B==='number')faces.push([A[k],B,A[k2]]);else faces.push([A[k],B[k],B[k2],A[k2]]);}}
+  if(!closed){if(Array.isArray(rings[0]))faces.push(rings[0].slice());const L=rings[n-1];if(Array.isArray(L))faces.push(L.slice().reverse());}
+  return orient({verts,faces});}
+
+/* ================= NATURE ================= */
+/* branch skeleton: mains = [{pts, ra}] in local space; returns limbs [{pts, r0, r1, lvl}] */
+function radAt(l,u,tp){return l.r1+(l.r0-l.r1)*Math.pow(cl(1-u,0,1),tp);}
+function skeleton(p,mains){const r=rng(p.seed|0),limbs=[],tp=Math.max(0.15,+p.taper||1);
+  const grow=(limb,lvl)=>{if(lvl>=(p.levels|0)||limbs.length>=(p.maxLimbs||500))return;const L=plen(limb.pts),cnt=Math.max(0,Math.round((+p.count||0)*(lvl?0.75:1)));if(!cnt||L<0.05)return;const spread=cl(+p.spread||0.5,0.05,1);
+    for(let i=0;i<cnt;i++){let u=1-spread*0.95+spread*0.9*((i+0.5)/cnt)+(r()-0.5)*(+p.rand||0)*spread/cnt;u=cl(u,0.04,0.97);const a=along(limb.pts,u),pr=radAt(limb,u,tp);
+      const az=i*2.39996+lvl*1.3+(r()-0.5)*(+p.rand||0)*2.2,side=rotAx(perp(a.t),a.t,az),ang=(+p.angle||40)*DEG*(1+(r()-0.5)*(+p.rand||0)*0.7);
+      let d=nrm(add(mul(a.t,Math.cos(ang)),mul(side,Math.sin(ang))));const cl0=L*(+p.len||0.6)*(1-(+p.lenFall||0)*u)*(1+(r()-0.5)*(+p.rand||0)*0.7);if(cl0<0.06)continue;
+      const segs=3,pts=[sub(a.p,mul(d,pr*0.5))];let cur=a.p;for(let s=1;s<=segs;s++){d=nrm(add(d,add(mul([0,1,0],(+p.curve||0)*0.55/segs),mul([r()-0.5,r()-0.5,r()-0.5],(+p.rand||0)*0.35))));cur=add(cur,mul(d,cl0/segs));pts.push(cur);}
+      const r1=Math.max(0.006,limb.r1*0.72),child={pts,r0:Math.max(r1*1.05,Math.min(pr*0.78,limb.r0*0.7)),r1,lvl:lvl+1,u};limbs.push(child);grow(child,lvl+1);}};
+  mains.forEach(m=>{if(!m.pts||m.pts.length<2)return;const sm=m.pts.length>2?catmull(m.pts,5):m.pts.map(q=>q.slice());const L=plen(sm),r0=(+p.t0||0.3)*(m.ra||1);
+    const limb={pts:resample(sm,Math.max(2,Math.min(16,Math.round(L/Math.max(0.3,r0*2))+1))),r0,r1:Math.min(r0,Math.max(0.006,+p.t1||0.04)),lvl:0,main:true};limbs.push(limb);grow(limb,0);});
+  return limbs;}
+function limbMesh(b,l,p,col){const L=plen(l.pts),tp=Math.max(0.15,+p.taper||1),K=Math.max(3,(p.sides|0||6)-l.lvl);
+  const n=cl(Math.round(L/Math.max(0.18,(l.r0+l.r1)*1.6))+1,2,l.lvl?6:14),P=resample(l.pts,n),R=P.map((_,i)=>radAt(l,i/(n-1),tp));
+  const tip=l.r1<0.025;if(tip){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,Math.max(l.r1*2,0.04))));R.push(0);}
+  b.part(tube(P,R,K,{rot:l.lvl*0.6}),col);}
+function branch(p,src){const mains=[{pts:src.pts,ra:1}].concat((src.extra||[]).map(e=>({pts:e.pts,ra:e.ra||0.6})));const limbs=skeleton(p,mains),b=new MB();limbs.forEach(l=>limbMesh(b,l,p,null));
+  if(p.leaves&&p.leaves!=='none')leafOnLimbs(b,limbs,p);return b.out();}
+/* leaves: 2D outline -> folded thin solid. Base at origin, length along +x, width along z, up +y */
+function leafOutline(shape,L,W){const pts=[];const N=shape==='round'?6:shape==='needle'?2:shape==='maple'?0:4;
+  if(shape==='maple'){const lob=[[0,0],[0.25,0.18],[0.35,0.5],[0.55,0.3],[0.8,0.42],[0.75,0.18],[1,0]];lob.forEach(([x,z])=>pts.push([x*L,z*W]));for(let i=lob.length-2;i>0;i--)pts.push([lob[i][0]*L,-lob[i][1]*W]);return pts;}
+  pts.push([0,0]);const prof=x=>shape==='round'?Math.sin(Math.PI*x):shape==='heart'?Math.sin(Math.PI*Math.pow(x,0.7))*(1-0.25*x):shape==='needle'?0.25:Math.sin(Math.PI*Math.pow(x,0.75));
+  const xs=[];for(let i=1;i<=N+1;i++)xs.push(i/(N+2));xs.forEach(x=>pts.push([x*L,prof(x)*W/2]));pts.push([L,0]);for(let i=xs.length-1;i>=0;i--)pts.push([xs[i]*L,-prof(xs[i])*W/2]);return pts;}
+function leafMesh(shape,L,W,fold,th){const o=leafOutline(shape,L,W),t=Math.max(0.004,th||0.015),n=o.length,verts=[],faces=[];
+  const up=(x,z)=>fold*Math.abs(z)/(W/2||1)*W*0.35;/* folded halves rise from the midrib */
+  o.forEach(([x,z])=>verts.push([x,up(x,z)+t/2,z]));o.forEach(([x,z])=>verts.push([x,up(x,z)-t/2,z]));
+  /* fan triangulation from midrib-ish: use outline polygon faces split along the midrib line */
+  const top=[...Array(n).keys()],bot=top.map(i=>i+n).reverse();if(fold>0.01&&n>4){const half=Math.floor(n/2);const A=top.slice(0,half+1),B=top.slice(half).concat([0]);faces.push(A,B,A.map(i=>i+n).reverse(),B.map(i=>i+n).reverse());}else faces.push(top,bot);
+  for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,i+n,j+n,j]);}return orient({verts,faces});}
+function leafOnLimbs(b,limbs,p){const r=rng((p.seed|0)+77),maxL=Math.max(...limbs.map(l=>l.lvl)),style=p.leaves,size=+p.leafSize||0.6,col=p.leafCol||'#5aa35a',cols=[col,shade(col,0.18),shade(col,-0.18)];
+  limbs.forEach(l=>{if(l.lvl<maxL&&!(maxL===0))return;const n=style==='clusters'?Math.max(1,Math.round(+p.leafDensity||1)):Math.max(2,Math.round((+p.leafDensity||1)*4));
+    for(let i=0;i<n;i++){const u=style==='clusters'?(n===1?1:0.55+0.45*i/(n-1)):0.35+0.65*(i+r()*0.5)/n,a=along(l.pts,u);
+      if(style==='clusters'){const s=size*(0.75+r()*0.5),m=ico(0);const sq=[1+(r()-0.5)*0.3,0.75+r()*0.2,1+(r()-0.5)*0.3];b.part(m,cols[(r()*3)|0],q=>add(a.p,[q[0]*s*sq[0],q[1]*s*sq[1]+s*0.15,q[2]*s*sq[2]]));}
+      else{const d=nrm(add(rotAx(perp(a.t),a.t,r()*TAU),mul([0,-1,0],0.3))),X=d,Z0=nrm(cross([0,1,0],X)),Z=len(Z0)<0.1?[0,0,1]:Z0,Y=nrm(cross(Z,X)),s=size*(0.8+r()*0.4);
+        b.part(leafMesh(p.leafShape||'oval',s,s*0.5,0.4,0.02),cols[(r()*3)|0],frameXf(a.p,X,Y,Z));}}});}
+function treeSetup(p,src){const r=rng(p.seed|0),H=Math.max(0.5,+p.height||6),shapeK=p.shape||'round';
+  const S={round:{angle:50,spread:0.55,len:0.55,lenFall:0.35,curve:0.3},tall:{angle:28,spread:0.5,len:0.42,lenFall:0.5,curve:0.4},wide:{angle:68,spread:0.5,len:0.8,lenFall:0.3,curve:0.12},
+    bush:{angle:52,spread:0.95,len:1.5,lenFall:0.35,curve:0.6},weeping:{angle:55,spread:0.5,len:0.6,lenFall:0.15,curve:-0.55},palm:{angle:80,spread:0.08,len:0.42,lenFall:0,curve:-0.7}}[shapeK]||{};
+  const th=shapeK==='bush'?H*0.22:H,lean=(r()-0.5)*(+p.rand||0)*H*0.12;const trunk=[[0,0,0],[lean*0.2,th*0.35,(r()-0.5)*(+p.rand||0)*0.3],[lean*0.6,th*0.7,(r()-0.5)*(+p.rand||0)*0.4],[lean,th,(r()-0.5)*(+p.rand||0)*0.3]];
+  const q=Object.assign({},p,S,{t0:+p.trunk||0.35,t1:Math.max(0.02,(+p.trunk||0.35)*0.12),count:shapeK==='palm'?Math.max(5,p.branches|0):p.branches,spread:S.spread*(shapeK==='palm'?1:(0.6+0.8*(+p.dist||0.5))),levels:shapeK==='palm'?1:p.levels,taper:+p.taper||1,leaves:p.leafStyle==='none'?'none':p.leafStyle||'clusters',leafSize:shapeK==='palm'?(+p.leafSize||0.9)*0.9:shapeK==='bush'?(+p.leafSize||0.9)*1.35:p.leafSize,leafDensity:shapeK==='bush'?Math.max(2,+p.leafDensity||1):p.leafDensity});
+  const mains=[{pts:trunk,ra:1}].concat(((src&&src.extra)||[]).map(e=>({pts:e.pts,ra:e.ra||0.6})));const limbs=skeleton(q,mains);limbs.forEach(l=>{if(l.lvl)l.pts.forEach(pt=>{if(pt[1]<0.15)pt[1]=0.15;});});return {q,r,shapeK,limbs};}
+function treeLimbs(p,src){if(p.shape==='pine'){const H=Math.max(0.5,+p.height||6);return [{pts:[[0,0,0],[0,H,0]],r0:+p.trunk||0.3,r1:0.02,lvl:0}];}return treeSetup(p,src).limbs;}
+function tree(p,src){if((p.shape||'round')==='pine')return pine(p);const {q,r,shapeK,limbs}=treeSetup(p,src),b=new MB();limbs.forEach(l=>limbMesh(b,l,q,null));if(q.leaves!=='none'){if(shapeK==='palm')palmFronds(b,limbs,q,r);else leafOnLimbs(b,limbs,q);}return b.out();}
+function palmFronds(b,limbs,p,r){const col=p.leafCol||'#5aa35a';limbs.filter(l=>l.lvl===1).forEach(l=>{const P=resample(l.pts,5),n=P.length;for(let i=0;i<n-1;i++){const d=nrm(sub(P[i+1],P[i])),Z=nrm(cross([0,1,0],d)),Y=nrm(cross(d,Z)),w=(+p.leafSize||0.8)*(1-i/(n-1))*0.9+0.08;
+  b.part(leafMesh('oval',dist(P[i],P[i+1])*1.1,w,0.6,0.02),i%2?col:shade(col,0.15),frameXf(P[i],d,Y,Z));}});}
+function pine(p){const r=rng(p.seed|0),H=Math.max(0.5,+p.height||6),K=Math.max(3,p.sides|0||6),b=new MB(),col=p.leafCol||'#3f7f4f';const tr=+p.trunk||0.3;
+  b.part(lathe([[0,0],[tr,0],[tr*0.6,H*0.85],[0,H*0.86]],K));const tiers=cl(p.branches|0||4,2,9),base=H*(0.15+0.35*(1-(+p.dist||0.5)));
+  for(let i=0;i<tiers;i++){const t=i/tiers,y0=base+(H-base)*t*0.92,h=(H-base)/tiers*1.7,w=(+p.leafSize||1)*1.6*(1-t*0.75)*(1+(r()-0.5)*(+p.rand||0)*0.3);
+    b.part(lathe([[0,y0],[w,y0],[w*0.15,y0+h*0.75],[0,y0+h]],K+1,r()*TAU),i%2?col:shade(col,0.12));}return b.out();}
+function leaves(p,ctx){const r=rng(p.seed|0),b=new MB(),n=Math.max(1,p.count|0),s=+p.size||0.6,col=null;const shape=p.shape||'oval';
+  const one=(O,dir,roll)=>{const X=nrm(dir),Z0=nrm(cross([0,1,0],X)),Z=len(Z0)<0.1?[0,0,1]:Z0,Y0=nrm(cross(Z,X)),Y=rotAx(Y0,X,roll||0),Z2=nrm(cross(X,Y));const k=s*(1-(+p.sizeVar||0.25)*r());b.part(leafMesh(shape,k,k*(shape==='needle'?0.12:shape==='round'?0.8:0.5),+p.fold||0.3,0.015),col,frameXf(O,X,Y,Z2));};
+  if(ctx&&ctx.limbs){const maxL=Math.max(...ctx.limbs.map(l=>l.lvl));ctx.limbs.forEach(l=>{if(l.lvl<maxL&&maxL>0)return;for(let i=0;i<n;i++){const u=0.4+0.6*(i+r()*0.6)/n,a=along(l.pts,u),d=rotAx(perp(a.t),a.t,r()*TAU);one(a.p,add(mul(d,0.9),mul([0,-1,0],(+p.droop||0.3)*0.8)),(r()-0.5)*(+p.rotVar||0.5)*2);}});return b.out();}
+  const arr=p.arrange||'cluster',spread=+p.spread||1;
+  for(let i=0;i<n;i++){let O=[0,0,0],dir;const yaw=(+p.rot||0)*DEG;
+    if(n===1||arr==='single'){dir=[Math.cos(yaw),-(+p.droop||0),Math.sin(yaw)];}
+    else if(arr==='cluster'){const a=yaw+TAU*i/n+(r()-0.5)*(+p.rotVar||0.3);dir=[Math.cos(a),0.3-(+p.droop||0.3),Math.sin(a)];O=[0,s*0.05*i/n,0];}
+    else if(arr==='along'){const t=i/(n-1||1);O=[0,0,t*spread*s*3];const side=i%2?1:-1;dir=[side*Math.cos(yaw*0+0.2),0.25-(+p.droop||0.3),0.6];}
+    else{const a=r()*TAU,e=(r()-0.3)*1.2;O=[Math.cos(a)*spread*s*r(),Math.abs(e)*spread*s*0.6,Math.sin(a)*spread*s*r()];dir=[Math.cos(a),e-(+p.droop||0.3),Math.sin(a)];}
+    one(add(O,[0,0.02,0]),dir,(r()-0.5)*(+p.rotVar||0.3)*1.5);}
+  if(p.stem&&arr==='along'){b.part(tube([[0,0,-s*0.4],[0,0,spread*s*3+s*0.2]],[0.025*s*2,0.012*s*2],4),'#6b8f3a');}
+  return b.out();}
+function grass(p){const r=rng(p.seed|0),b=new MB(),W=+p.width||3,D=+p.depth||3,round=p.patch==='circle',area=round?Math.PI*W*D/4:W*D,n=Math.min(3000,Math.max(1,Math.round(area*(+p.density||12)))),h=+p.height||0.5,bw=+p.blade||0.06,col=p.col||'#5fa444',tip=p.tipCol||shade(col,0.35);
+  if(p.ground){const g=round?prism(Array.from({length:12},(_,i)=>[Math.cos(TAU*i/12)*W/2,Math.sin(TAU*i/12)*D/2]),0,0.06):box(W,0.06,D,[0,0.03,0]);b.part(g,p.groundCol||'#6b4f33');}
+  const y0=p.ground?0.06:0;
+  for(let i=0;i<n;i++){let x,z;if(round){const a=r()*TAU,q=Math.sqrt(r());x=Math.cos(a)*q*W/2;z=Math.sin(a)*q*D/2;}else{x=(r()-0.5)*W;z=(r()-0.5)*D;}
+    const hh=h*(1-(+p.vary||0.4)*r()),yaw=r()*TAU,lean=(+p.lean||0.3)*hh*(0.4+r()*0.6),lx=Math.cos(yaw)*lean,lz=Math.sin(yaw)*lean,w=bw*(0.7+r()*0.6);
+    const base=[0,1,2].map(k=>{const a=yaw+TAU*k/3;return [x+Math.cos(a)*w,y0,z+Math.sin(a)*w];}),mid=base.map(q=>[x+(q[0]-x)*0.55+lx*0.35,y0+hh*0.5,z+(q[2]-z)*0.55+lz*0.35]),top=[x+lx,y0+hh,z+lz];
+    const verts=[...base,...mid,top],faces=[[0,2,1],[0,1,4,3],[1,2,5,4],[2,0,3,5],[3,4,6],[4,5,6],[5,3,6]];const m=orient({verts,faces});m.fcol=faces.map((f,k)=>k===0?col:k<4?col:tip);b.part(m);}
+  return b.out();}
+function rock(p){const r=rng(p.seed|0),m=ico(cl(p.detail|0,0,2)),s=+p.size||1,irr=+p.irr||0.35,flat=cl(+p.flat||0.3,0,0.9),st=[+p.sx||1,+p.sy||0.7,+p.sz||1];
+  m.verts=m.verts.map(q=>{const k=1+fbm(q[0]*1.7+3,q[1]*1.7,q[2]*1.7,p.seed|0,2)*irr*1.6+(r()-0.5)*irr*0.35;return [q[0]*k*st[0]*s,Math.max(-1+flat*2*0.5,q[1]*k)*st[1]*s,q[2]*k*st[2]*s];});
+  let my=Infinity;m.verts.forEach(q=>my=Math.min(my,q[1]));m.verts.forEach(q=>q[1]-=my);return orient(m);}
+function scatterItems(p,samples){const r=rng((p.seed|0)+5),b=new MB(),kind=p.item||'grass',col=p.col||'#5fa444',s=+p.scale||1,sv=+p.scaleVar||0.4,flowerCols=['#f2d16b','#e8718d','#ffffff','#a38cf0','#f2a65a'];
+  samples.forEach(sm=>{const k=s*(1-sv*r()),yaw=r()*TAU*(p.rotVar==null?1:+p.rotVar),N=p.align?sm.n:[0,1,0],X0=nrm(cross(N,[Math.cos(yaw),0,Math.sin(yaw)])),X=len(X0)<0.1?perp(N):X0,Z=nrm(cross(X,N));const xf=frameXf(sm.p,X,N,Z,k);
+    const it=kind==='mixed'?['grass','grass','flowers','leaves','pebbles'][(r()*5)|0]:kind;
+    if(it==='grass'){for(let j=0;j<3;j++){const a=TAU*j/3+r(),h=0.35+r()*0.25,lx=Math.cos(a)*0.12,lz=Math.sin(a)*0.12,bx=Math.cos(a)*0.05,bz=Math.sin(a)*0.05;b.part(orient({verts:[[bx-0.03,0,bz],[bx+0.03,0,bz+0.02],[bx,0,bz-0.03],[bx+lx,h,bz+lz]],faces:[[0,1,2],[0,1,3],[1,2,3],[2,0,3]]}),j?col:shade(col,0.2),xf);}}
+    else if(it==='flowers'){b.part(cyl(0.02,0.32,4,0),'#5f8f3a',xf);const fc=p.flowerCol&&p.flowerCol!=='mixed'?p.flowerCol:flowerCols[(r()*flowerCols.length)|0];const pet=lathe([[0,0.3],[0.11,0.33],[0.08,0.37],[0,0.36]],5,r());b.part(pet,fc,xf);b.part(box(0.06,0.04,0.06,[0,0.37,0]),'#f2c46b',xf);}
+    else if(it==='leaves'){b.part(leafMesh('oval',0.3,0.15,0.3,0.012),r()<0.5?col:shade(col,-0.15),q=>xf([q[0]-0.1,q[1]+0.01,q[2]]));}
+    else if(it==='pebbles'){const m=ico(0);const ss=0.08+r()*0.08;b.part(m,shade('#8a8580',(r()-0.5)*0.3),q=>xf([q[0]*ss,q[1]*ss*0.6+ss*0.4,q[2]*ss]));}
+    else if(it==='bushes'){const m=ico(0),ss=0.35;b.part(m,r()<0.5?col:shade(col,0.15),q=>xf([q[0]*ss,q[1]*ss*0.8+ss*0.6,q[2]*ss]));}});
+  return b.out();}
+
+/* ================= ARCHITECTURE ================= */
+function offsetLines(P,closed,t,align){/* left/right outlines of a centre line in XZ (miter joints) */const n=P.length,L=[],R=[],off=align==='left'?[0,t]:align==='right'?[-t,0]:[-t/2,t/2];
+  for(let i=0;i<n;i++){const ends=!closed&&(i===0||i===n-1);const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n];let d1=ends&&i===0?nrm([c[0]-b[0],0,c[2]-b[2]]):nrm([b[0]-a[0],0,b[2]-a[2]]),d2=ends&&i===n-1?d1:nrm([c[0]-b[0],0,c[2]-b[2]]);if(ends&&i===0)d2=d1;
+    const n1=[-d1[2],0,d1[0]],n2=[-d2[2],0,d2[0]];let m=nrm(add(n1,n2));const k=1/Math.max(0.25,dot(m,n1));L.push(add(b,mul(m,off[1]*k)));R.push(add(b,mul(m,off[0]*k)));}return {L,R};}
+function wall(p,src){const P=(src.pts||[]).map(q=>[q[0],0,q[2]]),closed=!!src.closed&&P.length>2,n=P.length;if(n<2)return box(1,+p.height||3,+p.thick||0.3,[0,(+p.height||3)/2,0]);
+  const H=+p.height||3,t=Math.max(0.02,+p.thick||0.3),{L,R}=offsetLines(P,closed,t,p.align),verts=[],faces=[],segs=closed?n:n-1;
+  L.forEach(q=>verts.push([q[0],0,q[2]]));R.forEach(q=>verts.push([q[0],0,q[2]]));L.forEach(q=>verts.push([q[0],H,q[2]]));R.forEach(q=>verts.push([q[0],H,q[2]]));
+  const lb=i=>i,rb=i=>n+i,lt=i=>2*n+i,rt=i=>3*n+i;
+  for(let i=0;i<segs;i++){const j=(i+1)%n;faces.push([lt(i),lt(j),rt(j),rt(i)],[lb(i),rb(i),rb(j),lb(j)],[lb(i),lb(j),lt(j),lt(i)],[rb(i),rt(i),rt(j),rb(j)]);}
+  if(!closed){faces.push([lb(0),lt(0),rt(0),rb(0)],[lb(n-1),rb(n-1),rt(n-1),lt(n-1)]);}
+  const m=orient({verts,faces});const b=new MB().part(m);
+  if(p.trim){const tt=Math.min(0.25,H*0.08),o2=offsetLines(P,closed,t+0.12,p.align);const v2=[],f2=[];o2.L.forEach(q=>v2.push([q[0],H,q[2]]));o2.R.forEach(q=>v2.push([q[0],H,q[2]]));o2.L.forEach(q=>v2.push([q[0],H+tt,q[2]]));o2.R.forEach(q=>v2.push([q[0],H+tt,q[2]]));
+    for(let i=0;i<segs;i++){const j=(i+1)%n;f2.push([lt(i),lt(j),rt(j),rt(i)],[lb(i),rb(i),rb(j),lb(j)],[lb(i),lb(j),lt(j),lt(i)],[rb(i),rt(i),rt(j),rb(j)]);}if(!closed)f2.push([lb(0),lt(0),rt(0),rb(0)],[lb(n-1),rb(n-1),rt(n-1),lt(n-1)]);b.part({verts:v2,faces:f2},p.trimCol||'#e9e4da');}
+  return b.out();}
+function roof(p){const W=Math.max(0.2,+p.w||6),D=Math.max(0.2,+p.d||6),o=Math.max(0,+p.over||0.3),H=Math.max(0.05,+p.pitch||2),t=Math.max(0.03,+p.thick||0.2),X=W/2+o,Z=D/2+o,type=p.type||'gable',b=new MB(),col=null;
+  if(type==='flat'){b.part(box(2*X,t,2*Z,[0,t/2,0]),col);if(p.parapet){const ph=0.4,pt=0.15;[[2*X,ph,pt,[0,t+ph/2,Z-pt/2]],[2*X,ph,pt,[0,t+ph/2,-Z+pt/2]],[pt,ph,2*Z-2*pt,[X-pt/2,t+ph/2,0]],[pt,ph,2*Z-2*pt,[-X+pt/2,t+ph/2,0]]].forEach(a=>b.part(box(...a)));}return b.out();}
+  if(type==='shed'){b.part(extrudeProfile([[-Z,0],[Z,H],[Z,H+t],[-Z,t]],-X,X,(u,v,w)=>[w,v,u]),col);if(p.fill)b.part(extrudeProfile([[-D/2,0],[D/2,0],[D/2,H*(D/2+Z)/(2*Z)],[-D/2,H*(Z-D/2)/(2*Z)]],-W/2,W/2,(u,v,w)=>[w,v,u]),p.fillCol||null);return b.out();}
+  if(type==='gable'){const s=t*Math.hypot(Z,H)/Z;b.part(extrudeProfile([[-Z,0],[0,H],[0,H+s],[-Z,s]],-X,X,(u,v,w)=>[w,v,u]),col);b.part(extrudeProfile([[0,H],[Z,0],[Z,s],[0,H+s]],-X,X,(u,v,w)=>[w,v,u]),col);
+    if(p.fill){const hh=H*(Z-0)/Z,ht=H*(1-(D/2)/Z);b.part(extrudeProfile([[-D/2,0],[D/2,0],[D/2,H*(Z-D/2)/Z],[0,H],[-D/2,H*(Z-D/2)/Z]],-W/2,W/2,(u,v,w)=>[w,v,u]),p.fillCol||null);}return b.out();}
+  if(type==='dome'){const n=Math.max(6,p.sides|0||10),R=Math.min(X,Z),prof=[[0,0]];const rings=Math.max(2,Math.round(n/3));for(let i=0;i<=rings;i++){const a=(Math.PI/2)*i/rings;prof.push([Math.cos(a)*R,t+Math.sin(a)*H]);}prof[prof.length-1]=[0,t+H];prof.splice(1,0,[R,0]);
+    b.part(lathe(prof,n,Math.PI/n),col,q=>[q[0]*X/R,q[1],q[2]*Z/R]);return b.out();}
+  /* hip / pyramid: solid with eave slab */
+  const ridge=type==='pyramid'?0:Math.max(0,X-Z);const ax=X>=Z;const r1=ax?[-ridge,H+t,0]:[0,H+t,-Math.max(0,Z-X)],r2=ax?[ridge,H+t,0]:[0,H+t,Math.max(0,Z-X)];
+  const verts=[[-X,t,-Z],[X,t,-Z],[X,t,Z],[-X,t,Z],[-X,0,-Z],[X,0,-Z],[X,0,Z],[-X,0,Z]];let faces;
+  if(type==='pyramid'||dist(r1,r2)<1e-4){verts.push([0,H+t,0]);faces=[[0,1,8],[1,2,8],[2,3,8],[3,0,8]];}
+  else{verts.push(r1,r2);faces=ax?[[0,1,9,8],[2,3,8,9],[1,2,9],[3,0,8]]:[[1,2,9,8],[3,0,8,9],[0,1,8],[2,3,9]];}
+  faces.push([4,5,6,7],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]);b.part({verts,faces},col);return b.out();}
+function stairs(p){const n=cl(p.steps|0||8,1,80),W=+p.width||2,rise=+p.rise||0.25,run=+p.run||0.3,b=new MB(),type=p.type||'straight';
+  if(type==='spiral'){const R=+p.radius||1.6,turn=(+p.turn||270)*DEG,core=Math.max(0.08,R*0.12);for(let i=0;i<n;i++){const a0=turn*i/n,a1=turn*(i+1)/n+0.02,y=rise*i;const poly=[[Math.cos(a0)*core,Math.sin(a0)*core],[Math.cos(a0)*R,Math.sin(a0)*R],[Math.cos((a0+a1)/2)*R,Math.sin((a0+a1)/2)*R],[Math.cos(a1)*R,Math.sin(a1)*R],[Math.cos(a1)*core,Math.sin(a1)*core]];b.part(prism(poly,y+rise-Math.min(rise,0.12),y+rise));}
+    b.part(cyl(core,rise*n+0.3,8,0),p.railCol||null);if(p.rail){const pts=[];for(let i=0;i<=n*2;i++){const a=turn*i/(n*2);pts.push([Math.cos(a)*(R-0.05),rise*i/2+1,Math.sin(a)*(R-0.05)]);}b.part(tube(pts,pts.map(()=>0.035),5),p.railCol||'#5b6270');for(let i=0;i<n;i+=2){const a=turn*(i+0.5)/n;b.part(cyl(0.025,1,4,rise*(i+1)),p.railCol||'#5b6270',q=>[q[0]+Math.cos(a)*(R-0.05),q[1],q[2]+Math.sin(a)*(R-0.05)]);}}return b.out();}
+  const L=run*n,z0=-L/2;
+  if(p.solid!==false){const prof=[[z0,0]];for(let i=0;i<n;i++){prof.push([z0+run*i,rise*(i+1)],[z0+run*(i+1),rise*(i+1)]);}prof.push([z0+L,0]);b.part(extrudeProfileC(prof,-W/2,W/2));}
+  else{for(let i=0;i<n;i++){const th=Math.min(rise,0.08);b.part(box(W,th,run*1.05,[0,rise*(i+1)-th/2,z0+run*(i+0.5)]));}const s=Math.max(0.06,W*0.05),h=rise*n,th=Math.min(rise,0.08),bd=Math.max(0.2,rise*1.2),t0=rise-th,t1=h-th;[-1,1].forEach(sd=>b.part(extrudeProfileC([[z0,Math.max(0,t0-bd)],[z0+L,t1-bd],[z0+L,t1],[z0,t0]],sd*W/2-s/2,sd*W/2+s/2),p.railCol||null));}
+  if(p.rail){const rc=p.railCol||'#5b6270',h=1;[-1,1].forEach(sd=>{const x=sd*(W/2-0.05);for(let i=0;i<=n;i+=Math.max(1,Math.round(n/5))){const ii=Math.min(i,n-1),y=rise*(ii+1);b.part(cyl(0.03,h,5,y),rc,q=>[q[0]+x,q[1],q[2]+z0+run*(ii+0.5)]);}b.part(tube([[x,rise+h,z0+run*0.5],[x,rise*n+h,z0+run*(n-0.5)]],[0.04,0.04],5),rc);});}
+  return b.out();}
+/* concave profile extrude along x: profile (z,y) */
+function extrudeProfileC(prof,x0,x1){const n=prof.length,verts=[];prof.forEach(([z,y])=>verts.push([x0,y,z]));prof.forEach(([z,y])=>verts.push([x1,y,z]));const faces=[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n).reverse()];for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,j+n,i+n]);}return orient(fixSides({verts,faces},n));}
+function fixSides(m,n){/* side quads must agree with the first cap; flip caps/sides consistently via signed area in (z,y) */let a=0;for(let i=0;i<n;i++){const p=m.verts[i],q=m.verts[(i+1)%n];a+=p[2]*q[1]-q[2]*p[1];}if(a<0){m.faces=m.faces.map(f=>f.slice().reverse());}return m;}
+/* window/door frames: local x across, y up, z out of the wall. origin = centre of the opening */
+function frameRect(b,w,h,ft,fd,col,cy){cy=cy||0;b.part(box(w+2*ft,ft,fd,[0,cy+h/2+ft/2,0]),col);b.part(box(w+2*ft,ft,fd,[0,cy-h/2-ft/2,0]),col);b.part(box(ft,h,fd,[-w/2-ft/2,cy,0]),col);b.part(box(ft,h,fd,[w/2+ft/2,cy,0]),col);}
+function windowM(p){const w=+p.w||1.2,h=p.style==='round'?w:(+p.h||1.4),ft=+p.frame||0.1,fd=+p.depth||0.2,b=new MB(),glass=p.glassCol||'#9fd3e6',style=p.style||'double',mt=Math.max(0.03,ft*0.6);
+  if(style==='round'||style==='arched'){const n=Math.max(6,p.sides|0||10),R=w/2,arcY=style==='round'?0:h/2-R,pts=[];
+    if(style==='round'){for(let i=0;i<n;i++){const a=TAU*i/n;pts.push([Math.cos(a)*R,Math.sin(a)*R]);}}else{pts.push([-R,-h/2],[R,-h/2]);for(let i=0;i<=n/2;i++){const a=Math.PI*i/(n/2);pts.push([Math.cos(a)*R,arcY+Math.sin(a)*R]);}pts.splice(2,0);}
+    const outer=offset2D(pts,ft);
+    for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length,a=pts[i],c=pts[j],A=outer[i],C=outer[j];b.part(extrudeQuad([a,c,C,A],fd),null);}
+    b.part(prismXY(pts,-0.02,0.02),glass);if(style!=='round'&&p.style!=='single'){b.part(box(mt,h,fd*0.6,[0,0,0]),null);}}
+  else{frameRect(b,w,h,ft,fd,null);b.part(box(w,h,0.04,[0,0,0]),glass);
+    if(style==='double'||style==='quad')b.part(box(mt,h,fd*0.6,[0,0,0]));if(style==='quad'||style==='cross')b.part(box(w,mt,fd*0.6,[0,0,0]));if(style==='cross')b.part(box(mt,h,fd*0.6,[0,0,0]));
+    if(style==='grid'){const cx=Math.max(2,Math.round(w/0.45)),cy=Math.max(2,Math.round(h/0.45));for(let i=1;i<cx;i++)b.part(box(mt*0.7,h,fd*0.5,[-w/2+w*i/cx,0,0]));for(let j=1;j<cy;j++)b.part(box(w,mt*0.7,fd*0.5,[0,-h/2+h*j/cy,0]));}}
+  if(p.sill){b.part(box(w+2*ft+0.12,Math.max(0.05,ft*0.8),fd+0.18,[0,-h/2-ft-Math.max(0.05,ft*0.8)/2,0.09]));}
+  if(p.shutters){const sw=w/2,sc=p.shutterCol||'#3d6b8c';[-1,1].forEach(s=>b.part(box(sw,h+ft*2,0.05,[s*(w/2+ft+sw/2+0.02),0,fd/2+0.03]),sc));}
+  return b.out();}
+function offset2D(pts,d){/* grow a polygon outward by d (mitred) */let a=0;for(let i=0;i<pts.length;i++){const q=pts[i],r=pts[(i+1)%pts.length];a+=q[0]*r[1]-r[0]*q[1];}const s=a>0?1:-1,n=pts.length;
+  return pts.map((p,i)=>{const A=pts[(i-1+n)%n],B=pts[(i+1)%n],e1=[p[0]-A[0],p[1]-A[1]],e2=[B[0]-p[0],B[1]-p[1]],l1=Math.hypot(...e1)||1,l2=Math.hypot(...e2)||1,n1=[s*e1[1]/l1,-s*e1[0]/l1],n2=[s*e2[1]/l2,-s*e2[0]/l2];let m=[n1[0]+n2[0],n1[1]+n2[1]];const lm=Math.hypot(...m)||1;m=[m[0]/lm,m[1]/lm];const k=1/Math.max(0.3,m[0]*n1[0]+m[1]*n1[1]);return [p[0]+m[0]*d*k,p[1]+m[1]*d*k];});}
+function extrudeQuad(q,d){/* 2D quad in xy, extruded in z centred */const verts=[...q.map(([x,y])=>[x,y,-d/2]),...q.map(([x,y])=>[x,y,d/2])];return fixFaces({verts,faces:[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]});}
+function prismXY(pts,z0,z1){const n=pts.length,verts=[...pts.map(([x,y])=>[x,y,z0]),...pts.map(([x,y])=>[x,y,z1])],faces=[[...Array(n).keys()].reverse(),[...Array(n).keys()].map(i=>i+n)];for(let i=0;i<n;i++){const j=(i+1)%n;faces.push([i,j,j+n,i+n]);}return fixFaces({verts,faces});}
+function door(p){const w=+p.w||1.1,h=+p.h||2.2,ft=+p.frame||0.12,fd=+p.depth||0.25,th=+p.thick||0.1,b=new MB(),fc=p.frameCol||'#e9e4da',style=p.style||'panels',cy=h/2;/* origin at the bottom centre */
+  b.part(box(w+2*ft,ft,fd,[0,h+ft/2,0]),fc);b.part(box(ft,h,fd,[-w/2-ft/2,cy,0]),fc);b.part(box(ft,h,fd,[w/2+ft/2,cy,0]),fc);
+  const leaf=(x0,x1)=>{const lw=x1-x0,cx=(x0+x1)/2;if(style==='arched'){const n=8,R=lw/2,pts=[[x0,0],[x1,0]];for(let i=0;i<=n;i++){const a=Math.PI*i/n;pts.push([cx+Math.cos(a)*R,h-R+Math.sin(a)*R]);}b.part(prismXY(pts,-th/2,th/2));}
+    else b.part(box(lw,h,th,[cx,cy,0]));
+    if(style==='panels'){const pw=lw*0.34,ph=h*0.3;[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sy])=>[1,-1].forEach(sz=>b.part(box(pw,ph,0.03,[cx+sx*lw*0.22,cy+sy*h*0.2,sz*(th/2+0.012)]),p.panelCol||null)));}
+    if(style==='glass'){[1,-1].forEach(sz=>b.part(box(lw*0.6,h*0.35,0.02,[cx,cy+h*0.18,sz*(th/2+0.006)]),'#9fd3e6'));}
+    if(style==='planks'){const k=Math.max(2,Math.round(lw/0.18));for(let i=1;i<k;i++)[1,-1].forEach(sz=>b.part(box(0.02,h*0.98,0.02,[x0+lw*i/k,cy,sz*(th/2+0.006)]),shade(p.col||'#9a6b43',-0.25)));}};
+  if(p.double){leaf(-w/2,-0.005);leaf(0.005,w/2);}else leaf(-w/2,w/2);
+  if(p.handle!==false){const hc=p.handleCol||'#c9a227',hx2=p.double?[-0.12,0.12]:[w/2-0.14];hx2.forEach(x=>[1,-1].forEach(sz=>b.part(box(0.04,0.18,0.05,[x,h*0.47,sz*(th/2+0.03)]),hc)));}
+  if(p.step){b.part(box(w+2*ft+0.3,0.12,fd+0.4,[0,-0.06,0.15]),fc);}
+  return b.out();}
+/* polygon helpers for floors */
+function clipHalf(poly,keep){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ka=keep(a),kb=keep(b);if(ka>=0)out.push(a);if((ka>=0)!==(kb>=0)){const t=ka/(ka-kb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return out;}
+function area2(p){let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1];}return a/2;}
+function floor(p,src){let poly=(src.poly&&src.poly.length>2)?src.poly.map(q=>q.slice()):[[-(+p.w||6)/2,-(+p.d||6)/2],[(+p.w||6)/2,-(+p.d||6)/2],[(+p.w||6)/2,(+p.d||6)/2],[-(+p.w||6)/2,(+p.d||6)/2]];
+  if(area2(poly)<0)poly.reverse();const t=Math.max(0.02,+p.thick||0.2),div=cl(p.div|0||1,1,24),b=new MB();let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;poly.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);});
+  if(div<=1){b.part(prism(poly,0,t));return b.out();}
+  const cs=Math.max(x1-x0,z1-z0)/div,nx=Math.max(1,Math.ceil((x1-x0)/cs-1e-6)),nz=Math.max(1,Math.ceil((z1-z0)/cs-1e-6)),col2=p.checker?(p.col2||'#5b6270'):null;
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=x0+i*cs,c=z0+j*cs;let q=clipHalf(poly,v=>v[0]-a);q=clipHalf(q,v=>a+cs-v[0]);q=clipHalf(q,v=>v[1]-c);q=clipHalf(q,v=>c+cs-v[1]);
+    q=q.filter((v,k)=>Math.hypot(v[0]-q[(k+1)%q.length][0],v[1]-q[(k+1)%q.length][1])>1e-6);if(q.length<3||Math.abs(area2(q))<1e-6)continue;b.part(prism(q,0,t),col2&&((i+j)%2)?col2:null);}
+  return b.out();}
+
+/* ================= MECHANICAL ================= */
+function gear(p){const n=cl(p.teeth|0||12,4,96),R=+p.radius||1.5,td=Math.min(R*0.6,+p.depth||0.25),T=Math.max(0.05,+p.thick||0.4),tw=cl(+p.toothW||0.5,0.15,0.85),hole=cl(+p.hole||0,0,R-td-0.05),b=new MB();
+  const outer=[];for(let i=0;i<n;i++){const a=TAU*i/n,s=TAU/n,h=s*tw/2,tip=h*cl(+p.tip||0.7,0.2,1);outer.push([a-h,R-td],[a-tip,R],[a+tip,R],[a+h,R-td]);if(tw<0.98){outer.push([a+s/2,R-td]);}}
+  const pts=outer.map(([a,r])=>[Math.cos(a)*r,Math.sin(a)*r]);
+  if(hole<=0.01)b.part(prism(pts,-T/2,T/2));
+  else{const m=pts.length,verts=[],faces=[];pts.forEach(([x,z])=>verts.push([x,-T/2,z]));pts.forEach(([x,z])=>verts.push([x,T/2,z]));const ang=pts.map(([x,z])=>Math.atan2(z,x));ang.forEach(a=>verts.push([Math.cos(a)*hole,-T/2,Math.sin(a)*hole]));ang.forEach(a=>verts.push([Math.cos(a)*hole,T/2,Math.sin(a)*hole]));
+    for(let i=0;i<m;i++){const j=(i+1)%m;faces.push([m+i,m+j,3*m+j,3*m+i],[i,2*m+i,2*m+j,j],[i,j,m+j,m+i],[2*m+i,3*m+i,3*m+j,2*m+j]);}b.part({verts,faces});}
+  if(p.hub){const hr=Math.max(hole+0.12,(R-td)*0.35),hh=T*1.6;const m=lathe([[hole>0.01?hole:0,-hh/2],[hr,-hh/2],[hr,hh/2],[hole>0.01?hole:0,hh/2]],Math.max(6,p.sides|0||12));if(hole<=0.01)b.part(m);else b.part(ringSolid(hole,hr,-hh/2,hh/2,Math.max(6,p.sides|0||12)));}
+  if(p.spokes&&hole>=0){/* cut-out look: raised rim + spokes are kept simple */}
+  const out=b.out();if(p.face==='front'){out.verts=out.verts.map(([x,y,z])=>[x,-z,y]);orient(out);}return out;}
+function ringSolid(r0,r1,y0,y1,n){const verts=[],faces=[];for(let i=0;i<n;i++){const a=TAU*i/n,c=Math.cos(a),s=Math.sin(a);verts.push([c*r0,y0,s*r0],[c*r1,y0,s*r1],[c*r1,y1,s*r1],[c*r0,y1,s*r0]);}
+  for(let i=0;i<n;i++){const j=(i+1)%n,A=i*4,B=j*4;faces.push([A,B,B+1,A+1],[A+1,B+1,B+2,A+2],[A+2,B+2,B+3,A+3],[A+3,B+3,B,A]);}return orient({verts,faces});}
+function pipe(p,src){let P=(src.pts||[]).map(q=>q.slice());if(P.length<2)P=[[0,0,0],[2,0,0]];const r=Math.max(0.01,+p.radius||0.25),K=cl(p.sides|0||8,3,32),closed=!!src.closed&&P.length>2,b=new MB();
+  P=fillet(P,r*(+p.bend||2),cl(p.bendSegs|0||3,0,8),closed);
+  if(p.hollow){const ri=Math.max(0.005,r-Math.max(0.01,+p.wall||0.05)),o=tube(P,P.map(()=>r),K,{closed}),i=tube(P,P.map(()=>ri),K,{closed});
+    if(closed){i.faces=i.faces.map(f=>f.slice().reverse());const m={verts:o.verts.concat(i.verts),faces:o.faces.concat(i.faces.map(f=>f.map(k=>k+o.verts.length)))};b.part(m);}
+    else{/* drop end caps and join rims */const n=P.length,strip=m=>({verts:m.verts,faces:m.faces.slice(0,m.faces.length-2)});const O=strip(o),I=strip(i),off=O.verts.length;const faces=O.faces.concat(I.faces.map(f=>f.map(k=>k+off).reverse()));
+      for(let k=0;k<K;k++){const k2=(k+1)%K;faces.push([k2,k,off+k,off+k2]);const e=(n-1)*K;faces.push([e+k,e+k2,off+e+k2,off+e+k]);}const m={verts:O.verts.concat(I.verts),faces};b.part(m);}}
+  else b.part(tube(P,P.map(()=>r),K,{closed}));
+  if(!closed&&(p.ends==='flange'||p.ends==='both')){[[P[0],P[1]],[P[P.length-1],P[P.length-2]]].forEach(([a,c])=>{const d=nrm(sub(a,c)),fl=r*0.45;b.part(tube([sub(a,mul(d,fl)),add(a,mul(d,0.001))],[r*1.6,r*1.6],K),p.flangeCol||null);});}
+  if(p.joints&&P.length>2){const orig=(src.pts||[]);for(let i=1;i<orig.length-1;i++){const a=orig[i];b.part(uvSphere(K,Math.max(3,K/2|0)),p.flangeCol||null,q=>add(a,mul(q,r*1.35)));}}
+  return b.out();}
+function bolt(p){const L=Math.max(0.1,+p.length||2),dm=Math.max(0.02,+p.diam||0.4),r=dm/2,K=cl(p.sides|0||8,4,32),hs=+p.headSize||1.8,hh=Math.max(0.02,+p.headH||dm*0.8),b=new MB(),kind=p.kind||'bolt',shape=p.head||(kind==='screw'?'round':'hex');
+  const th=cl(p.threads|0||0,0,40),prof=[[0,0]];const tipLen=p.tip==='point'||kind==='screw'?Math.min(L*0.25,dm*1.2):0;
+  prof.push([r*(p.tip==='point'||kind==='screw'?0.15:0.85),0]);if(tipLen)prof.push([r,tipLen]);else prof.push([r,dm*0.08]);
+  const ts=tipLen||dm*0.08,te=L-(p.shank?L*0.35:dm*0.2);if(th>0){const step=(te-ts)/th;for(let i=0;i<th;i++){prof.push([r*1.12,ts+step*(i+0.5)],[r,ts+step*(i+1)]);}}prof.push([r,L]);prof.push([0,L]);
+  b.part(lathe(prof,K));
+  const HR=r*hs;if(shape==='hex'||shape==='square'){const n=shape==='hex'?6:4;b.part(lathe([[0,L],[HR,L],[HR,L+hh],[0,L+hh]],n,shape==='square'?Math.PI/4:0));}
+  else if(shape==='round'){b.part(lathe([[0,L],[HR,L],[HR*0.95,L+hh*0.45],[HR*0.7,L+hh*0.85],[0,L+hh]],K));}
+  else if(shape==='countersunk'){b.part(lathe([[0,L-hh*0.9],[r,L-hh*0.9],[HR,L],[HR,L+hh*0.15],[0,L+hh*0.15]],K));}
+  else b.part(lathe([[0,L],[HR,L],[HR,L+hh*0.4],[0,L+hh*0.4]],K));
+  if(p.washer)b.part(ringSolid(r*1.05,HR*1.25,L-0.04*dm*2,L,K));if(p.nut){b.part(ringSolid(r*0.98,HR,L*0.35,L*0.35+hh*0.9,6));}
+  return b.out();}
+function spring(p){const R=Math.max(0.05,+p.radius||0.6),N=Math.max(0.5,+p.coils||6),w=Math.max(0.005,+p.wire||0.08),H=Math.max(w*2,+p.height||2.5),K=cl(p.sides|0||6,3,16),seg=cl(p.seg|0||10,4,32),P=[];
+  const total=Math.round(N*seg),flat=p.flatEnds?seg:0;for(let i=0;i<=total;i++){const t=i/total,a=TAU*N*t;let y;if(flat){const e=flat/total,u=cl((t-e)/(1-2*e),0,1);y=w+(H-2*w)*u;}else y=w+(H-2*w)*t;P.push([Math.cos(a)*R,y,Math.sin(a)*R]);}
+  return new MB().part(tube(P,P.map(()=>w),K)).out();}
+function cylArray(p){const n=cl(p.count|0||8,1,128),R=+p.ring||1.5,r=Math.max(0.01,+p.r||0.2),h=Math.max(0.01,+p.h||1),K=cl(p.sides|0||8,3,32),b=new MB();
+  for(let i=0;i<n;i++){const a=TAU*i/n+(+p.offset||0)*DEG,x=Math.cos(a)*R,z=Math.sin(a)*R,tilt=(+p.tilt||0)*DEG;b.part(cyl(r,h,K,0),null,q=>{let y=q[1],xx=q[0];const c=Math.cos(tilt),s=Math.sin(tilt);const px=xx*c-y*s*0,py=y;/* tilt outward */const ox=Math.cos(a),oz=Math.sin(a),out=y*Math.sin(tilt);return [x+q[0]+ox*out,py*Math.cos(tilt),z+q[2]+oz*out];});}
+  if(p.hub==='disc')b.part(cyl(R+r*1.5,Math.max(0.05,h*0.12),Math.max(K,12),-Math.max(0.05,h*0.12)),p.hubCol||null);
+  if(p.hub==='ring'){b.part(ringSolid(Math.max(0.01,R-r*1.6),R+r*1.6,-Math.max(0.05,h*0.1),0,Math.max(K,12)),p.hubCol||null);b.part(ringSolid(Math.max(0.01,R-r*1.6),R+r*1.6,h,h+Math.max(0.05,h*0.1),Math.max(K,12)),p.hubCol||null);}
+  if(p.hub==='axle')b.part(cyl(Math.max(0.05,R*0.15),h*1.4,K,-h*0.2),p.hubCol||null);
+  const out=b.out();if(p.axis==='x'){out.verts=out.verts.map(([x,y,z])=>[y,x,z]);orient(out);}else if(p.axis==='z'){out.verts=out.verts.map(([x,y,z])=>[x,z,y]);orient(out);}return out;}
+function connector(p,src){const A=src.a||[-1,0,0],B=src.b||[1,0,0],d=sub(B,A),L=len(d);if(L<1e-4)return box(0.1,0.1,0.1);const D=nrm(d),r=Math.max(0.01,+p.thick||0.15),K=cl(p.sides|0||8,3,24),b=new MB(),style=p.style||'rod',ec=p.endCol||null;
+  if(style==='beam'){const X=perp(D),Y=cross(D,X);b.part(box(r*2,r*2,L,[0,0,L/2]),null,frameXf(A,X,Y,D));}
+  else if(style==='piston'){const k=0.55;b.part(tube([A,add(A,mul(D,L*k))],[r*1.3,r*1.3],K));b.part(tube([add(A,mul(D,L*k*0.8)),B],[r*0.7,r*0.7],K),ec);}
+  else if(style==='chain'){const nL=Math.max(2,Math.round(L/(r*4))),X=perp(D),Y=cross(D,X);for(let i=0;i<nL;i++){const c=add(A,mul(D,L*(i+0.5)/nL)),ax=i%2?X:Y,lk=L/nL*0.75;const ring=[];const m=8;for(let j=0;j<m;j++){const a=TAU*j/m;ring.push(add(c,add(mul(D,Math.cos(a)*lk*0.6),mul(ax,Math.sin(a)*r*1.2))));}b.part(tube(ring,ring.map(()=>r*0.3),5,{closed:true}));}}
+  else if(style==='spring'){const P=[],N=Math.max(2,Math.round(L/(r*3))),X=perp(D),Y=cross(D,X);for(let i=0;i<=N*10;i++){const t=i/(N*10),a=TAU*N*t;P.push(add(add(A,mul(D,L*t)),add(mul(X,Math.cos(a)*r*1.5),mul(Y,Math.sin(a)*r*1.5))));}b.part(tube(P,P.map(()=>r*0.25),5));}
+  else b.part(tube([A,B],[r,r],K));
+  if(p.ends==='plates'||p.ends==='balls'){[[A,D],[B,mul(D,-1)]].forEach(([q,dd])=>{if(p.ends==='plates')b.part(tube([q,add(q,mul(dd,r*0.6))],[r*2.2,r*2.2],K),ec);else b.part(uvSphere(K,Math.max(3,K/2|0)),ec,v=>add(q,mul(v,r*1.6)));});}
+  return b.out();}
+
+/* ================= ENVIRONMENT ================= */
+function heightField(p){const S=Math.max(1,+p.size||20),n=cl(p.res|0||16,2,96),H=+p.height||4,v=+p.vary||0.5,seed=p.seed|0,shapeK=p.shape||'hills';
+  const h=(x,z)=>{const u=x/S,w=z/S,rr=Math.hypot(u,w)*2;let n0=fbm(u*(1.5+v*4)+11,0,w*(1.5+v*4)+7,seed,4);let e;
+    switch(shapeK){case 'mountain':e=Math.max(0,1-rr)*1.1+n0*0.35;e=Math.pow(Math.max(0,e),1.4);break;case 'valley':e=Math.min(1,Math.abs(u)*2.2)*0.9+n0*0.3;break;case 'island':e=Math.max(-0.25,(1-rr*1.15))*0.8+n0*0.35;break;case 'plateau':e=cl((n0*0.8+0.55)*1.8,0,1);e=e>0.55?0.8:e*0.6;break;case 'flat':e=n0*0.15;break;default:e=n0*0.7+0.3;}
+    return e*H;};return {S,n,h};}
+function terrain(p){const {S,n,h}=heightField(p),verts=[],faces=[],fc=[],hs=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=-S/2+S*i/n,z=-S/2+S*j/n,y=h(x,z);verts.push([x,y,z]);hs.push(y);}
+  const id=(i,j)=>j*(n+1)+i,H=Math.max(0.01,+p.height||4),cols=p.colorize!==false?[p.c1||'#4f8f3f',p.c2||'#6b9e45',p.c3||'#8a7a5a',p.c4||'#9a9590',p.c5||'#f2f2f0']:null,water=p.shape==='island';
+  const colFor=y=>{if(!cols)return null;const t=y/H;return water&&t<0.04?'#d8c98f':t<0.25?cols[0]:t<0.5?cols[1]:t<0.72?cols[2]:t<0.88?cols[3]:cols[4];};
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=id(i,j),b=id(i+1,j),c=id(i+1,j+1),d=id(i,j+1),flip=(i+j)%2;const T=flip?[[a,d,b],[b,d,c]]:[[a,d,c],[a,c,b]];T.forEach(t=>{faces.push(t);fc.push(colFor((verts[t[0]][1]+verts[t[1]][1]+verts[t[2]][1])/3));});}
+  if(p.solid!==false){const base=Math.min(...hs)-Math.max(0.3,H*0.15),edge=[];for(let i=0;i<n;i++)edge.push(id(i,0));for(let j=0;j<n;j++)edge.push(id(n,j));for(let i=n;i>0;i--)edge.push(id(i,n));for(let j=n;j>0;j--)edge.push(id(0,j));
+    const b0=verts.length;edge.forEach(k=>verts.push([verts[k][0],base,verts[k][2]]));const m=edge.length;for(let k=0;k<m;k++){const k2=(k+1)%m;faces.push([edge[k],edge[k2],b0+k2,b0+k]);fc.push(p.sideCol||'#6b4f33');}faces.push([...Array(m).keys()].map(k=>b0+k).reverse());fc.push(p.sideCol||'#6b4f33');}
+  const m={verts,faces};orient(m);let my=Infinity;verts.forEach(q=>my=Math.min(my,q[1]));verts.forEach(q=>q[1]-=my);m.fcol=cols||p.solid!==false?fc:null;return m;}
+function road(p,src,ctx){let P=(src.pts||[]).map(q=>q.slice());if(P.length<2)P=[[-3,0,0],[3,0,0]];const W=Math.max(0.1,+p.width||2),t=Math.max(0.01,+p.thick||0.1),smooth=cl(+p.curve||0.6,0,1),closed=!!src.closed&&P.length>2;
+  P=smooth>0.05&&P.length>2?catmull(P,Math.max(2,Math.round(2+smooth*8)),closed):P;const L=plen(P),n=Math.max(2,Math.min(400,Math.round(L/Math.max(0.3,W*0.35))+1));P=closed?P:resample(P,n);
+  const drape=ctx&&ctx.drape;
+  const r=rng(p.seed|0),style=p.style||'road',m=P.length,verts=[],faces=[],fc=[],main=null,line='#f2d16b',edgeC=style==='road'?'#9a9590':null;
+  const T=P.map((q,i)=>nrm([P[Math.min(m-1,i+1)][0]-P[Math.max(0,i-1)][0],0,P[Math.min(m-1,i+1)][2]-P[Math.max(0,i-1)][2]]));
+  const Ys=[];P.forEach((q,i)=>{const nx=-T[i][2],nz=T[i][0],w=W/2*(style==='trail'?1+(r()-0.5)*0.5*(+p.rough||0.6):1),L0=[q[0]+nx*w,q[1],q[2]+nz*w],R0=[q[0]-nx*w,q[1],q[2]-nz*w];
+    let yl=q[1],yr=q[1];if(drape){const c=drape(q),a=drape(L0),b=drape(R0),m=c==null?q[1]:c;yl=a==null?m:Math.max(a,m-W*0.6);yr=b==null?m:Math.max(b,m-W*0.6);yl+=0.02;yr+=0.02;}Ys.push((yl+yr)/2);
+    verts.push([L0[0],yl+t,L0[2]],[R0[0],yr+t,R0[2]],[L0[0],yl-t*0.2,L0[2]],[R0[0],yr-t*0.2,R0[2]]);});
+  if(drape)P=P.map((q,i)=>[q[0],Ys[i],q[2]]);
+  const segs=closed?m:m-1;for(let i=0;i<segs;i++){const j=(i+1)%m,a=i*4,c=j*4;const dash=style==='road'&&p.lines!==false&&i%3===0;faces.push([a,c,c+1,a+1]);fc.push(style==='walk'&&i%2?shade(p.col||'#b8b0a2',-0.08):null);faces.push([a+2,a+3,c+3,c+2]);fc.push(null);faces.push([a,a+2,c+2,c]);fc.push(edgeC);faces.push([a+1,c+1,c+3,a+3]);fc.push(edgeC);}
+  if(!closed){faces.push([0,1,3,2]);fc.push(edgeC);const e=(m-1)*4;faces.push([e,e+2,e+3,e+1]);fc.push(edgeC);}
+  const base=orient({verts,faces});base.fcol=fc;const b=new MB().part(base);
+  if(style==='road'&&p.lines!==false){for(let i=0;i<segs;i+=3){const j=Math.min(i+1,m-1);if(j===i)continue;const a=P[i],c=P[j],d=nrm(sub(c,a)),nx=-T[i][2],nz=T[i][0],lw=Math.min(0.12,W*0.05);const q=[add(a,[nx*lw,t+0.005,nz*lw]),add(c,[nx*lw,t+0.005,nz*lw]),add(c,[-nx*lw,t+0.005,-nz*lw]),add(a,[-nx*lw,t+0.005,-nz*lw])];const v=q.concat(q.map(x=>[x[0],x[1]+0.01,x[2]]));b.part(fixFaces({verts:v,faces:[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]}),line);}}
+  if(p.curbs){const ch=Math.max(0.08,t*1.5),cw=Math.max(0.08,W*0.05);[1,-1].forEach(sd=>{const pts=P.map((q,i)=>[q[0]-T[i][2]*sd*(W/2+cw/2),q[1]+t+ch/2-0.02,q[2]+T[i][0]*sd*(W/2+cw/2)]);b.part(tube(pts,pts.map(()=>cw/2),4,{closed,rot:Math.PI/4}),p.curbCol||'#c9c3b8');});}
+  return b.out();}
+function water(p){const W=Math.max(0.2,+p.w||8),D=Math.max(0.2,+p.d||8),n=cl(p.detail|0||8,1,48),A=+p.waves||0.08,t=Math.max(0.01,+p.thick||0.15),seed=p.seed|0,shapeK=p.shape||'rect';let top=[],faces=[],ring=[];
+  const wave=(x,z)=>A*(Math.sin(x*1.7+seed)*0.6+Math.cos(z*1.3+seed*0.7)*0.4+fbm(x*0.6,0,z*0.6,seed,2)*0.8);
+  if(shapeK==='rect'){for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=-W/2+W*i/n,z=-D/2+D*j/n;top.push([x,t+wave(x,z),z]);}const id=(i,j)=>j*(n+1)+i;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=id(i,j),b=id(i+1,j),c=id(i+1,j+1),d=id(i,j+1);faces.push((i+j)%2?[a,d,b]:[a,d,c],(i+j)%2?[b,d,c]:[a,c,b]);}
+    for(let i=0;i<n;i++)ring.push(id(i,0));for(let j=0;j<n;j++)ring.push(id(n,j));for(let i=n;i>0;i--)ring.push(id(i,n));for(let j=n;j>0;j--)ring.push(id(0,j));}
+  else{const segs=Math.max(8,n*3),rings=Math.max(1,Math.round(n/2)),rr=rng(seed),wob=shapeK==='pond'?Array.from({length:6},()=>rr()*TAU):null,rad=a=>wob?1+0.18*Math.sin(2*a+wob[0])+0.1*Math.sin(3*a+wob[1])+0.07*Math.sin(5*a+wob[2]):1;
+    top.push([0,t+wave(0,0),0]);for(let k=1;k<=rings;k++)for(let i=0;i<segs;i++){const a=TAU*i/segs,f=k/rings*rad(a),x=Math.cos(a)*W/2*f,z=Math.sin(a)*D/2*f;top.push([x,t+(k===rings?0:wave(x,z)),z]);}
+    const id=(k,i)=>k===0?0:1+(k-1)*segs+(i%segs);for(let i=0;i<segs;i++)faces.push([0,id(1,i+1),id(1,i)]);for(let k=1;k<rings;k++)for(let i=0;i<segs;i++)faces.push([id(k,i),id(k,i+1),id(k+1,i+1),id(k+1,i)]);for(let i=0;i<segs;i++)ring.push(id(rings,i));}
+  const verts=top.slice(),b0=verts.length;ring.forEach(k=>verts.push([top[k][0],0,top[k][2]]));const m=ring.length;for(let k=0;k<m;k++){const k2=(k+1)%m;faces.push([ring[k],ring[k2],b0+k2,b0+k]);}faces.push([...Array(m).keys()].map(k=>b0+k).reverse());
+  return orient({verts,faces});}
+function cliff(p){const W=Math.max(1,+p.w||8),H=Math.max(0.5,+p.h||5),D=Math.max(0.3,+p.d||2),irr=+p.irr||0.5,layers=cl(p.layers|0||3,1,12),cols=cl(p.cols|0||6,2,40),rows=Math.max(layers,cl(p.rows|0||layers*2,1,40)),seed=p.seed|0,shapeK=p.shape||'straight',r=rng(seed);
+  const verts=[],faces=[],fc=[],c0=p.col||'#8a8580',lc=[c0,shade(c0,-0.12),shade(c0,0.1),mixC(c0,'#9a7a5a',0.3)];
+  const bend=(x,y,z)=>{if(shapeK==='curved'){const R=W*0.9,a=x/R;return [Math.sin(a)*(R-z),y,R-Math.cos(a)*(R-z)-R*0+0];}if(shapeK==='corner'){const R=D*0.6+0.15,La=R*Math.PI/2;if(x<=0)return [x,y,z];if(x<=La){const a=x/R;return [Math.sin(a)*(R-z),y,R-Math.cos(a)*(R-z)];}return [R-z,y,R+(x-La)];}return [x,y,z];};
+  const id=(i,j)=>j*(cols+1)+i;for(let j=0;j<=rows;j++){const y=H*j/rows,ly=Math.floor(j/rows*layers*0.999),ledge=((ly%2)?0.18:-0.05)*D*irr;for(let i=0;i<=cols;i++){const x=-W/2+W*i/cols,edge=i===0||i===cols,n0=fbm(x*0.5+3,y*0.6,1.3,seed,3)*irr*D*0.9;let z=D*0.5+(edge?0:n0+ledge+(r()-0.5)*irr*0.25*D);if(j===rows)z=D*0.5+(edge?0:n0*0.4);if(j===0&&!edge)z+=0.0;verts.push(bend(x,y+(j>0&&j<rows&&!edge?(r()-0.5)*irr*H/rows*0.4:0),z));}}
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=id(i,j),b=id(i+1,j),c=id(i+1,j+1),d=id(i,j+1),k=Math.floor((j+0.5)/rows*layers);[[a,b,c],[a,c,d]].forEach(t=>{faces.push(t);fc.push(lc[k%lc.length]);});}
+  const back=verts.length;for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const x=-W/2+W*i/cols,y=H*j/rows;verts.push(bend(x,y,-D*0.5));}const bid=(i,j)=>back+j*(cols+1)+i;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){faces.push([bid(i,j),bid(i,j+1),bid(i+1,j+1),bid(i+1,j)]);fc.push(lc[1]);}
+  for(let i=0;i<cols;i++){faces.push([id(i,rows),id(i+1,rows),bid(i+1,rows),bid(i,rows)]);fc.push(p.topCol||'#5f8f45');faces.push([id(i,0),bid(i,0),bid(i+1,0),id(i+1,0)]);fc.push(lc[1]);}
+  for(let j=0;j<rows;j++){faces.push([id(0,j),id(0,j+1),bid(0,j+1),bid(0,j)]);fc.push(lc[0]);faces.push([id(cols,j),bid(cols,j),bid(cols,j+1),id(cols,j+1)]);fc.push(lc[0]);}
+  const m=orient({verts,faces});m.fcol=fc;return m;}
+
+/* ================= ORGANIC ================= */
+function blob(p){const s=+p.size||1,m=p.detail>=3?uvSphere(10,7):ico(cl((p.detail|0)-1,0,2)),lump=+p.lump||0.35,seed=p.seed|0,st=[+p.sx||1,+p.sy||1,+p.sz||1];
+  m.verts=m.verts.map(q=>{const x=p.sym?Math.abs(q[0]):q[0],k=1+fbm(x*1.3+5,q[1]*1.3,q[2]*1.3,seed,3)*lump*1.4;let y=q[1]*k;if(p.flat)y=Math.max(y,-0.55);return [q[0]*k*st[0]*s,y*st[1]*s,q[2]*k*st[2]*s];});let my=Infinity;m.verts.forEach(q=>my=Math.min(my,q[1]));m.verts.forEach(q=>q[1]-=my);return orient(m);}
+function limb(p,src){let P=(src.pts||[]).map(q=>q.slice());if(P.length<2)P=[[0,0,0],[0,1.5,0.3],[0,2.5,0]];if(p.smooth!==false&&P.length>2)P=catmull(P,4);const L=plen(P),n=cl(Math.round(L/Math.max(0.15,+p.seg||0.4))+1,2,40);
+  const orig=(src.pts||P);P=resample(P,n);const r0=Math.max(0.01,+p.t0||0.35),r1=Math.max(0.005,+p.t1||0.15),tp=Math.max(0.15,+p.taper||1),K=cl(p.sides|0||6,3,16),bulge=+p.bulge||0.2;
+  const R=P.map((q,i)=>{const u=i/(n-1);let r=r1+(r0-r1)*Math.pow(1-u,tp);let near=Infinity;for(let k=1;k<orig.length-1;k++)near=Math.min(near,dist(q,orig[k]));if(near<r0*1.5)r*=1+bulge*(1-near/(r0*1.5));return r;});
+  const tipK=p.tip||'round';if(tipK==='round'){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,R[n-1]*0.6)));R.push(R[n-1]*0.55);P.push(add(P[n-1],mul(d,R[n-1]*1.0)));R.push(0);}
+  else if(tipK==='point'){const d=nrm(sub(P[n-1],P[n-2]));P.push(add(P[n-1],mul(d,R[n-1]*2.5)));R.push(0);}
+  const b=new MB().part(tube(P,R,K));
+  if(tipK==='paw'){const e=P[n-1],d=nrm(sub(P[n-1],P[n-2])),f=r1*1.9;b.part(uvSphere(6,4),null,q=>add(e,[q[0]*f,q[1]*f*0.55,q[2]*f]));[-1,0,1].forEach(k=>{const side=nrm(cross(d,[0,1,0])),c=add(e,add(mul(side,k*f*0.55),mul(nrm([d[0],0,d[2]].some(v=>v)?[d[0],0,d[2]]:[0,0,1]),f*0.75)));b.part(uvSphere(5,3),null,q=>add(c,mul(q,f*0.32)));});}
+  if(p.startCap)b.part(uvSphere(K,Math.max(3,K/2|0)),null,q=>add(P[0],mul(q,r0*1.05)));return b.out();}
+function creature(p){const part=p.part||'head',s=+p.size||1,lx=+p.wide||1,ly=+p.tall||1,lz=+p.long||1,K=cl(p.sides|0||8,4,16),cu=+p.curl||0.4,b=new MB(),seed=p.seed|0;
+  const sph=(u,v,fn)=>{const m=uvSphere(u,v);m.verts=m.verts.map(fn);return orient(m);};
+  if(part==='head'){b.part(sph(K,Math.max(4,K*0.75|0),([x,y,z])=>{const front=z>0?1-z*0.25*(+p.taper||1):1;return [x*front*0.9*lx*s,(y<-0.35?-0.35+(y+0.35)*0.4:y)*0.85*ly*s+0.75*ly*s,z*1.05*lz*s];}));
+    if(p.snout){b.part(lathe([[0,0],[0.45*s,0],[0.35*s,0.55*s*lz],[0,0.6*s*lz]],K,Math.PI/K),null,q=>[q[0]*lx,q[2]*0.7+0.55*ly*s,q[1]+0.75*lz*s]);}
+    if(p.eyes!==false){[-1,1].forEach(k=>b.part(uvSphere(5,4),p.eyeCol||'#20202a',q=>[q[0]*0.13*s+k*0.42*lx*s,q[1]*0.13*s+1.0*ly*s,q[2]*0.1*s+0.78*lz*s]));}}
+  else if(part==='body'){b.part(sph(K,Math.max(4,K*0.75|0),([x,y,z])=>{const t=(z+1)/2,w=lerp(1-(+p.taper||0.3)*0.5,1,Math.sin(Math.PI*cl(t*1.1,0,1)));const belly=y<0?1+(+p.belly||0.2):1;return [x*w*lx*s,y*w*belly*0.85*ly*s+ly*s,z*1.6*lz*s];}));}
+  else if(part==='tail'||part==='horn'){const L=(part==='horn'?1.2:2.4)*lz*s,n=part==='horn'?6:9,P=[];for(let i=0;i<n;i++){const t=i/(n-1),a=t*cu*Math.PI*(part==='horn'?1.1:1.4);P.push([0,Math.sin(a)*L/(cu*Math.PI+1e-3)*(cu>0.02?1:0)+(cu<=0.02?0:0),cu<=0.02?t*L:(1-Math.cos(a))*0+Math.sin(a)*0]);}
+    const P2=[];for(let i=0;i<n;i++){const t=i/(n-1),a=t*cu*Math.PI*(part==='horn'?1.1:1.4),rr=L/Math.max(0.3,cu*Math.PI*(part==='horn'?1.1:1.4));P2.push(cu<0.02?[0,part==='horn'?t*L:0,part==='horn'?0:t*L]:part==='horn'?[0,Math.sin(a)*rr,(1-Math.cos(a))*rr]:[0,(1-Math.cos(a))*rr,Math.sin(a)*rr]);}
+    const r0=(part==='horn'?0.28:0.32)*s*lx,R=P2.map((_,i)=>r0*Math.pow(1-i/(n-1),part==='horn'?1:0.8)*(part==='tail'?ly:1));R[n-1]=0;b.part(tube(P2,R,K));}
+  else if(part==='ear'){const w=0.5*lx*s,h=1*ly*s,d=0.12*s;const verts=[[-w,0,0],[w,0,0],[0,h,-d*0.5],[-w*0.6,0,-d],[w*0.6,0,-d],[0,h*0.9,-d*0.9]];b.part(orient({verts,faces:[[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]]}));if(p.inner!==false){b.part(orient({verts:[[-w*0.55,0.05,0.01],[w*0.55,0.05,0.01],[0,h*0.75,-d*0.2],[0,0.05,-0.02]],faces:[[0,1,2],[0,3,1],[1,3,2],[2,3,0]]}),p.innerCol||'#e8a0a8');}}
+  else if(part==='snout'){b.part(lathe([[0,0],[0.5*s,0],[0.4*s,0.7*s],[0.2*s,0.85*s],[0,0.85*s]],K,Math.PI/K),null,q=>[q[0]*lx,q[2]*ly*0.8+0.5*s,q[1]*lz]);if(p.eyes!==false)[-1,1].forEach(k=>b.part(uvSphere(5,3),p.eyeCol||'#20202a',q=>[q[0]*0.07*s+k*0.13*s*lx,q[1]*0.07*s+0.6*s*ly,q[2]*0.05*s+0.85*s*lz]));}
+  else if(part==='wing'){const sp=2.4*lx*s,ch=1.3*lz*s,th=0.07*s*ly,lift=+p.lift||0.25;const pts=[[0,0.15*ch],[sp*0.35,0.3*ch],[sp*0.75,0.22*ch],[sp,0.05*ch],[sp*0.82,-0.32*ch],[sp*0.62,-0.22*ch],[sp*0.5,-0.62*ch],[sp*0.32,-0.38*ch],[sp*0.18,-0.8*ch],[0,-0.55*ch]];
+    b.part(prism(pts,-th/2,th/2),null,q=>[q[0],q[1]+q[0]*lift,q[2]]);b.part(tube([[0,0,0.12*ch],[sp*0.35,sp*0.35*lift+0.02,0.27*ch],[sp*0.75,sp*0.75*lift+0.02,0.2*ch],[sp,sp*lift,0.05*ch]],[0.09*s,0.07*s,0.05*s,0.02*s],5),p.boneCol||null);}
+  else if(part==='leg'){const H=2*ly*s,kn=cu*0.6;const P=[[0,H,0],[0,H*0.55,kn*H*0.4],[0,0.15*s,0]];const r0=0.3*lx*s;b.part(tube(catmull(P,3),[r0,r0*0.9,r0*0.85,r0*0.75,r0*0.7,r0*0.65,r0*0.6].slice(0,7),K));b.part(box(r0*2.2,0.2*s,r0*3.2*lz,[0,0.1*s,r0*0.8*lz]));b.part(uvSphere(K,4),null,q=>[q[0]*r0*1.1,q[1]*r0*1.1+H,q[2]*r0*1.1]);}
+  const out=b.out();let my=Infinity;out.verts.forEach(q=>my=Math.min(my,q[1]));if(part!=='horn'&&part!=='tail'&&part!=='wing')out.verts.forEach(q=>q[1]-=my);return out;}
+/* symmetry: clip a mesh at local plane axis=0, keep one side */
+function clipMesh(m,axis,keepPos){const k=axis|0,sg=keepPos?1:-1,V=m.verts.map(p=>p.slice()),F=[],FC=[],key=new Map(),eps=1e-6;
+  const cut=(a,b)=>{const kk=a<b?a+'_'+b:b+'_'+a;let i=key.get(kk);if(i!=null)return i;const A=V[a],B=V[b],t=A[k]/(A[k]-B[k]);const q=[0,1,2].map(j=>A[j]+(B[j]-A[j])*t);q[k]=0;V.push(q);i=V.length-1;key.set(kk,i);return i;};
+  const sd=i=>{const v=V[i][k]*sg;return Math.abs(v)<eps?0:v;};
+  m.faces.forEach((f,fi)=>{const out=[];for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],da=sd(a),db=sd(b);if(da>=0)out.push(a);if((da>0&&db<0)||(da<0&&db>0))out.push(cut(a,b));}
+    const keep=out.filter((v,i)=>v!==out[(i+1)%out.length]);if(keep.length<3)return;if(keep.every(i=>Math.abs(V[i][k])<eps))return;F.push(keep);FC.push(m.fcol?m.fcol[fi]:null);});
+  V.forEach(p=>{if(Math.abs(p[k])<eps)p[k]=0;});const used=new Map(),NV=[];const NF=F.map(f=>f.map(i=>{if(!used.has(i)){used.set(i,NV.length);NV.push(V[i]);}return used.get(i);}));return {verts:NV,faces:NF,fcol:m.fcol?FC:null};}
+
+return {TAU,DEG,rng,fbm,shade,mixC,ico,uvSphere,box,cyl,tube,lathe,catmull,resample,plen,along,skeleton,
+  branch,tree,treeLimbs,leaves,grass,rock,scatterItems,wall,roof,stairs,windowM,door,floor,gear,pipe,bolt,spring,cylArray,connector,terrain,road,water,cliff,blob,limb,creature,clipMesh,orient,signedVol,heightField};
+})();
+
+/* ================= v1.7 — Modpacks: specialized tool collections =================
+   A Modpack is a set of extra tools for one kind of model. Its tools sit in a small toolbar
+   beside the model, never in the main rail. Everything they make is an ordinary Vexel mesh:
+   points, edges and faces stay editable, and the settings stay live until you edit by hand. */
+Object.assign(IC,{
+  modpack:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><path d="M17.25 13.5v7.5M13.5 17.25H21"/>',
+  pk_nature:'<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 14 10"/>',
+  pk_arch:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  pk_mech:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+  pk_env:'<path d="M2 19 8 9l4 5 3-4 7 9z"/><circle cx="17" cy="6" r="2"/>',
+  pk_org:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3.5 0-6 3.5-6 6.5 0 2 1.5 3 3 3s2-1 3-1 1.5 1 3 1 3-1 3-3c0-3-2.5-6.5-6-6.5z"/>',
+  mp_branch:'<path d="M12 21V11M12 14 7 9M7 9 4.5 6.5M7 9V5.5M12 11l5-5M17 6l3-1M17 6V3"/>',
+  mp_tree:'<path d="M12 21v-6"/><path d="M12 3a6 6 0 0 0-5.6 8.2A4 4 0 0 0 9 18h6a4 4 0 0 0 2.6-6.8A6 6 0 0 0 12 3z"/>',
+  mp_leaf:'<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 14 10"/>',
+  mp_foliage:'<path d="M3 19h18"/><path d="M6 19c0-3 1-5 3-6M9 19c0-2-1-4-3-5M15 19c0-3 1-5 3-6M18 19c0-2-1-4-3-5"/><circle cx="12" cy="8" r="2"/><path d="M12 10v9"/>',
+  mp_grass:'<path d="M3 20h18M6 20c0-5-2-9-3-11M9 20c0-6 1-10 3-13M13 20c0-5 2-8 5-10M17 20c0-3 1-5 3-6"/>',
+  mp_rock:'<path d="M4 18 6 10l5-4 6 2 3 6-2 4z"/><path d="M6 10l5 3 6-5M11 13l-2 5M11 13l7 1"/>',
+  mp_wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+  mp_roof:'<path d="M2 13 12 5l10 8"/><path d="M5 11v8h14v-8"/>',
+  mp_stairs:'<path d="M3 21v-4h5v-4h5V9h5V5h3"/><path d="M3 21h18V5"/>',
+  mp_window:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+  mp_door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12.5" r="1"/>',
+  mp_floor:'<path d="M2 17 7 7h15l-5 10z"/><path d="M4.5 12h15M12 7l-5 10M17 7l-5 10"/>',
+  mp_gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+  mp_pipe:'<path d="M3 6h8a6 6 0 0 1 6 6v9"/><path d="M3 11h8a1 1 0 0 1 1 1v9"/><path d="M3 4v9M10 21h9"/>',
+  mp_bolt:'<path d="M8 3h8l2 3-2 3H8L6 6z"/><path d="M10 9v12h4V9M10 12l4-1M10 15l4-1M10 18l4-1"/>',
+  mp_spring:'<path d="M7 3h10M7 21h10"/><path d="M7 6l10 2-10 2 10 2-10 2 10 2-10 2"/>',
+  mp_cylarr:'<circle cx="12" cy="5" r="2"/><circle cx="18.1" cy="9.5" r="2"/><circle cx="15.8" cy="16.7" r="2"/><circle cx="8.2" cy="16.7" r="2"/><circle cx="5.9" cy="9.5" r="2"/><circle cx="12" cy="11.5" r="1" fill="currentColor"/>',
+  mp_connector:'<rect x="2.5" y="8" width="6" height="8" rx="1"/><rect x="15.5" y="8" width="6" height="8" rx="1"/><path d="M8.5 12h7"/><circle cx="8.5" cy="12" r="1.2"/><circle cx="15.5" cy="12" r="1.2"/>',
+  mp_terrain:'<path d="M2 19 8 9l4 5 3-4 7 9z"/><path d="M6.5 11.5 8 13l1.5-1.5"/>',
+  mp_path:'<path d="M9 3 5 21M15 3l4 18M12 5v2M12 10v3M12 16v3"/>',
+  mp_water:'<path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/>',
+  mp_cliff:'<path d="M3 21V9l3-2 2 3 3-6 3 4 2-2 5 4v11z"/><path d="M3 14h6l2 2h5l5-2"/>',
+  mp_scatter:'<circle cx="6" cy="7" r="1.6"/><circle cx="14" cy="5" r="1.6"/><circle cx="18" cy="11" r="1.6"/><circle cx="9" cy="13" r="1.6"/><circle cx="15" cy="18" r="1.6"/><circle cx="5" cy="19" r="1.6"/>',
+  mp_symmetry:'<path d="M12 2.5v19" stroke-dasharray="2 2"/><path d="M9 7c-3 0-5 2.2-5 5s2 5 5 5z"/><path d="M15 7c3 0 5 2.2 5 5s-2 5-5 5z" stroke-dasharray="2.2 1.8"/>',
+  mp_inflate:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3m0 0-1.5-1.5M12 5.5l1.5-1.5M12 21.5v-3m0 0-1.5 1.5m1.5-1.5 1.5 1.5M2.5 12h3m0 0L4 10.5M5.5 12 4 13.5M21.5 12h-3m0 0 1.5-1.5M18.5 12l1.5 1.5"/>',
+  mp_blob:'<path d="M12 3c4 0 8 2.5 8 7 0 3-2 3.5-2 6s-2.5 5-6.5 5S4 18.5 4 14.5 7 11 6 8s2-5 6-5z"/>',
+  mp_limb:'<path d="M5 20c0-6 2-9 6-11s5-4 5-6"/><path d="M9.5 21c0-5 1.5-7 4.5-9S19 8 19 4"/>',
+  mp_creature:'<path d="M6 9 4 3l5 4M18 9l2-6-5 4"/><path d="M12 7c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7z"/><circle cx="9.5" cy="13" r="1" fill="currentColor"/><circle cx="14.5" cy="13" r="1" fill="currentColor"/>'
+});
+const MP_PACKS=[
+  {id:'nature',n:'Nature',ic:'pk_nature',c:'#6cc070',for:'Trees, plants, bushes, leaves, grass and rocks',d:'Grow branching trees, add leaves that follow the branches, cover ground in grass and flowers, and drop in rocks.',tools:['tree','branch','leaf','foliage','grass','rock']},
+  {id:'arch',n:'Architecture',ic:'pk_arch',c:'#f2a65a',for:'Buildings, houses and structures',d:'Draw walls, top them with a roof, add windows and doors straight into the walls, and build stairs and floors.',tools:['wall','roof','window','door','stairs','floor']},
+  {id:'mech',n:'Mechanical',ic:'pk_mech',c:'#7aa7ff',for:'Machines, devices and manufactured parts',d:'Gears, pipes, bolts, screws and springs, rings of cylinders, and connectors that join two parts.',tools:['gear','pipe','bolt','spring','cylarr','connector']},
+  {id:'env',n:'Environment',ic:'pk_env',c:'#4fc3c8',for:'Low-poly landscapes and scenery',d:'Make terrain, lay roads and trails over it, add water and cliffs, and scatter your own objects across a surface.',tools:['terrain','path','water','cliff','scatter']},
+  {id:'org',n:'Organic Modeling',ic:'pk_org',c:'#e8718d',for:'Creatures, characters and organic forms',d:'Start creatures from editable parts, grow limbs along a path, puff shapes up and keep both sides symmetrical.',tools:['creature','limb','blob','inflate','symmetry']}
+];
+const MP_PK=Object.fromEntries(MP_PACKS.map(p=>[p.id,p]));
+/* param kinds: n slider · seg buttons · sel dropdown · chk checkbox · col colour.  adv = under “More settings”. */
+const NN=(k,l,min,max,step,v,x)=>Object.assign({k,l,t:'n',min,max,step,v},x||{});
+const SG=(k,l,o,v,x)=>Object.assign({k,l,t:'seg',o,v},x||{});
+const SE=(k,l,o,v,x)=>Object.assign({k,l,t:'sel',o,v},x||{});
+const CK=(k,l,v,x)=>Object.assign({k,l,t:'chk',v},x||{});
+const CO=(k,l,v,x)=>Object.assign({k,l,t:'col',v},x||{});
+const ADV={adv:true};
+const MPT={
+ /* ---------- Nature ---------- */
+ tree:{pack:'nature',n:'Tree Generator',nm:'Tree',kind:'place',col:'#7a5236',d:'Grow a whole tree from the Branch tool: a tapering trunk, branches that split and thin out, and leaves.',how:'Click the ground or any surface to plant a tree. Drag while clicking to set its height.',drag:['height',1.4,1,30],
+  P:[SE('shape','Overall shape',[['round','Round'],['tall','Tall'],['wide','Wide'],['pine','Pine'],['bush','Bush'],['weeping','Weeping'],['palm','Palm']],'round'),NN('height','Height',1,30,0.1,6),NN('trunk','Trunk thickness',0.05,2,0.01,0.35),NN('branches','Branch count',1,10,1,5),NN('dist','Branch distribution',0,1,0.05,0.5,{tip:'Low: branches only near the top. High: branches start low on the trunk.'}),NN('levels','Branching levels',1,3,1,2,{if:p=>p.shape!=='pine'&&p.shape!=='palm'}),
+   SG('leafStyle','Leaves',[['clusters','Clusters'],['leaves','Single leaves'],['none','None']],'clusters',{if:p=>p.shape!=='pine'}),NN('leafSize','Leaf size',0.1,3,0.05,0.9,{if:p=>p.leafStyle!=='none'||p.shape==='pine'}),CO('leafCol','Leaf colour','#5aa35a',{if:p=>p.leafStyle!=='none'||p.shape==='pine'}),NN('rand','Randomness',0,1,0.05,0.3),
+   NN('leafDensity','Leaf density',1,4,1,1,Object.assign({if:p=>p.leafStyle!=='none'&&p.shape!=='pine'},ADV)),NN('taper','Taper strength',0.2,3,0.05,1,ADV),NN('sides','Sides (low poly)',3,10,1,5,ADV)],
+  gen:(p,s)=>MPG.tree(p,s)},
+ branch:{pack:'nature',n:'Branch',kind:'path',col:'#8a5a3b',plane:'up',d:'Draw a path and Vexel grows a branch along it — thick at the start, thinner toward the tip, splitting into smaller branches.',how:'Click to place points along the branch, then press Enter. Start on an existing branch or tree to grow a new limb from it.',
+  P:[NN('t0','Starting thickness',0.02,2,0.01,0.3),NN('t1','Ending thickness',0.005,0.5,0.005,0.03),NN('taper','Taper strength',0.2,3,0.05,1,{tip:'How quickly it thins out. Higher keeps it thick for longer, then thins near the tip.'}),NN('levels','Branching levels',0,4,1,2),NN('count','Branch count',0,8,1,3,{tip:'Side branches on each branch'}),NN('len','Branch length',0.1,1.2,0.05,0.55),NN('curve','Branch curvature',-1,1,0.05,0.3,{tip:'Bend side branches up (positive) or let them droop (negative)'}),NN('angle','Branch angle',5,90,1,40),NN('spread','Branch spread',0.1,1,0.05,0.6,{tip:'How much of each branch grows side branches'}),NN('rand','Randomness',0,1,0.05,0.3),
+   SG('leaves','Leaves',[['none','None'],['clusters','Clusters'],['leaves','Single leaves']],'none'),NN('leafSize','Leaf size',0.1,3,0.05,0.6,{if:p=>p.leaves!=='none'}),CO('leafCol','Leaf colour','#5aa35a',{if:p=>p.leaves!=='none'}),NN('sides','Sides (low poly)',3,10,1,6,ADV)],
+  gen:(p,s)=>MPG.branch(p,s)},
+ leaf:{pack:'nature',n:'Leaf Generator',nm:'Leaves',kind:'place',col:'#5aa35a',d:'Make single leaves or bunches of them. Click a branch or tree and the leaves grow along its branches.',how:'Click the ground to place leaves — or click a branch or tree to cover its branches with leaves that follow them.',
+  P:[SE('shape','Leaf shape',[['oval','Oval'],['pointed','Pointed'],['round','Round'],['heart','Heart'],['maple','Maple'],['needle','Needle']],'oval'),SG('arrange','Arrangement',[['single','Single'],['cluster','Bunch'],['along','On a stem'],['spray','Spray']],'cluster'),NN('count','How many',1,40,1,6,{tip:'On a branch: leaves per branch tip'}),NN('size','Leaf size',0.05,3,0.05,0.6),NN('rot','Rotation',0,360,5,0),NN('rotVar','Random rotation',0,1,0.05,0.3),NN('droop','Droop',-1,1,0.05,0.3),NN('fold','Fold',0,1,0.05,0.3),
+   NN('spread','Spread',0.2,3,0.05,1,{if:p=>p.arrange==='along'||p.arrange==='spray'}),CK('stem','Stem',true,{if:p=>p.arrange==='along'}),NN('sizeVar','Size variety',0,0.8,0.05,0.25,ADV)],
+  gen:(p,s,c)=>MPG.leaves(p,c)},
+ foliage:{pack:'nature',n:'Foliage Scatter',nm:'Foliage',kind:'surface',col:'#5fa444',d:'Spread grass, flowers, leaves or pebbles over a surface — with as much randomness as you like.',how:'Hover a surface to preview, then click it. Works on terrain, floors, hills — anything.',
+  P:[SE('item','What to spread',[['grass','Grass tufts'],['flowers','Flowers'],['leaves','Fallen leaves'],['pebbles','Pebbles'],['bushes','Little bushes'],['mixed','A mix']],'grass'),NN('density','Density',0.2,20,0.1,3,{tip:'Items per square stud'}),NN('scale','Size',0.2,4,0.05,1),NN('scaleVar','Size variety',0,1,0.05,0.4),NN('rotVar','Random turn',0,1,0.05,1),NN('slope','Steepest slope',0,90,1,40,{tip:'Nothing grows on surfaces steeper than this'}),CK('align','Lean with the surface',true),
+   CO('col','Colour','#5fa444',{if:p=>['grass','leaves','bushes','mixed'].includes(p.item)}),SE('flowerCol','Flower colour',[['mixed','Mixed'],['#f2d16b','Yellow'],['#e8718d','Pink'],['#ffffff','White'],['#a38cf0','Purple'],['#f2a65a','Orange']],'mixed',{if:p=>p.item==='flowers'||p.item==='mixed'})],
+  gen:(p,s)=>MPG.scatterItems(p,mpLocalSamples(s))},
+ grass:{pack:'nature',n:'Grass Generator',nm:'Grass',kind:'place',col:'#5fa444',d:'A patch of low-poly grass blades with natural height variation.',how:'Click to place a patch. Drag while clicking to set its size.',drag:['width',2,0.5,60,['depth']],
+  P:[SG('patch','Patch shape',[['square','Square'],['circle','Round']],'square'),NN('width','Width',0.5,60,0.1,3),NN('depth','Depth',0.5,60,0.1,3),NN('height','Blade height',0.05,3,0.05,0.5),NN('blade','Blade width',0.01,0.3,0.005,0.06),NN('density','Density',1,60,1,12,{tip:'Blades per square stud (up to 3,000 per patch)'}),NN('vary','Height variation',0,1,0.05,0.4),NN('lean','Lean',0,1,0.05,0.3),CO('col','Grass colour','#5fa444'),
+   CO('tipCol','Tip colour','#9ccc6a',ADV),CK('ground','Soil underneath',false,ADV)],
+  gen:p=>MPG.grass(p)},
+ rock:{pack:'nature',n:'Rock Generator',nm:'Rock',kind:'place',col:'#8a8580',d:'Chunky low-poly rocks and boulders — no two alike.',how:'Click to place a rock. Drag while clicking to set its size.',drag:['size',0.8,0.1,20],
+  P:[NN('size','Size',0.1,20,0.05,1),SG('detail','Polygon detail',[[0,'Low'],[1,'Medium'],[2,'High']],1),NN('irr','Irregularity',0,1,0.05,0.35),NN('sx','Width',0.3,3,0.05,1.2),NN('sy','Height',0.3,3,0.05,0.7),NN('sz','Depth',0.3,3,0.05,1),NN('flat','Flat bottom',0,0.9,0.05,0.3)],
+  gen:p=>MPG.rock(p)},
+ /* ---------- Architecture ---------- */
+ wall:{pack:'arch',n:'Wall Generator',nm:'Wall',kind:'path',col:'#e9e4da',plane:'flat',closable:true,snap:true,d:'Draw a path and walls rise along it — straight runs and angled corners join cleanly.',how:'Click corner points on the ground, then Enter. Click the first point again to close the room. Hold Shift to keep angles to 15° steps.',
+  P:[NN('height','Wall height',0.2,30,0.1,3),NN('thick','Wall thickness',0.05,3,0.01,0.3),SG('align','Path runs along',[['center','Middle'],['left','Inside'],['right','Outside']],'center',ADV),CK('trim','Trim along the top',false),CO('trimCol','Trim colour','#e9e4da',{if:p=>p.trim})],
+  gen:(p,s)=>MPG.wall(p,s)},
+ roof:{pack:'arch',n:'Roof Generator',nm:'Roof',kind:'target',col:'#b5523b',d:'Put a roof on any building: flat, sloped, gabled, hipped, pyramid or dome. It sizes itself to fit.',how:'Click a building (or walls) to put a roof on top — it sizes itself. Or click the ground for a free-standing roof.',
+  P:[SE('type','Roof shape',[['gable','Gabled'],['hip','Hipped'],['flat','Flat'],['shed','Sloped (one side)'],['pyramid','Pyramid'],['dome','Dome']],'gable'),NN('pitch','Height',0.2,15,0.05,2,{if:p=>p.type!=='flat'}),NN('thick','Thickness',0.03,1,0.01,0.2),NN('over','Overhang',0,3,0.05,0.3),CK('fill','Fill in the ends',true,{if:p=>p.type==='gable'||p.type==='shed'}),CK('parapet','Low wall around the edge',false,{if:p=>p.type==='flat'}),CO('fillCol','End colour','#e9e4da',{if:p=>(p.type==='gable'||p.type==='shed')&&p.fill}),
+   NN('w','Width',0.5,80,0.1,6),NN('d','Depth',0.5,80,0.1,6),NN('sides','Dome sides',6,24,1,10,Object.assign({if:p=>p.type==='dome'},ADV))],
+  gen:p=>MPG.roof(p)},
+ window:{pack:'arch',n:'Window Generator',nm:'Window',kind:'face',col:'#f4f1ea',d:'Click a wall to add a window — it lines up with the wall and can cut a real opening through it.',how:'Hover a wall to see the window, then click to add it. Turn off “Cut an opening” to just stick it on.',
+  P:[SE('style','Style',[['double','Two panes'],['single','One pane'],['quad','Four panes'],['grid','Grid'],['cross','Cross'],['arched','Arched'],['round','Round']],'double'),NN('w','Width',0.2,8,0.05,1.2),NN('h','Height',0.2,8,0.05,1.4,{if:p=>p.style!=='round'}),NN('frame','Frame thickness',0.02,0.5,0.01,0.1),NN('depth','Frame depth',0.05,1,0.01,0.2),CK('sill','Window sill',true),CK('shutters','Shutters',false),CO('glassCol','Glass colour','#9fd3e6'),
+   CK('cut','Cut an opening in the wall',true),CK('center','Snap to the middle of the wall face',false,ADV),CO('shutterCol','Shutter colour','#3d6b8c',Object.assign({if:p=>p.shutters},ADV)),NN('sides','Arch smoothness',6,24,1,10,Object.assign({if:p=>p.style==='arched'||p.style==='round'},ADV))],
+  gen:p=>MPG.windowM(p)},
+ door:{pack:'arch',n:'Door Generator',nm:'Door',kind:'face',col:'#9a6b43',d:'Doors with frames, panels and handles. Click a wall and it stands on the floor with an opening cut behind it.',how:'Hover a wall and click to add a door — it lines up with the bottom of the wall. Click the ground for a free-standing door.',
+  P:[SE('style','Style',[['panels','Panels'],['plain','Plain'],['glass','Glass window'],['planks','Planks'],['arched','Arched']],'panels'),NN('w','Width',0.4,6,0.05,1.1),NN('h','Height',1,8,0.05,2.2),NN('thick','Thickness',0.03,0.4,0.01,0.1),NN('frame','Frame width',0.03,0.5,0.01,0.12),NN('depth','Frame depth',0.05,1,0.01,0.25),CK('double','Double door',false),CK('handle','Handles',true),CK('step','Door step',false),CO('frameCol','Frame colour','#e9e4da'),CK('cut','Cut an opening in the wall',true)],
+  gen:p=>MPG.door(p)},
+ stairs:{pack:'arch',n:'Stair Generator',nm:'Stairs',kind:'place',col:'#b8b0a2',d:'Straight or spiral stairs built from steps you can count — with railings if you want them.',how:'Click to place the stairs. Turn them with [ and ] before you click.',
+  P:[SG('type','Type',[['straight','Straight'],['spiral','Spiral']],'straight'),NN('steps','Step count',1,60,1,8),NN('width','Width',0.3,10,0.05,2,{if:p=>p.type!=='spiral'}),NN('radius','Radius',0.5,10,0.05,1.6,{if:p=>p.type==='spiral'}),NN('rise','Step height',0.05,1,0.01,0.25),NN('run','Step depth',0.1,1.5,0.01,0.3,{if:p=>p.type!=='spiral'}),NN('turn','How far it turns (°)',90,720,15,270,{if:p=>p.type==='spiral'}),CK('solid','Solid underneath',true,{if:p=>p.type!=='spiral'}),CK('rail','Railings',false),CO('railCol','Railing colour','#5b6270',{if:p=>p.rail})],
+  gen:p=>MPG.stairs(p)},
+ floor:{pack:'arch',n:'Floor Generator',nm:'Floor',kind:'target',col:'#c9b38f',d:'Make a floor from a drawn outline or from walls — or drag one out on the ground. Split it into tiles if you like.',how:'Click a closed drawing or a room of walls to fill it with a floor. Or drag on the ground to draw a rectangle.',drag:'rect',
+  P:[NN('thick','Thickness',0.02,2,0.01,0.2),NN('div','Subdivisions',1,24,1,1,{tip:'Split the floor into tiles'}),CK('checker','Checker tiles',false,{if:p=>p.div>1}),CO('col2','Second tile colour','#5b6270',{if:p=>p.div>1&&p.checker}),NN('w','Width',0.5,100,0.1,6,ADV),NN('d','Depth',0.5,100,0.1,6,ADV)],
+  gen:(p,s)=>MPG.floor(p,s)},
+ /* ---------- Mechanical ---------- */
+ gear:{pack:'mech',n:'Gear Generator',nm:'Gear',kind:'place',col:'#a0a7b4',d:'Gears with any number of teeth, a centre hole and a hub.',how:'Click to place a gear. Drag while clicking to set its size.',drag:['radius',1,0.2,20],
+  P:[NN('teeth','Tooth count',4,64,1,12),NN('radius','Radius',0.2,20,0.05,1.5),NN('thick','Thickness',0.05,4,0.01,0.4),NN('depth','Tooth depth',0.05,3,0.01,0.25),NN('toothW','Tooth width',0.15,0.85,0.01,0.5),NN('hole','Centre hole',0,10,0.05,0.3),CK('hub','Hub',true),SG('face','Facing',[['front','Standing up'],['up','Lying flat']],'front'),NN('tip','Tooth tip width',0.2,1,0.05,0.7,ADV),NN('sides','Hub sides',6,32,1,12,ADV)],
+  gen:p=>MPG.gear(p)},
+ pipe:{pack:'mech',n:'Pipe Generator',nm:'Pipe',kind:'path',col:'#7d8a96',plane:'flat',closable:true,d:'Draw a path and a pipe follows it, with rounded bends and optional flanges.',how:'Click points along the pipe, then Enter. Switch to “Upright” at the top to draw up and down.',
+  P:[NN('radius','Thickness',0.02,3,0.01,0.25),NN('sides','Sides (low poly)',3,24,1,8),NN('bend','Bend size',0,6,0.1,2,{tip:'How wide the bends curve'}),NN('bendSegs','Bend smoothness',0,8,1,3),SG('ends','Ends',[['plain','Plain'],['flange','Flanges']],'plain'),CK('hollow','Hollow',false),NN('wall','Wall thickness',0.01,1,0.01,0.05,{if:p=>p.hollow}),CK('joints','Joint balls',false,ADV),CO('flangeCol','Flange colour','#5b6270',Object.assign({if:p=>p.ends==='flange'||p.joints},ADV))],
+  gen:(p,s)=>MPG.pipe(p,s)},
+ bolt:{pack:'mech',n:'Bolt and Screw Generator',nm:'Bolt',kind:'place',col:'#b9bec6',d:'Bolts, screws and similar fasteners with real heads, threads and tips.',how:'Click to place one. Use Rotate afterwards to lay it into a hole.',
+  P:[SG('kind','Type',[['bolt','Bolt'],['screw','Screw']],'bolt'),NN('length','Length',0.2,12,0.05,2),NN('diam','Diameter',0.05,3,0.01,0.4),SE('head','Head shape',[['hex','Hex'],['square','Square'],['round','Round'],['flat','Flat'],['countersunk','Countersunk']],'hex'),NN('headSize','Head size',1.1,3,0.05,1.8),NN('headH','Head height',0.05,2,0.01,0.3),NN('threads','Threads',0,30,1,8),SG('tip','Tip',[['flat','Flat'],['point','Pointed']],'flat',{if:p=>p.kind!=='screw'}),CK('washer','Washer',false),CK('nut','Nut',false,{if:p=>p.kind!=='screw'}),NN('sides','Sides (low poly)',4,24,1,8,ADV)],
+  gen:p=>MPG.bolt(p)},
+ spring:{pack:'mech',n:'Spring Generator',nm:'Spring',kind:'place',col:'#c9a227',d:'Coiled springs — set the radius, number of coils, wire thickness and height.',how:'Click to place a spring.',
+  P:[NN('radius','Radius',0.05,6,0.01,0.6),NN('coils','Coils',0.5,30,0.5,6),NN('wire','Wire thickness',0.01,0.6,0.005,0.08),NN('height','Height',0.1,25,0.05,2.5),NN('sides','Wire sides',3,12,1,6),CK('flatEnds','Flat ends',false),NN('seg','Smoothness',4,24,1,10,ADV)],
+  gen:p=>MPG.spring(p)},
+ cylarr:{pack:'mech',n:'Cylinder Array',nm:'Cylinder ring',kind:'place',col:'#a0a7b4',d:'Evenly spaced cylinders around an axis — engine cylinders, pillars, posts, rollers.',how:'Click to place the ring. Drag while clicking to set the ring radius.',drag:['ring',1,0.1,30],
+  P:[NN('count','Count',1,64,1,8),NN('ring','Ring radius',0.1,30,0.05,1.5),NN('r','Cylinder radius',0.02,4,0.01,0.2),NN('h','Height',0.05,25,0.05,1),NN('sides','Sides (low poly)',3,24,1,8),SG('axis','Around',[['y','Up axis'],['x','X axis'],['z','Z axis']],'y'),SE('hub','Join them with',[['none','Nothing'],['disc','A disc'],['ring','Two rings'],['axle','A centre axle']],'none'),NN('tilt','Tilt outward',-60,60,1,0),NN('offset','Start angle',0,360,5,0,ADV),CO('hubCol','Hub colour','#5b6270',Object.assign({if:p=>p.hub!=='none'},ADV))],
+  gen:p=>MPG.cylArray(p)},
+ connector:{pack:'mech',n:'Mechanical Connector',nm:'Connector',kind:'pair',col:'#7d8a96',d:'Join two objects with a rod, beam, piston, chain or spring.',how:'Click one object, then another — the connector joins them. Or Shift-select two objects and press Connect.',
+  P:[SE('style','Style',[['rod','Rod'],['beam','Beam'],['piston','Piston'],['chain','Chain'],['spring','Spring']],'rod'),NN('thick','Thickness',0.02,2,0.01,0.15),SE('ends','Ends',[['none','None'],['plates','Plates'],['balls','Ball joints']],'plates'),CK('surface','Start at the surfaces',true,{tip:'Off: join the centres'}),NN('sides','Sides (low poly)',3,24,1,8,ADV),CO('endCol','End colour','#5b6270',Object.assign({if:p=>p.ends!=='none'||p.style==='piston'},ADV))],
+  gen:(p,s)=>MPG.connector(p,s)},
+ /* ---------- Environment ---------- */
+ terrain:{pack:'env',n:'Terrain Generator',nm:'Terrain',kind:'place',col:'#4f8f3f',d:'Low-poly landscapes: hills, a mountain, a valley, an island or a plateau. Sculpt it afterwards if you like.',how:'Click to place the terrain. Drag while clicking to set its size.',drag:['size',2,2,200],
+  P:[SE('shape','Shape',[['hills','Rolling hills'],['mountain','Mountain'],['valley','Valley'],['island','Island'],['plateau','Plateau'],['flat','Nearly flat']],'hills'),NN('size','Size',2,200,0.5,20),NN('height','Height',0,60,0.1,4),NN('vary','Variation',0,1,0.05,0.5),NN('res','Detail',2,64,1,16),CK('colorize','Colour by height',true),CK('solid','Solid base',true),
+   CO('c1','Low ground','#4f8f3f',Object.assign({if:p=>p.colorize},ADV)),CO('c2','Hills','#6b9e45',Object.assign({if:p=>p.colorize},ADV)),CO('c3','Slopes','#8a7a5a',Object.assign({if:p=>p.colorize},ADV)),CO('c4','Rock','#9a9590',Object.assign({if:p=>p.colorize},ADV)),CO('c5','Peaks','#f2f2f0',Object.assign({if:p=>p.colorize},ADV))],
+  gen:p=>MPG.terrain(p)},
+ path:{pack:'env',n:'Path Generator',nm:'Path',kind:'path',plane:'flat',closable:true,d:'Draw a road, walkway or trail and it follows the ground beneath it.',how:'Click points along the path, then Enter. It drapes over terrain and floors underneath.',colFor:p=>({road:'#4a4d55',walk:'#b8b0a2',trail:'#8a6a48'})[p.style]||'#4a4d55',
+  P:[SG('style','Type',[['road','Road'],['walk','Walkway'],['trail','Trail']],'road'),NN('width','Width',0.2,30,0.1,2.5),NN('thick','Thickness',0.02,1,0.01,0.1),NN('curve','Curvature',0,1,0.05,0.6,{tip:'0 keeps sharp corners, 1 is smooth'}),CK('lines','Centre line',true,{if:p=>p.style==='road'}),CK('curbs','Curbs',false),CK('drape','Follow the ground',true),NN('rough','Edge roughness',0,1,0.05,0.6,Object.assign({if:p=>p.style==='trail'},ADV))],
+  gen:(p,s,c)=>MPG.road(p,s,c)},
+ water:{pack:'env',n:'Water Surface Generator',nm:'Water',kind:'place',col:'#2b6e8c',d:'Lakes, ponds and seas with gentle low-poly waves and a real water material.',how:'Click to place water. Drag while clicking to set its size.',drag:['w',2,0.5,300,['d']],
+  P:[SG('shape','Shape',[['rect','Rectangle'],['circle','Round'],['pond','Pond']],'rect'),NN('w','Width',0.5,300,0.1,8),NN('d','Depth',0.5,300,0.1,8),NN('waves','Waves',0,1,0.01,0.08),NN('detail','Detail',1,32,1,8),NN('thick','Thickness',0.02,2,0.01,0.15),SG('mat','Looks like',[['water','Water'],['ice','Ice'],['flat','Flat colour']],'water')],
+  gen:p=>MPG.water(p)},
+ cliff:{pack:'env',n:'Cliff Generator',nm:'Cliff',kind:'place',col:'#8a8580',d:'Rocky cliffs and ledges in layers — straight, curved or around a corner.',how:'Click to place a cliff. Turn it with [ and ] before you click.',
+  P:[SG('shape','Shape',[['straight','Straight'],['curved','Curved'],['corner','Corner']],'straight'),NN('w','Width',1,60,0.1,8),NN('h','Height',0.5,40,0.1,5),NN('d','Depth',0.3,10,0.05,2),NN('irr','Irregularity',0,1,0.05,0.5),NN('layers','Rock layers',1,12,1,3),NN('cols','Detail',2,40,1,6),CO('topCol','Top colour','#5f8f45')],
+  gen:p=>MPG.cliff(p)},
+ scatter:{pack:'env',n:'Scatter Tool',nm:'Scatter',kind:'scatter',d:'Spread copies of your own objects — trees, rocks, bushes — across a surface or an area of ground.',how:'Pick the objects to scatter, then click a surface (or the ground) to spread copies over it.',
+  P:[NN('count','How many',1,300,1,12),NN('radius','Area on the ground',0.5,150,0.5,8,{tip:'Used when you click the ground instead of an object'}),NN('smin','Smallest size',0.1,3,0.05,0.8),NN('smax','Largest size',0.1,4,0.05,1.25),CK('spin','Random turn',true),CK('align','Lean with the surface',false),NN('spacing','Keep apart by',0,20,0.1,0.8),CK('linked','Keep copies linked',false,{tip:'Linked copies share their shape and colour — but also one size'})]},
+ /* ---------- Organic ---------- */
+ creature:{pack:'org',n:'Creature Part Generator',nm:'Creature part',kind:'place',col:'#e8a87c',d:'Editable starting shapes for heads, bodies, tails, horns, ears, snouts, wings and legs.',how:'Pick a part, then click to place it. Stick parts together, then group them.',
+  P:[SE('part','Part',[['head','Head'],['body','Body'],['tail','Tail'],['horn','Horn'],['ear','Ear'],['snout','Snout'],['wing','Wing'],['leg','Leg']],'head'),NN('size','Size',0.1,10,0.05,1),NN('wide','Width',0.3,3,0.05,1),NN('tall','Height',0.3,3,0.05,1),NN('long','Length',0.3,3,0.05,1),NN('curl','Curl',0,1,0.05,0.4,{if:p=>['tail','horn','leg'].includes(p.part)}),NN('taper','Taper',0,1,0.05,0.4,{if:p=>p.part==='head'||p.part==='body'}),NN('belly','Belly',0,1,0.05,0.2,{if:p=>p.part==='body'}),CK('snout','Snout',false,{if:p=>p.part==='head'}),CK('eyes','Eyes',true,{if:p=>p.part==='head'||p.part==='snout'}),CO('eyeCol','Eye colour','#20202a',{if:p=>(p.part==='head'||p.part==='snout')&&p.eyes}),NN('lift','Wing lift',0,1,0.05,0.25,{if:p=>p.part==='wing'}),NN('sides','Sides (low poly)',4,16,1,8,ADV)],
+  gen:p=>MPG.creature(p)},
+ limb:{pack:'org',n:'Low Poly Limb Generator',nm:'Limb',kind:'path',col:'#e8a87c',plane:'up',d:'Draw a path and a simple limb grows along it — tapering, with soft joints where the path bends.',how:'Click points from the shoulder to the hand or foot, then Enter.',
+  P:[NN('t0','Start thickness',0.02,3,0.01,0.35),NN('t1','End thickness',0.01,2,0.01,0.18),NN('taper','Taper strength',0.2,3,0.05,1),NN('bulge','Joint bulge',0,1,0.05,0.25),SE('tip','End',[['round','Rounded'],['point','Pointed'],['flat','Flat'],['paw','Paw']],'round'),NN('sides','Sides (low poly)',3,12,1,6),NN('seg','Segment length',0.1,2,0.05,0.4),CK('smooth','Smooth path',true),CK('startCap','Rounded start',true)],
+  gen:(p,s)=>MPG.limb(p,s)},
+ blob:{pack:'org',n:'Organic Shape Generator',nm:'Organic shape',kind:'place',col:'#a38cf0',d:'Rounded, lumpy low-poly forms — a quick start for bodies, stones, clouds and blobs.',how:'Click to place a shape. Drag while clicking to set its size.',drag:['size',0.8,0.1,20],
+  P:[NN('size','Size',0.1,20,0.05,1),SG('detail','Detail',[[1,'Low'],[2,'Medium'],[3,'Smooth']],2),NN('lump','Lumpiness',0,1,0.05,0.35),NN('sx','Width',0.3,3,0.05,1),NN('sy','Height',0.3,3,0.05,1),NN('sz','Depth',0.3,3,0.05,1),CK('sym','Symmetrical',false),CK('flat','Flat bottom',false)],
+  gen:p=>MPG.blob(p)},
+ inflate:{pack:'org',n:'Surface Inflate',kind:'op',d:'Puff out what you picked — or round it off — without adding faces, so it stays low poly.',how:'Pick an object (or some faces or points), then drag left and right on the model, or use the slider at the top. Enter applies.',
+  P:[NN('amount','Amount',-1,1,0.01,0.3),SG('mode','How',[['normals','Puff out'],['sphere','Round off']],'normals'),CK('soft','Soft edges',true,{tip:'When you picked part of a model, nearby points follow gently'})]},
+ symmetry:{pack:'org',n:'Symmetry Generator',nm:'Symmetry',kind:'op',d:'Make a model symmetrical: keep one half, mirror it, and from then on editing one side updates the other.',how:'Click an object, choose the side to keep, then press Make symmetrical.',
+  P:[SG('axis','Mirror across',[[0,'Left / right'],[1,'Top / bottom'],[2,'Front / back']],0),SG('keep','Keep the',[[1,'+ side'],[0,'– side']],1),CK('live','Keep both sides in sync while editing',true)]}
+};
+const MP_IDS=Object.keys(MPT).map(k=>'mp_'+k);
+const mpKey=t=>String(t||'').startsWith('mp_')?t.slice(3):null;
+const mpIsTool=t=>!!MPT[mpKey(t)];
+const mpIsObj=s=>!!(s&&s.src&&s.src.type==='mp'&&MPT[s.src.g]);
+/* register with the tool system: search, side panel, subbar */
+Object.entries(MPT).forEach(([k,T])=>{const id='mp_'+k;ALLT.set(id,[id,T.n,T.d,'','Modpack:'+T.pack]);XTOOL_IDS.push(id);XMODES[id]=k==='inflate'?['object','vert','edge','face']:['object'];});
+Object.assign(SYN,{'Tree Generator':'forest oak pine palm bush plant nature leaves trunk','Branch':'tree limb twig wood nature','Leaf Generator':'leaves foliage plant nature','Foliage Scatter':'grass flowers plants cover ground nature spread','Grass Generator':'lawn field meadow nature','Rock Generator':'stone boulder pebble nature',
+  'Wall Generator':'house building room architecture','Roof Generator':'house building gable hip dome architecture','Window Generator':'house glass pane opening architecture','Door Generator':'house entrance opening architecture','Stair Generator':'stairs steps staircase spiral architecture','Floor Generator':'tiles slab ground building architecture',
+  'Gear Generator':'cog wheel teeth machine mechanical','Pipe Generator':'tube plumbing machine mechanical','Bolt and Screw Generator':'nut fastener hardware mechanical','Spring Generator':'coil helix mechanical','Cylinder Array':'pistons pillars ring engine mechanical','Mechanical Connector':'rod beam piston chain join link mechanical',
+  'Terrain Generator':'landscape ground hills mountain island environment','Path Generator':'road street trail walkway environment','Water Surface Generator':'lake pond sea ocean river environment','Cliff Generator':'rock wall ledge canyon environment','Scatter Tool':'distribute spread place copies forest environment',
+  'Creature Part Generator':'animal monster character head body tail horn ear wing leg organic','Low Poly Limb Generator':'arm leg tentacle organic','Organic Shape Generator':'blob cloud body organic','Surface Inflate':'puff round bulge organic sculpt','Symmetry Generator':'mirror symmetrical organic','Modpacks':'packs add-ons extensions tools collections nature architecture mechanical environment organic'});
+
+/* ---------- state ---------- */
+let mpS=Object.assign({cur:null,on:false,keep:false,seen:false},LS.get('vexel.mp',{}));
+const mpSave=()=>LS.set('vexel.mp',mpS);
+let mpDefs=LS.get('vexel.mpDef',{})||{};
+let mpDraft=null,mpGhost=null,mpGhostKey='',mpDrag=null,mpRot=0,mpOp=null,mpScat={items:[],mode:'pick'},mpPair=null,mpHov=null,mpLastEv=null,mpFx=null,mpCutBusy=false;
+const mpGhostMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.62,depthWrite:false,roughness:.8,emissive:0x2a1a55,emissiveIntensity:.35});
+const mpGhostTop=mpGhostMat.clone();mpGhostTop.depthTest=false;mpGhostTop.opacity=.72;
+const mpLineMat=lineMat(0x8a5cff,2.5,{depthTest:false});
+function mpDefaults(k){const T=MPT[k],p={};T.P.forEach(q=>p[q.k]=q.v);p.seed=1+(Math.random()*9999|0);return Object.assign(p,clone(mpDefs[k]||{}),{seed:(mpDefs[k]&&mpDefs[k].seed)||p.seed});}
+const mpCur={};/* settings for the next thing each tool makes */
+function mpP(k){if(!mpCur[k])mpCur[k]=mpDefaults(k);return mpCur[k];}
+function mpRemember(k){const p=mpP(k);mpDefs[k]=clone(p);LS.set('vexel.mpDef',mpDefs);}
+
+/* ---------- running a generator ---------- */
+function mpCtx(o,s,pos){const c={};
+  if(s.follow){const par=byId(s.follow);const ps=par&&geoSrc(par);if(ps&&mpIsObj(ps)&&!ps.edited)c.limbs=mpLimbs(ps.src);else if(s.limbs)c.limbs=s.limbs;}
+  if(s.g==='path'&&s.p.drape){const O=o?new THREE.Vector3(...o.pos):new THREE.Vector3(...(pos||[0,0,0])),skip=o?o.id:null,rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0),meshes=visibleMeshes().filter(m=>m.userData.id!==skip&&!(byId(m.userData.id)&&mpIsObj(geoSrc(byId(m.userData.id)))&&geoSrc(byId(m.userData.id)).src.g==='path'));
+    c.drape=q=>{rc.set(new THREE.Vector3(q[0]+O.x,O.y+q[1]+60,q[2]+O.z),dn);const h=rc.intersectObjects(meshes,false)[0];return h?h.point.y-O.y:null;};}
+  return c;}
+function mpLimbs(src){const p=src.p;if(src.g==='tree')return MPG.treeLimbs(p,src);if(src.g==='branch')return MPG.skeleton(p,[{pts:src.pts,ra:1}].concat((src.extra||[]).map(e=>({pts:e.pts,ra:e.ra||0.6}))));return null;}
+function mpGen(s,o,pos){const T=MPT[s.g];try{const m=T.gen(s.p,s,mpCtx(o,s,pos));if(m&&m.faces&&m.faces.length){if(T.kind==='place'&&!s.follow){let my=Infinity;m.verts.forEach(v=>{if(v[1]<my)my=v[1];});if(isFinite(my)&&Math.abs(my)>1e-6)m.verts=m.verts.map(v=>[v[0],v[1]-my,v[2]]);}return m;}}catch(e){console.error('Modpack',s.g,e);}return null;}
+function mpMatFor(s){if(s.src.g!=='water')return;const k=s.src.p.mat;if(k==='flat'){delete s.mat;return;}const want=k==='ice'?'ice':'water';if(!s.mat||s.mat.p!==want){s.mat=presetMat(null,want,applyOpts());ensureRich();}}
+function mpRegen(o){const s=geoSrc(o);if(!mpIsObj(s)||s.edited)return;const m=mpGen(s.src,o);if(!m)return;s.verts=m.verts;s.faces=m.faces;s.fcol=m.fcol?m.fcol.slice():null;mpMatFor(s);rebuildFamily(o);
+  objs().forEach(x=>{const xs=geoSrc(x);if(x!==o&&mpIsObj(xs)&&xs.src.follow===o.id&&!xs.edited){xs.src.limbs=null;const mm=mpGen(xs.src,x);if(mm){xs.verts=mm.verts;xs.faces=mm.faces;xs.fcol=mm.fcol||null;rebuildFamily(x);}}});}
+function mpMake(k,p,extra,pos,quat){const T=MPT[k],src=Object.assign({type:'mp',g:k,p:clone(p)},extra||{}),m=mpGen(src,null,pos);if(!m)return null;
+  const o={id:uid(),kind:'mesh',name:nextName(T.nm||T.n),color:T.colFor?T.colFor(p):T.col||nextColor(),pos:pos.slice(),quat:(quat||[0,0,0,1]).slice(),scl:[1,1,1],verts:m.verts,faces:m.faces,src,edited:false,link:null};if(m.fcol)o.fcol=m.fcol.slice();mpMatFor(o);
+  P.objects.push(o);buildView(o);return o;}
+function mpFinish(o,label){if(!o)return;mpClearGhost();xLabel=label||('Added '+o.name);if(!mpS.keep)setTool('select');select({id:o.id,type:'object'});commit();emit('modpack-made');toast(`${o.name} added — change it any time on the right`,'ok');}
+
+/* ---------- previews ---------- */
+function mpClearGhost(){if(mpGhost){fxGroup.remove(mpGhost);mpGhost.traverse(c=>{if(c.isMesh&&!c.userData.shared)c.geometry.dispose();});mpGhost=null;}mpGhostKey='';}
+function mpClearFx(){if(mpFx){fxGroup.remove(mpFx);mpFx.traverse(c=>{if(c.geometry)c.geometry.dispose();});mpFx=null;}}
+function mpShowMesh(m,key,M,top){if(!m){mpClearGhost();return;}if(mpGhostKey!==key||!mpGhost){mpClearGhost();const g=meshGeometry(m.verts,m.faces,'#cfc6ff',true,false,{fcol:m.fcol}).geom;mpGhost=new THREE.Mesh(g,top?mpGhostTop:mpGhostMat);mpGhost.renderOrder=5;mpGhost.matrixAutoUpdate=false;fxGroup.add(mpGhost);mpGhostKey=key;}mpGhost.matrix.copy(M);mpGhost.visible=true;}
+const mpSig=(k,p,x)=>k+JSON.stringify(p)+(x||'');
+const mpYaw=a=>new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),a);
+function mpPlaceHit(ev){setRay(ev);const hit=ray.intersectObjects(visibleMeshes(),false)[0];if(hit)return {p:hit.point.clone(),o:byId(hit.object.userData.id),hit};const p=view==='2d'?shapePlaneHit():rayPlaneY(0);if(!p)return null;const st=snapOn?snapStep():0;p.x=snapv(p.x,st);p.z=snapv(p.z,st);return {p,o:null};}
+/* draft paths: on a horizontal plane (flat) or an upright plane facing you (up) */
+function mpPathPoint(ev,k){const T=MPT[k],d=mpDraft;setRay(ev);const up=(d&&d.plane||T.plane)==='up';
+  if(!d||!d.pts.length){const h=mpPlaceHit(ev);if(!h)return null;const p=h.p.clone();if(k==='pipe'&&h.hit)p.y+=mpP('pipe').radius;return {p,o:h.o,hit:h.hit};}
+  const last=new THREE.Vector3(...d.pts[d.pts.length-1]);let p;
+  if(up){const n=camA().getWorldDirection(new THREE.Vector3());n.y=0;if(n.lengthSq()<1e-6)n.set(0,0,1);n.normalize();p=rayPlane(last,n);}else p=rayPlane(new THREE.Vector3(0,d.pts[0][1],0),new THREE.Vector3(0,1,0));
+  if(!p)return null;if(T.snap&&snapOn){const st=snapStep();p.x=snapv(p.x,st);p.z=snapv(p.z,st);}
+  if(ev.shiftKey&&!up&&d.pts.length){const a=Math.atan2(p.z-last.z,p.x-last.x),L=Math.hypot(p.x-last.x,p.z-last.z),s=Math.round(a/(Math.PI/12))*(Math.PI/12);p.x=last.x+Math.cos(s)*L;p.z=last.z+Math.sin(s)*L;}
+  return {p};}
+function mpDrawDraft(hov){mpClearFx();if(!mpDraft)return;const g=new THREE.Group(),pts=mpDraft.pts.concat(hov?[hov]:[]);if(pts.length>1){const pos=[];for(let i=1;i<pts.length;i++)pos.push(...pts[i-1],...pts[i]);const l=fatLines(pos,mpLineMat);l.renderOrder=9;g.add(l);}
+  if(mpDraft.pts.length){g.add(ptsOverlay(mpDraft.pts.flat(),0xffffff,9,false));g.add(ptsOverlay(mpDraft.pts[0],0x8a5cff,13,false));}fxGroup.add(g);mpFx=g;
+  /* live result */const k=mpDraft.k;if(pts.length<2){mpClearGhost();return;}
+  if(mpDraft.attach){const o=byId(mpDraft.attach);if(!o){mpClearGhost();return;}const s=geoSrc(o),inv=objMatrix(o).invert(),loc=pts.map(q=>new THREE.Vector3(...q).applyMatrix4(inv).toArray()),src=clone(s.src);src.extra=(src.extra||[]).concat([{pts:loc,ra:mpDraft.ra||0.6}]);mpShowMesh(mpGen(src,o),'att'+JSON.stringify(src),objMatrix(o));return;}
+  const c=centroidOf(pts),src={type:'mp',g:k,p:mpP(k),pts:pts.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]),closed:false};mpShowMesh(mpGen(src,null,c),mpSig(k,src.p,JSON.stringify(src.pts)),new THREE.Matrix4().makeTranslation(c[0],c[1],c[2]));}
+const centroidOf=V=>{const c=[0,0,0];V.forEach(p=>{c[0]+=p[0];c[1]+=p[1];c[2]+=p[2];});return c.map(v=>v/(V.length||1));};
+function mpFinishPath(closed){const d=mpDraft;if(!d)return;mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();if(d.pts.length<2){toast('Place at least two points');return;}const k=d.k;
+  if(d.attach){const o=byId(d.attach);if(!o)return;const s=geoSrc(o),inv=objMatrix(o).invert();s.src.extra=(s.src.extra||[]).concat([{pts:d.pts.map(q=>new THREE.Vector3(...q).applyMatrix4(inv).toArray()),ra:d.ra||0.6}]);mpRegen(o);select({id:o.id,type:'object'});xLabel='Grew a new branch';commit();toast('New branch added — its thickness follows the branch you started on','ok');return;}
+  let pts=d.pts;if(closed&&pts.length>2&&dist3(pts[0],pts[pts.length-1])<1e-6)pts=pts.slice(0,-1);const c=centroidOf(pts);if(['wall','path'].includes(k))c[1]=Math.min(...pts.map(q=>q[1]));
+  const o=mpMake(k,mpP(k),{pts:pts.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]),closed:!!closed&&!!MPT[k].closable},c);mpFinish(o);}
+/* footprint of an object: its box in its own space, scaled, placed in the world */
+function mpFoot(o){const em=evalMesh(o),sc=geoSrc(o).scl||o.scl;let a=[Infinity,Infinity,Infinity],b=[-Infinity,-Infinity,-Infinity];em.verts.forEach(p=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],p[i]);b[i]=Math.max(b[i],p[i]);}});const M=objMatrix(o);
+  return {w:(b[0]-a[0])*Math.abs(sc[0]),d:(b[2]-a[2])*Math.abs(sc[2]),top:new THREE.Vector3((a[0]+b[0])/2,b[1],(a[2]+b[2])/2).applyMatrix4(M),bot:new THREE.Vector3((a[0]+b[0])/2,a[1],(a[2]+b[2])/2).applyMatrix4(M),quat:o.quat.slice()};}
+/* outline for a floor: closed drawing, closed generated wall, or a box footprint */
+function mpOutline(o){const s=geoSrc(o);if(o.kind==='shape2d'){if(!s.closed||s.pts.length<3||onSide(o))return null;const W=worldPts2D(o),c=centroidOf(W.map(v=>v.toArray()));return {poly:W.map(v=>[v.x-c[0],v.z-c[2]]),pos:c,quat:[0,0,0,1]};}
+  if(mpIsObj(s)&&s.src.g==='wall'&&s.src.closed&&!s.edited){const M=objMatrix(o),W=s.src.pts.map(q=>new THREE.Vector3(q[0],0,q[2]).applyMatrix4(M)),c=centroidOf(W.map(v=>v.toArray()));return {poly:W.map(v=>[v.x-c[0],v.z-c[2]]),pos:c,quat:[0,0,0,1]};}
+  const f=mpFoot(o);return {rect:[f.w,f.d],pos:f.bot.toArray(),quat:f.quat};}
+/* surface sampling (world space) for scatter tools */
+function mpSampleSurface(o,count,opts){opts=opts||{};const em=evalMesh(o),M=objMatrix(o),NM=new THREE.Matrix3().getNormalMatrix(M),r=MPG.rng(opts.seed|0),tris=[],cosMax=Math.cos((opts.slope==null?90:opts.slope)*Math.PI/180)-1e-6;let A=0;
+  em.faces.forEach(f=>{for(let i=1;i<f.length-1;i++){const a=new THREE.Vector3(...em.verts[f[0]]).applyMatrix4(M),b=new THREE.Vector3(...em.verts[f[i]]).applyMatrix4(M),c=new THREE.Vector3(...em.verts[f[i+1]]).applyMatrix4(M),n=b.clone().sub(a).cross(c.clone().sub(a));const ar=n.length()/2;if(ar<1e-8)continue;n.normalize();if(n.y<cosMax)continue;A+=ar;tris.push({a,b,c,n,acc:A});}});
+  if(!tris.length)return {pts:[],area:0};const n=Math.min(opts.max||1500,count==null?Math.round(A*(opts.density||1)):count),out=[],sp=opts.spacing||0;let tries=0;
+  while(out.length<n&&tries<n*30){tries++;const t=r()*A;let lo=0,hi=tris.length-1;while(lo<hi){const m=(lo+hi)>>1;if(tris[m].acc<t)lo=m+1;else hi=m;}const T=tris[lo];let u=r(),v=r();if(u+v>1){u=1-u;v=1-v;}
+    const p=T.a.clone().addScaledVector(T.b.clone().sub(T.a),u).addScaledVector(T.c.clone().sub(T.a),v);if(sp>0&&out.some(q=>q.p.distanceTo(p)<sp))continue;out.push({p,n:T.n.clone()});}
+  return {pts:out,area:A};}
+function mpSampleGround(c,R,count,opts){const r=MPG.rng(opts.seed|0),out=[],sp=opts.spacing||0;let tries=0;const rc=new THREE.Raycaster(),meshes=visibleMeshes(),dn=new THREE.Vector3(0,-1,0);
+  while(out.length<count&&tries<count*30){tries++;const a=r()*Math.PI*2,q=Math.sqrt(r())*R,p=new THREE.Vector3(c.x+Math.cos(a)*q,c.y,c.z+Math.sin(a)*q);if(sp>0&&out.some(s=>Math.hypot(s.p.x-p.x,s.p.z-p.z)<sp))continue;
+    rc.set(new THREE.Vector3(p.x,c.y+50,p.z),dn);const h=rc.intersectObjects(meshes,false).find(h=>!opts.skip||!opts.skip.has(h.object.userData.id));let n=new THREE.Vector3(0,1,0);if(h&&Math.abs(h.point.y-c.y)<8){p.y=h.point.y;if(h.face)n=h.face.normal.clone().transformDirection(h.object.matrixWorld);}out.push({p,n});}
+  return out;}
+function mpLocalSamples(s){return (s.samples||[]).map(q=>({p:q.slice(0,3),n:q.slice(3,6)}));}
+function mpFoliageSamples(o,p){const r=mpSampleSurface(o,null,{density:p.density,slope:p.slope,seed:p.seed,max:1500});return r.pts;}
+function mpPackSamples(S,c){return S.map(q=>[+(q.p.x-c[0]).toFixed(3),+(q.p.y-c[1]).toFixed(3),+(q.p.z-c[2]).toFixed(3),+q.n.x.toFixed(3),+q.n.y.toFixed(3),+q.n.z.toFixed(3)]);}
+
+/* ---------- face tools: windows and doors ---------- */
+function mpFaceAt(ev){const h=pick(ev,'face');if(!h||h.kind!=='mesh')return null;const o=byId(h.id),s=geoSrc(o),em=evalMesh(o),f=em.faces[h.face];if(!f)return null;const M=objMatrix(o),NM=new THREE.Matrix3().getNormalMatrix(M);
+  const nl=V3a.norm(newell(em.verts,f)),n=new THREE.Vector3(...nl).applyMatrix3(NM).normalize(),W=f.map(i=>new THREE.Vector3(...em.verts[i]).applyMatrix4(M));let ymin=Infinity;W.forEach(v=>ymin=Math.min(ymin,v.y));const c=new THREE.Vector3();W.forEach(v=>c.add(v));c.multiplyScalar(1/W.length);
+  return {o,s,n,point:h.point.clone(),center:c,ymin};}
+function mpWallThick(o,point,n){const v=views.get(o.id);if(!v||!v.mesh)return 0.3;const rc=new THREE.Raycaster(point.clone().addScaledVector(n,-0.002),n.clone().negate(),0,50);const h=rc.intersectObject(v.mesh,false)[0];return h?Math.max(0.02,h.distance):0.3;}
+function mpFacePose(k,F,p){const Z=F.n.clone();let Y=new THREE.Vector3(0,1,0).addScaledVector(Z,-Z.y);if(Y.lengthSq()<1e-4)Y=new THREE.Vector3(0,0,-1).addScaledVector(Z,-Z.z);Y.normalize();const X=new THREE.Vector3().crossVectors(Y,Z).normalize();
+  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));let at=(p.center?F.center:F.point).clone();const vertical=Math.abs(Z.y)<0.5;
+  if(k==='door'&&vertical){at.y=F.ymin;}const thick=p.cut?mpWallThick(F.o,F.point,Z):0;const into=p.cut?Math.min(thick,3)/2:-(p.depth/2-0.02);at.addScaledVector(Z,-into);return {pos:at,quat:q,thick,vertical};}
+async function mpCutOpening(o,M,w,h,d){if(mpCutBusy)return false;mpCutBusy=true;try{const C=await loadCSG();if(!P||!byId(o.id))return false;const ev=new C.Evaluator();ev.useGroups=false;ev.attributes=['position','normal'];
+    const A=new C.Brush(polyToGeom(evalMesh(o),objMatrix(o)));A.updateMatrixWorld();const B=new C.Brush(polyToGeom(MPG.box(w,h,d),M));B.updateMatrixWorld();const res=ev.evaluate(A,B,C.SUBTRACTION);
+    const pc=geomToPoly(res.geometry);if(!pc.faces.length)return false;if(o.link)unlinkObj(o);const s=geoSrc(o),inv=objMatrix(o).invert(),v=new THREE.Vector3();s.verts=pc.verts.map(p=>v.set(p[0],p[1],p[2]).applyMatrix4(inv).toArray().map(x=>+x.toFixed(5)));s.faces=pc.faces;s.fcol=null;s.edited=true;delete o.mirror;rebuildFamily(o);return true;}
+  catch(e){console.error(e);toast('Couldn’t cut the opening — check your internet connection');return false;}finally{mpCutBusy=false;}}
+async function mpPlaceOnFace(k,F,ev){const p=clone(mpP(k));let pos,quat,thick=0,vert=true;
+  if(F){const pose=mpFacePose(k,F,p);pos=pose.pos.toArray();quat=pose.quat.toArray();thick=pose.thick;vert=pose.vertical;}
+  else{if(k==='window')return toast('Click a wall to add a window');const h=mpPlaceHit(ev);if(!h)return;const yaw=Math.atan2(camA().position.x-h.p.x,camA().position.z-h.p.z);pos=h.p.toArray();quat=mpYaw(Math.round(yaw/(Math.PI/2))*(Math.PI/2)).toArray();p.cut=false;}
+  const o=mpMake(k,p,null,pos,quat);if(!o)return;const wall=F&&F.o;
+  if(F&&p.cut&&vert&&wall&&wall.id!==o.id){const ft=p.frame||0.1,w=p.w+2*ft,h=k==='door'?p.h+ft:(p.style==='round'?p.w:p.h)+2*ft,cy=k==='door'?h/2-0.02:0;const M=new THREE.Matrix4().compose(new THREE.Vector3(...pos),new THREE.Quaternion(...quat),new THREE.Vector3(1,1,1)).multiply(new THREE.Matrix4().makeTranslation(0,cy,0));
+    toast('Cutting the opening…');const ok=await mpCutOpening(wall,M,w*0.999,h*0.999,Math.min(thick,3)+0.08);if(!P||!byId(o.id))return;if(ok)toast(`${o.name} added and the wall is open behind it`,'ok');}
+  mpFinish(o,'Added '+o.name);}
+
+/* ---------- interaction ---------- */
+function mpDown(ev){if(mpOp&&mpOp.type==='inflate'&&ev.button===0&&tool==='mp_inflate'){ctlA().enabled=false;mpDrag={kind:'inflate',sx:ev.clientX,a0:mpP('inflate').amount};gesture={kind:'mp'};return true;}
+  const k=mpKey(tool);if(!k||ev.button!==0)return false;const T=MPT[k];
+  if(T.kind==='place'){const h=mpPlaceHit(ev);if(!h)return true;ctlA().enabled=false;gesture={kind:'mp'};
+    if(k==='leaf'&&h.o){const s=geoSrc(h.o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited){mpDrag={kind:'follow',o:h.o};return true;}}
+    mpDrag={kind:'place',k,anchor:h.p.clone(),sx:ev.clientX,sy:ev.clientY,val:null};return true;}
+  if(T.kind==='path'){const q=mpPathPoint(ev,k);if(!q)return true;ctlA().enabled=false;gesture={kind:'none'};
+    if(!mpDraft){mpDraft={k,pts:[],plane:mpS['plane_'+k]||T.plane};if(k==='branch'&&q.o){const s=geoSrc(q.o);if(mpIsObj(s)&&['branch','tree'].includes(s.src.g)&&!s.edited){mpDraft.attach=q.o.id;mpDraft.ra=mpAttachRatio(q.o,q.p);}}}
+    const L=mpDraft.pts;if(L.length>=2){const s1=scr(new THREE.Vector3(...L[L.length-1])),s0=scr(new THREE.Vector3(...L[0]));if(Math.hypot(s1.x-ev.clientX,s1.y-ev.clientY)<9){mpFinishPath(false);return true;}if(T.closable&&L.length>=3&&Math.hypot(s0.x-ev.clientX,s0.y-ev.clientY)<10){mpFinishPath(true);return true;}}
+    L.push(q.p.toArray());mpDrawDraft();renderSubbar();updateHint();return true;}
+  if(T.kind==='face'){ctlA().enabled=false;gesture={kind:'none'};mpPlaceOnFace(k,mpFaceAt(ev),ev);return true;}
+  if(T.kind==='target'){const h=mpPlaceHit(ev);if(!h)return true;ctlA().enabled=false;gesture={kind:'mp'};mpDrag={kind:'target',k,o:h.o,anchor:h.p.clone(),sx:ev.clientX,sy:ev.clientY};return true;}
+  if(T.kind==='surface'){const h=mpPlaceHit(ev);ctlA().enabled=false;gesture={kind:'none'};if(!h||!h.o){toast('Click a surface — terrain, a floor, a hill');return true;}mpFoliage(h.o);return true;}
+  if(T.kind==='scatter'){const hp=pick(ev,'object');ctlA().enabled=false;gesture={kind:'none'};
+    if(mpScat.mode==='pick'){if(!hp)return true;const id=hp.id;mpScat.items=mpScat.items.includes(id)?mpScat.items.filter(x=>x!==id):mpScat.items.concat([id]);mpScatSel();renderSubbar();renderSide();return true;}
+    mpScatterAt(ev);return true;}
+  if(T.kind==='pair'){const hp=pick(ev,'object');ctlA().enabled=false;gesture={kind:'none'};if(!hp){mpPair=null;select(null);renderSubbar();return true;}const o=byId(hp.id);if(!mpPair||mpPair===o.id){mpPair=o.id;select({id:o.id,type:'object'});renderSubbar();toast('Now click the object to connect it to');return true;}const a=byId(mpPair);mpPair=null;mpConnect(a,o);return true;}
+  if(T.kind==='op'){const hp=pick(ev,k==='inflate'?selMode:'object');ctlA().enabled=false;gesture={kind:'none'};if(!hp){select(null);mpOpEnd(false);return true;}const ns=selFromHit(hp,k==='inflate'?selMode:'object');if(ev.shiftKey&&ns.type!=='object')select(toggleEl(ns));else select(ns.type==='object'?(groupSel(ns.id)&&false||ns):ns);mpOpStart();return true;}
+  return false;}
+function mpAttachRatio(o,wp){const s=geoSrc(o),L=mpLimbs(s.src);if(!L)return 0.6;const lp=wp.clone().applyMatrix4(objMatrix(o).invert()).toArray();let best=Infinity,r=0.2;L.forEach(l=>{for(let i=0;i<l.pts.length;i++){const d=dist3(l.pts[i],lp);if(d<best){best=d;const u=i/Math.max(1,l.pts.length-1);r=l.r1+(l.r0-l.r1)*Math.pow(1-u,s.src.p.taper||1);}}});const t0=s.src.g==='tree'?(s.src.p.trunk||0.35):(s.src.p.t0||0.3);return clamp(r*0.85/t0,0.05,1);}
+function mpMove(ev){mpLastEv=ev;
+  if(mpDrag&&gesture&&gesture.kind==='mp'){if(mpDrag.kind==='inflate'){const T=MPT.inflate,p=mpP('inflate');p.amount=clamp(+(mpDrag.a0+(ev.clientX-mpDrag.sx)/250).toFixed(2),-1,1);mpOpPreview();renderSubbar();return true;}
+    if(mpDrag.kind==='place'){const T=MPT[mpDrag.k];if(!T.drag)return true;if(Math.hypot(ev.clientX-mpDrag.sx,ev.clientY-mpDrag.sy)<6)return true;setRay(ev);const q=rayPlane(mpDrag.anchor,new THREE.Vector3(0,1,0));if(!q)return true;const [key,f,mn,mx,also]=T.drag;mpDrag.val=clamp(+(q.distanceTo(mpDrag.anchor)*f).toFixed(2),mn,mx);const p=Object.assign({},mpP(mpDrag.k),{[key]:mpDrag.val});(also||[]).forEach(a=>p[a]=mpDrag.val);mpGhostPlace(mpDrag.k,p,mpDrag.anchor);return true;}
+    if(mpDrag.kind==='target'&&!mpDrag.o&&mpDrag.k==='floor'){setRay(ev);const q=rayPlane(mpDrag.anchor,new THREE.Vector3(0,1,0));if(!q||Math.hypot(ev.clientX-mpDrag.sx,ev.clientY-mpDrag.sy)<6)return true;const st=snapOn?snapStep():0;q.x=snapv(q.x,st);q.z=snapv(q.z,st);mpDrag.rect=[Math.max(st||0.1,Math.abs(q.x-mpDrag.anchor.x)),Math.max(st||0.1,Math.abs(q.z-mpDrag.anchor.z))];mpDrag.mid=new THREE.Vector3((q.x+mpDrag.anchor.x)/2,mpDrag.anchor.y,(q.z+mpDrag.anchor.z)/2);const p=Object.assign({},mpP('floor'),{w:mpDrag.rect[0],d:mpDrag.rect[1]});mpShowMesh(MPG.floor(p,{}),'fr'+mpDrag.rect,new THREE.Matrix4().makeTranslation(mpDrag.mid.x,mpDrag.mid.y,mpDrag.mid.z));return true;}
+    return true;}
+  const k=mpKey(tool);if(!k&&!mpOp)return false;if(ev.target!==canvas||ev.buttons)return false;if(!k)return false;
+  if(mpMove.r)return true;mpMove.r=requestAnimationFrame(()=>{mpMove.r=0;if(mpKey(tool)===k)mpHover(k,ev);});return true;}
+function mpGhostPlace(k,p,at){const m=mpGen({type:'mp',g:k,p},null,at.toArray());const M=new THREE.Matrix4().compose(at,mpYaw(mpRot),new THREE.Vector3(1,1,1));mpShowMesh(m,mpSig(k,p),M);}
+function mpHover(k,ev){const T=MPT[k];
+  if(T.kind==='place'){const h=mpPlaceHit(ev);if(!h){mpClearGhost();return;}if(k==='leaf'&&h.o){const s=geoSrc(h.o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited){const src={type:'mp',g:'leaf',p:mpP('leaf'),follow:h.o.id};mpShowMesh(mpGen(src,null),'lf'+h.o.id+JSON.stringify(src.p),objMatrix(h.o));return;}}mpGhostPlace(k,mpP(k),h.p);return;}
+  if(T.kind==='path'){if(!mpDraft){const q=mpPathPoint(ev,k);mpClearGhost();mpClearFx();if(q){const g=new THREE.Group();g.add(ptsOverlay(q.p.toArray(),0x8a5cff,12,false));fxGroup.add(g);mpFx=g;}return;}const q=mpPathPoint(ev,k);mpDrawDraft(q?q.p.toArray():null);return;}
+  if(T.kind==='face'){const F=mpFaceAt(ev);const p=mpP(k);if(!F){if(k==='door'){const h=mpPlaceHit(ev);if(h){mpGhostPlace('door',p,h.p);return;}}mpClearGhost();return;}const pose=mpFacePose(k,F,p);mpShowMesh(mpGen({type:'mp',g:k,p},null),mpSig(k,p),new THREE.Matrix4().compose(pose.pos,pose.quat,new THREE.Vector3(1,1,1)),true);return;}
+  if(T.kind==='target'){const h=mpPlaceHit(ev);if(!h){mpClearGhost();return;}const pl=mpTargetPlan(k,h);mpShowMesh(mpGen(pl.src,null,pl.pos),mpSig(k,pl.src.p,JSON.stringify(pl.src.poly||'')),new THREE.Matrix4().compose(new THREE.Vector3(...pl.pos),new THREE.Quaternion(...pl.quat),new THREE.Vector3(1,1,1)));return;}
+  if(T.kind==='surface'){const h=mpPlaceHit(ev);if(!h||!h.o){mpClearGhost();return;}const p=mpP(k),key='fs'+h.o.id+JSON.stringify(p);if(mpGhostKey===key)return;const S=mpFoliageSamples(h.o,p),c=[0,0,0];const m=MPG.scatterItems(p,S.map(q=>({p:q.p.toArray(),n:q.n.toArray()})));mpShowMesh(m,key,new THREE.Matrix4());return;}
+  if(T.kind==='scatter'&&mpScat.mode==='place'){mpScatPreview(ev);return;}}
+function mpTargetPlan(k,h){const p=clone(mpP(k));
+  if(k==='roof'){if(h.o&&h.o.kind==='mesh'){const f=mpFoot(h.o);p.w=+f.w.toFixed(2);p.d=+f.d.toFixed(2);p.fillCol=geoSrc(h.o).color;return {src:{type:'mp',g:'roof',p},pos:f.top.toArray(),quat:f.quat,on:h.o.id};}return {src:{type:'mp',g:'roof',p},pos:h.p.toArray(),quat:mpYaw(mpRot).toArray()};}
+  if(k==='floor'){if(h.o){const ol=mpOutline(h.o);if(ol){if(ol.poly)return {src:{type:'mp',g:'floor',p,poly:ol.poly},pos:ol.pos,quat:ol.quat,on:h.o.id};p.w=+ol.rect[0].toFixed(2);p.d=+ol.rect[1].toFixed(2);return {src:{type:'mp',g:'floor',p},pos:ol.pos,quat:ol.quat,on:h.o.id};}}return {src:{type:'mp',g:'floor',p},pos:h.p.toArray(),quat:mpYaw(mpRot).toArray()};}}
+function mpUp(ev){if(!mpDrag)return false;const d=mpDrag;mpDrag=null;if(gesture&&gesture.kind==='mp'){gesture=null;ctlA().enabled=true;}
+  if(d.kind==='inflate'){return true;}
+  if(d.kind==='follow'){mpLeavesOn(d.o);return true;}
+  if(d.kind==='place'){const T=MPT[d.k],p=clone(mpP(d.k));if(d.val!=null&&T.drag){p[T.drag[0]]=d.val;(T.drag[4]||[]).forEach(a=>p[a]=d.val);}const o=mpMake(d.k,p,null,d.anchor.toArray(),mpYaw(mpRot).toArray());if(!o)return toast('That didn’t make a shape — try other settings'),true;mpCur[d.k].seed=1+(Math.random()*9999|0);mpFinish(o);return true;}
+  if(d.kind==='target'){if(d.rect){const p=Object.assign(clone(mpP('floor')),{w:d.rect[0],d:d.rect[1]});mpFinish(mpMake('floor',p,null,d.mid.toArray(),[0,0,0,1]));return true;}
+    const pl=mpTargetPlan(d.k,{p:d.anchor,o:d.o});const o=mpMake(d.k,pl.src.p,pl.src.poly?{poly:pl.src.poly}:null,pl.pos,pl.quat);if(o&&pl.on){const t=byId(pl.on);if(t&&t.group&&d.k==='roof')o.group=t.group;}mpFinish(o);return true;}
+  return true;}
+function mpLeavesOn(par){const p=clone(mpP('leaf')),o=mpMake('leaf',p,{follow:par.id},par.pos.slice(),par.quat.slice());if(!o)return;o.scl=(geoSrc(par).scl||par.scl).slice();buildView(o);
+  const g={id:uid(),name:nextGroupName(par.name.replace(/ \d+$/,'')),parent:par.group||null,closed:true};P.groups=(P.groups||[]).concat([g]);par.group=g.id;o.group=g.id;o.name=nextName(par.name.replace(/ \d+$/,'')+' leaves');
+  mpClearGhost();xLabel='Leaves on '+par.name;if(!mpS.keep)setTool('select');select({id:o.id,type:'object'});commit();toast('Leaves added — they follow the branches when you change them, and they’re grouped together','ok');}
+function mpFoliage(target){const p=clone(mpP('foliage')),S=mpFoliageSamples(target,p);if(!S.length)return toast('Nothing to grow on — the surface is too steep. Raise “Steepest slope”.');const c=centroidOf(S.map(q=>q.p.toArray()));
+  const o=mpMake('foliage',p,{target:target.id,samples:mpPackSamples(S,c)},c);if(o){o.name=nextName({grass:'Grass tufts',flowers:'Flowers',leaves:'Fallen leaves',pebbles:'Pebbles',bushes:'Bushes',mixed:'Foliage'}[p.item]||'Foliage');mpCur.foliage.seed=1+(Math.random()*9999|0);}mpFinish(o);}
+function mpReFoliage(o){const s=geoSrc(o),t=byId(s.src.target);if(!t)return false;const S=mpFoliageSamples(t,s.src.p),c=o.pos;s.src.samples=mpPackSamples(S,c);return true;}
+function mpConnect(a,b){if(!a||!b||a.id===b.id)return toast('Pick two different objects');const p=clone(mpP('connector')),E=mpEnds(a,b,p.surface),c=E.A.clone().add(E.B).multiplyScalar(0.5);
+  const o=mpMake('connector',p,{a:E.A.clone().sub(c).toArray(),b:E.B.clone().sub(c).toArray(),ia:a.id,ib:b.id},c.toArray());mpFinish(o,'Connected '+a.name+' and '+b.name);}
+function mpEnds(a,b,surf){const ca=new THREE.Box3().setFromObject(views.get(a.id).group).getCenter(new THREE.Vector3()),cb=new THREE.Box3().setFromObject(views.get(b.id).group).getCenter(new THREE.Vector3());let A=ca.clone(),B=cb.clone();
+  if(surf){const hit=(from,to,o)=>{const v=views.get(o.id);if(!v||!v.mesh)return null;const d=to.clone().sub(from),L=d.length();if(L<1e-6)return null;const rc=new THREE.Raycaster(from,d.normalize(),0,L);const hs=rc.intersectObject(v.mesh,false);return hs.length?hs[0].point:null;};
+    const hb=hit(ca,cb,b),ha=hit(cb,ca,a);if(hb)B=hb.clone().addScaledVector(cb.clone().sub(ca).normalize(),0.04);if(ha)A=ha.clone().addScaledVector(ca.clone().sub(cb).normalize(),0.04);}return {A,B};}
+function mpReconnect(o){const s=geoSrc(o),a=byId(s.src.ia),b=byId(s.src.ib);if(!a||!b)return toast('One of the joined objects is gone');const E=mpEnds(a,b,s.src.p.surface),c=E.A.clone().add(E.B).multiplyScalar(0.5);o.pos=c.toArray();o.quat=[0,0,0,1];s.src.a=E.A.clone().sub(c).toArray();s.src.b=E.B.clone().sub(c).toArray();mpRegen(o);xLabel='Reconnected';commit();syncGizmo();}
+/* ---------- scatter your own objects ---------- */
+function mpScatSel(){const ids=mpScat.items.filter(id=>byId(id));mpScat.items=ids;if(ids.length)select({id:ids[0],type:'object',ids});else select(null);}
+function mpScatterPlan(ev){setRay(ev);const items=mpScat.items.map(byId).filter(Boolean);if(!items.length)return null;const skip=new Set(items.map(o=>o.id));const hit=ray.intersectObjects(visibleMeshes().filter(m=>!skip.has(m.userData.id)),false)[0];const p=mpP('scatter');let S;
+  if(hit){const o=byId(hit.object.userData.id);const R=mpSampleSurface(o,p.count,{seed:p.seed,spacing:p.spacing,slope:p.align?90:60});S=R.pts;return {S,on:o,key:'o'+o.id};}
+  const g=rayPlaneY(0);if(!g)return null;S=mpSampleGround(g,p.radius,p.count,{seed:p.seed,spacing:p.spacing,skip});return {S,on:null,key:'g'+Math.round(g.x*2)+','+Math.round(g.z*2)};}
+function mpScatPose(i,smp,p){const r=MPG.rng((p.seed|0)*31+i),k=p.smin+(p.smax-p.smin)*r(),yaw=p.spin?r()*Math.PI*2:0;let q=mpYaw(yaw);if(p.align){const t=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),smp.n.clone().normalize());q=t.multiply(q);}return {k,q,item:Math.floor(r()*1e6)};}
+function mpScatPreview(ev){const pl=mpScatterPlan(ev);if(!pl){mpClearGhost();return;}const p=mpP('scatter'),key=pl.key+JSON.stringify(p)+mpScat.items.join();if(key===mpGhostKey)return;mpClearGhost();const items=mpScat.items.map(byId).filter(Boolean),g=new THREE.Group();
+  pl.S.forEach((smp,i)=>{const ps=mpScatPose(i,smp,p),o=items[ps.item%items.length],v=views.get(o.id);if(!v||!v.mesh)return;const b=new THREE.Box3().setFromObject(v.group),base=o.pos[1]-b.min.y;const sc=new THREE.Vector3(...(geoSrc(o).scl||o.scl)).multiplyScalar(p.linked?1:ps.k);
+    const m=new THREE.Mesh(v.mesh.geometry,matPreview);m.userData.shared=true;m.matrixAutoUpdate=false;m.matrix.compose(smp.p.clone().add(new THREE.Vector3(0,base*(p.linked?1:ps.k),0)),ps.q.clone().multiply(new THREE.Quaternion(...o.quat)),sc);g.add(m);});
+  fxGroup.add(g);mpGhost=g;mpGhostKey=key;}
+function mpScatterAt(ev){const pl=mpScatterPlan(ev);if(!pl)return toast('Pick the objects to scatter first');if(!pl.S.length)return toast('No room there — lower “Keep apart by” or pick a flatter surface');const p=mpP('scatter'),items=mpScat.items.map(byId).filter(Boolean),made=[];
+  pl.S.forEach((smp,i)=>{const ps=mpScatPose(i,smp,p),o=items[ps.item%items.length],v=views.get(o.id);const b=new THREE.Box3().setFromObject(v.group),base=o.pos[1]-b.min.y,k=p.linked?1:ps.k;
+    const c=placeCopy(o,smp.p.clone().add(new THREE.Vector3(0,base*k,0)).toArray(),ps.q.clone().multiply(new THREE.Quaternion(...o.quat)).toArray(),!!p.linked,o.name.replace(/ \d+$/,''));if(!p.linked){c.scl=(geoSrc(o).scl||o.scl).map(x=>+(x*k).toFixed(3));if(c.link)c.link=null;buildView(c);}made.push(c);});
+  const g={id:uid(),name:nextGroupName('Scatter'),parent:null,closed:true};P.groups=(P.groups||[]).concat([g]);made.forEach(c=>c.group=g.id);mpClearGhost();mpCur.scatter.seed=1+(Math.random()*9999|0);markVox();xLabel=`Scattered ${made.length} copies`;commit();
+  select(groupSel(made[0].id)||{id:made[0].id,type:'object'});toast(`Scattered ${made.length} ${plural(made.length,'copy','copies')} — grouped as ${g.name}. Click again for more.`,'ok');}
+/* ---------- operations: inflate and symmetry ---------- */
+function mpOpStart(){const k=mpKey(tool);if(k!=='inflate'&&k!=='symmetry')return;mpOpEnd(false,true);if(!sel)return renderSubbar();const o=byId(sel.id);if(!o||o.kind!=='mesh'){renderSubbar();return toast('Pick a 3D object');}const s=geoSrc(o);
+  if(k==='inflate'){let idx=null;if(sel.type==='face'){idx=new Set();sel.faces.forEach(fi=>(s.faces[fi]||[]).forEach(i=>idx.add(i)));}else if(sel.type==='edge'){idx=new Set();sel.edges.forEach(e=>e.forEach(i=>idx.add(i)));}else if(sel.type==='vert'){idx=new Set(sel.verts);}
+    mpOp={type:'inflate',id:o.id,orig:s.verts.map(p=>p.slice()),idx,N:vertNormals(s)};mpOpPreview();}
+  else{mpOp={type:'sym',id:o.id};mpSymPreview();}renderSubbar();renderSide();updateHint();}
+function mpOpPreview(){if(!mpOp||mpOp.type!=='inflate')return;const o=byId(mpOp.id);if(!o)return mpOpEnd(false);const s=geoSrc(o),p=mpP('inflate'),V=mpOp.orig,n=V.length;let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];V.forEach(q=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],q[i]);mx[i]=Math.max(mx[i],q[i]);}});
+  const size=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1,sel0=mpOp.idx,W=new Float32Array(n);if(!sel0)W.fill(1);else{sel0.forEach(i=>W[i]=1);if(p.soft){const R=size*0.25,ids=[...sel0];for(let i=0;i<n;i++){if(W[i])continue;let d=Infinity;for(const j of ids){const dd=dist3(V[i],V[j]);if(dd<d)d=dd;}if(d<R){const t=1-d/R;W[i]=t*t*(3-2*t);}}}}
+  let c=[0,0,0],cn=0;for(let i=0;i<n;i++)if(W[i]>=1){c[0]+=V[i][0];c[1]+=V[i][1];c[2]+=V[i][2];cn++;}c=c.map(v=>v/(cn||1));let R=0;for(let i=0;i<n;i++)if(W[i]>=1)R+=dist3(V[i],c);R/=cn||1;const amt=p.amount;
+  s.verts=V.map((q,i)=>{if(!W[i])return q.slice();if(p.mode==='sphere'){const d=V3a.sub(q,c),l=Math.hypot(...d)||1,tg=V3a.add(c,V3a.mul(d,(R*(1+Math.max(0,amt)*0.6))/l));return q.map((v,k)=>v+(tg[k]-v)*Math.min(1,Math.abs(amt))*Math.sign(amt||1)*W[i]);}
+    const N=mpOp.N;return [q[0]+N[i*3]*amt*size*0.25*W[i],q[1]+N[i*3+1]*amt*size*0.25*W[i],q[2]+N[i*3+2]*amt*size*0.25*W[i]];});rebuildFamily(o);}
+function mpSymPreview(){mpClearFx();if(!mpOp||mpOp.type!=='sym')return;const o=byId(mpOp.id);if(!o)return;const p=mpP('symmetry'),k=+p.axis,em=evalMesh(o);let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];em.verts.forEach(q=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],q[i]);mx[i]=Math.max(mx[i],q[i]);}});
+  const c=mn.map((v,i)=>(v+mx[i])/2),e=mx.map((v,i)=>(v-mn[i])/2*1.15+0.05),q=[0,1,2].filter(i=>i!==k),corner=(a,b)=>{const v=c.slice();v[k]=c[k];v[q[0]]=c[q[0]]+a*e[q[0]];v[q[1]]=c[q[1]]+b*e[q[1]];return v;};
+  const quad=[corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)],g=new THREE.Group(),geo=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([...quad[0],...quad[1],...quad[2],...quad[0],...quad[2],...quad[3]],3));
+  const pl=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x8a5cff,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));const ln=fatLines([...quad[0],...quad[1],...quad[1],...quad[2],...quad[2],...quad[3],...quad[3],...quad[0]],lineMat(0xa78bfa,2,{depthTest:false}));
+  const arrow=c.slice();arrow[k]+=(+p.keep?1:-1)*e[k]*0.8;const ar=ptsOverlay([...arrow],0x22c55e,14,false);g.add(pl,ln,ar);g.matrixAutoUpdate=false;g.matrix.copy(objMatrix(o));fxGroup.add(g);mpFx=g;}
+function mpOpEnd(apply,quiet){const op=mpOp;if(!op){if(!quiet)mpClearFx();return;}mpOp=null;mpClearFx();const o=byId(op.id);
+  if(op.type==='inflate'&&o){const s=geoSrc(o);if(apply){markEd(o);xLabel='Inflated '+o.name;commit();toast('Inflated — still the same number of faces','ok');}else{s.verts=op.orig;rebuildFamily(o);}}
+  if(op.type==='sym'&&o&&apply)mpSymApply(o);
+  if(!quiet){renderSubbar();renderSide();updateHint();}}
+function mpSymApply(o){const p=mpP('symmetry'),k=+p.axis,s=geoSrc(o);if(o.link)unlinkObj(o);const em=evalMesh(o);let mn=Infinity,mx=-Infinity;em.verts.forEach(q=>{mn=Math.min(mn,q[k]);mx=Math.max(mx,q[k]);});const c=(mn+mx)/2;
+  const shift=[0,0,0];shift[k]=c;const ws=new THREE.Vector3(...shift).multiply(new THREE.Vector3(...(s.scl||o.scl))).applyQuaternion(new THREE.Quaternion(...o.quat));o.pos=[o.pos[0]+ws.x,o.pos[1]+ws.y,o.pos[2]+ws.z];
+  const m=MPG.clipMesh({verts:em.verts.map(q=>{const v=q.slice();v[k]-=c;return v;}),faces:em.faces,fcol:em.fcol},k,!!+p.keep);if(!m.faces.length)return toast('Nothing left on that side');
+  s.verts=m.verts;s.faces=m.faces;s.fcol=m.fcol;s.edited=true;o.mirror={x:k===0,y:k===1,z:k===2,w:false};buildView(o);refreshSel();
+  if(p.live){xLabel='Made '+o.name+' symmetrical';commit();toast('Symmetrical — edit either side and the other follows. Apply the mirror in its panel when you’re done.','ok');}else{applyMirror(o);}renderSide();}
+
+/* ---------- keys, wheel, enter / leave ---------- */
+function mpKeyDown(e,k,mod){
+  if(mpDraft){if(k==='enter'){e.preventDefault();mpFinishPath(false);return true;}if(k==='escape'){mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();return true;}if(k==='backspace'||k==='delete'||(mod&&k==='z')){e.preventDefault();mpDraft.pts.pop();if(!mpDraft.pts.length)mpDraft=null;mpDrawDraft();renderSubbar();return true;}}
+  if(mpOp){if(k==='enter'){e.preventDefault();mpOpEnd(true);return true;}if(k==='escape'||(mod&&k==='z')){e.preventDefault();mpOpEnd(false);return true;}}
+  if(mpPair&&k==='escape'){mpPair=null;select(null);renderSubbar();return true;}
+  if(mod)return false;
+  if(k==='q'){mpShowBrowser();return true;}
+  const t=mpKey(tool);if(t&&(k==='['||k===']')&&['place','target'].includes(MPT[t].kind)){mpRot+=(k===']'?1:-1)*Math.PI/12;if(mpLastEv)mpHover(t,mpLastEv);toast('Turned to '+Math.round(((mpRot*180/Math.PI)%360+360)%360)+'°');return true;}
+  return false;}
+function mpWheel(e){return false;}
+function mpLeave(next){if(mpDraft&&next!==tool){if(mpDraft.pts.length>=2&&!mpDraft.attach)mpFinishPath(false);else{mpDraft=null;}}mpClearFx();mpClearGhost();mpDrag=null;mpPair=null;if(mpOp)mpOpEnd(false,true);}
+function mpEnter(t){const k=mpKey(t);if(!k){mpRenderDock();return;}const T=MPT[k];if(mpS.cur!==T.pack||!mpS.on){mpS.cur=T.pack;mpS.on=true;mpSave();}
+  if(k==='scatter'){const ids=selIds().filter(id=>byId(id)&&byId(id).kind==='mesh');mpScat={items:ids,mode:ids.length?'place':'pick'};}
+  if(k==='inflate'||k==='symmetry')setTimeout(()=>{if(mpKey(tool)===k&&sel)mpOpStart();},0);
+  mpRenderDock();updateHint();}
+function mpHint(){const k=mpKey(tool),T=MPT[k];if(!T)return '';if(mpOp)return mpOp.type==='inflate'?'Drag left and right on the model to puff it out or pull it in · Enter applies · Esc cancels':'The green dot shows the side you keep · Press Make symmetrical at the top · Esc cancels';
+  if(T.kind==='path')return mpDraft?(mpDraft.attach?'Growing a new limb from the branch · Click to add points · Enter to finish · Backspace removes a point':'Click to add points · Enter or click the last point to finish'+(T.closable?' · Click the first point to close the loop':'')+' · Backspace removes a point'):T.how;
+  if(T.kind==='place')return T.how+(T.drag?'':'')+' · [ ] turns it before you click';
+  if(T.kind==='scatter')return mpScat.mode==='pick'?'Click the objects you want to scatter, then press “Scatter them” at the top':'Hover a surface to preview · Click to scatter · Click the ground to scatter in a circle';
+  if(T.kind==='pair')return mpPair?'Now click the second object':'Click the first object, then the second';
+  return T.how;}
+
+/* ---------- top bar while a Modpack tool is active ---------- */
+function mpSubbarHtml(){const k=mpKey(tool),T=MPT[k],pk=MP_PK[T.pack];let h=`<span class="mpchip" style="--pc:${pk.c}">${ICON(IC[pk.ic])}${esc(pk.n)}</span><span class="lbl"><b style="color:var(--ink)">${esc(T.nm||T.n)}</b></span><span class="tsep2"></span>`;
+  if(T.kind==='path'){const pl=(mpDraft&&mpDraft.plane)||mpS['plane_'+k]||T.plane;if(k!=='wall'&&k!=='path')h+=`<div class="seg" id="mpPlane" data-tip="Drawing surface|Upright: draw up and down, facing you. Flat: draw along the ground."><button data-pl="up" class="${pl==='up'?'on':''}">Upright</button><button data-pl="flat" class="${pl==='flat'?'on':''}">Flat</button></div><span class="tsep2"></span>`;
+    const n=mpDraft?mpDraft.pts.length:0;h+=n?`<span class="lbl"><b style="color:var(--ink)">${n}</b> ${plural(n,'point')}</span><button class="btn sm primary" id="mpFin" ${n<2?'disabled':''}>Finish</button>${T.closable&&n>2&&!mpDraft.attach?'<button class="btn sm" id="mpClose">Close loop</button>':''}<button class="btn sm ghost" id="mpUndoPt">Undo point</button><button class="btn sm ghost" id="mpCancel">Cancel</button>`:`<span class="lbl">${k==='branch'?'Click to start — on a branch to grow a new limb':'Click to place the first point'}</span>`;return h;}
+  if(T.kind==='op'){if(k==='inflate'){const p=mpP('inflate');return h+(mpOp?`<span class="lbl">Amount</span><input type="range" id="mpInfA" min="-1" max="1" step="0.01" value="${p.amount}" style="width:110px"><b style="min-width:34px;font-variant-numeric:tabular-nums">${fmt(p.amount)}</b><div class="seg" id="mpInfM"><button data-im="normals" class="${p.mode==='normals'?'on':''}">Puff out</button><button data-im="sphere" class="${p.mode==='sphere'?'on':''}">Round off</button></div><span class="tsep2"></span><button class="btn sm primary" id="mpOpOk">Apply</button><button class="btn sm ghost" id="mpOpNo">Cancel</button>`:'<span class="lbl">Click an object — or press 2–4 and pick points, edges or faces</span>');}
+    const p=mpP('symmetry');return h+(mpOp?`<div class="seg" id="mpSymAx">${[[0,'X'],[1,'Y'],[2,'Z']].map(([a,n])=>`<button data-ax="${a}" class="${+p.axis===a?'on':''}">${n}</button>`).join('')}</div><div class="seg" id="mpSymK"><button data-kp="1" class="${+p.keep?'on':''}">Keep +</button><button data-kp="0" class="${+p.keep?'':'on'}">Keep –</button></div><span class="tsep2"></span><button class="btn sm primary" id="mpOpOk">Make symmetrical</button><button class="btn sm ghost" id="mpOpNo">Cancel</button>`:'<span class="lbl">Click the object to make symmetrical</span>');}
+  if(T.kind==='scatter'){const n=mpScat.items.filter(id=>byId(id)).length;return h+`<div class="seg" id="mpScM"><button data-sm2="pick" class="${mpScat.mode==='pick'?'on':''}">1 · Pick objects${n?` (${n})`:''}</button><button data-sm2="place" class="${mpScat.mode==='place'?'on':''}" ${n?'':'disabled'}>2 · Scatter them</button></div>`;}
+  if(T.kind==='pair'){const ids=selIds();return h+(ids.length===2?`<button class="btn sm primary" id="mpConn2">Connect the 2 picked objects</button>`:`<span class="lbl">${mpPair?'Now click the second object':'Click the first object'}</span>`);}
+  if(T.kind==='face')return h+`<span class="lbl">${k==='window'?'Hover a wall, click to add':'Hover a wall (or the ground), click to add'}</span>`+mpKeepHtml();
+  if(T.kind==='surface')return h+`<span class="lbl">Click a surface to cover it</span>`+mpKeepHtml();
+  return h+`<span class="lbl">${T.drag?'Click — or drag to size it':'Click to place'}</span>`+mpKeepHtml();}
+const mpKeepHtml=()=>`<span class="tsep2"></span><label class="chk" data-tip="Keep placing|Stay in this tool after adding one, to add more"><input type="checkbox" id="mpKeep" ${mpS.keep?'checked':''}> Keep placing</label>`;
+function mpBindSubbar(){if(!mpIsTool(tool))return;const k=mpKey(tool);onx('mpKeep','onchange',e=>{mpS.keep=e.target.checked;mpSave();});
+  onx('mpFin','onclick',()=>mpFinishPath(false));onx('mpClose','onclick',()=>mpFinishPath(true));onx('mpUndoPt','onclick',()=>{if(!mpDraft)return;mpDraft.pts.pop();if(!mpDraft.pts.length)mpDraft=null;mpDrawDraft();renderSubbar();});onx('mpCancel','onclick',()=>{mpDraft=null;mpClearFx();mpClearGhost();renderSubbar();updateHint();});
+  const pl=xget('mpPlane');if(pl)pl.onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;mpS['plane_'+k]=b.dataset.pl;mpSave();if(mpDraft)mpDraft.plane=b.dataset.pl;renderSubbar();};
+  onx('mpOpOk','onclick',()=>mpOpEnd(true));onx('mpOpNo','onclick',()=>mpOpEnd(false));onx('mpInfA','oninput',e=>{mpP('inflate').amount=+e.target.value;const b=e.target.nextElementSibling;if(b)b.textContent=fmt(+e.target.value);mpOpPreview();});
+  const im=xget('mpInfM');if(im)im.onclick=e=>{const b=e.target.closest('[data-im]');if(!b)return;mpP('inflate').mode=b.dataset.im;mpOpPreview();renderSubbar();renderSide();};
+  const sa=xget('mpSymAx');if(sa)sa.onclick=e=>{const b=e.target.closest('[data-ax]');if(!b)return;mpP('symmetry').axis=+b.dataset.ax;mpSymPreview();renderSubbar();renderSide();};const sk=xget('mpSymK');if(sk)sk.onclick=e=>{const b=e.target.closest('[data-kp]');if(!b)return;mpP('symmetry').keep=+b.dataset.kp;mpSymPreview();renderSubbar();renderSide();};
+  const sm=xget('mpScM');if(sm)sm.onclick=e=>{const b=e.target.closest('[data-sm2]');if(!b||b.disabled)return;mpScat.mode=b.dataset.sm2;mpClearGhost();renderSubbar();renderSide();updateHint();};
+  onx('mpConn2','onclick',()=>{const ids=selIds();if(ids.length===2)mpConnect(byId(ids[0]),byId(ids[1]));});}
+
+/* ---------- settings panels ---------- */
+function mpParamRows(k,p,pre){const T=MPT[k];const row=q=>{if(q.if&&!q.if(p))return '';const id=pre+q.k,tip=q.tip?` data-tip="${esc(q.l)}|${esc(q.tip)}"`:'';
+    if(q.t==='n')return `<div${tip}>`+sl(id,esc(q.l),p[q.k],q.min,q.max,q.step)+'</div>';
+    if(q.t==='seg')return `<div class="fld"${tip}><label>${esc(q.l)}</label><div class="seg mpseg" data-mpk="${q.k}">${q.o.map(([v,l])=>`<button data-v="${esc(v)}" class="${String(p[q.k])===String(v)?'on':''}">${esc(l)}</button>`).join('')}</div></div>`;
+    if(q.t==='sel')return `<div class="fld"${tip}><label for="${id}">${esc(q.l)}</label><select id="${id}" data-mpk="${q.k}">${q.o.map(([v,l])=>`<option value="${esc(v)}"${String(p[q.k])===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+    if(q.t==='chk')return `<label class="chk mpchk"${tip}><input type="checkbox" id="${id}" data-mpk="${q.k}" ${p[q.k]?'checked':''}> ${esc(q.l)}</label>`;
+    if(q.t==='col')return `<div class="fld mpcol"${tip}><label>${esc(q.l)}</label><button class="cwchip" id="${id}" data-mpk="${q.k}" style="--c:${esc(p[q.k])}" aria-label="${esc(q.l)}"><i></i>${ICON(IC.chev)}</button></div>`;return '';};
+  const basic=T.P.filter(q=>!q.adv).map(row).join(''),adv=T.P.filter(q=>q.adv).map(row).join('');
+  return `<div class="mpprm">${basic}</div>`+(adv?`<details class="mpadv"${mpAdvOpen?' open':''}><summary>More settings</summary><div class="mpprm">${adv}</div></details>`:'');}
+let mpAdvOpen=false;
+function mpBindParams(k,p,pre,root,onCh){const T=MPT[k];const rerender=()=>setTimeout(renderSide,0);
+  T.P.forEach(q=>{if(q.if&&!q.if(p))return;const id=pre+q.k;
+    if(q.t==='n')bindSl(id,(v,done)=>{const was=JSON.stringify(T.P.map(x=>!x.if||x.if(p)));p[q.k]=q.step>=1?Math.round(v):v;onCh(q.k,done);if(done&&JSON.stringify(T.P.map(x=>!x.if||x.if(p)))!==was)rerender();});
+    else if(q.t==='chk')onx(id,'onchange',e=>{p[q.k]=e.target.checked;onCh(q.k,true);rerender();});
+    else if(q.t==='sel')onx(id,'onchange',e=>{const v=e.target.value;p[q.k]=isFinite(+v)&&q.o.some(o=>typeof o[0]==='number')?+v:v;onCh(q.k,true);rerender();});
+    else if(q.t==='col')onx(id,'onclick',e=>openColor(e.currentTarget,p[q.k],{title:q.l,live:h=>{p[q.k]=h;onCh(q.k,false);},done:h=>{p[q.k]=h;onCh(q.k,true);rerender();}}));});
+  root.querySelectorAll('.mpseg[data-mpk]').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const q=T.P.find(x=>x.k===el.dataset.mpk);const v=b.dataset.v;p[q.k]=q.o.some(o=>typeof o[0]==='number')?+v:v;onCh(q.k,true);rerender();});
+  const ad=root.querySelector('.mpadv');if(ad)ad.ontoggle=()=>{mpAdvOpen=ad.open;};}
+function mpHeadHtml(k,small){const T=MPT[k],pk=MP_PK[T.pack];return `<h3 class="mph">${ICON(IC['mp_'+k])} ${esc(T.n)}<span class="pill mppill" style="--pc:${pk.c}">${esc(pk.n)}</span></h3>${small?'':`<p class="note">${esc(T.d)}</p>`}`;}
+/* the tool's own panel (new-object settings) */
+function mpToolPanel(o){const k=mpKey(tool),T=MPT[k];if(!T)return '';const p=mpP(k);let h=`<section class="sec mpsec" id="mpToolSec">${mpHeadHtml(k)}<p class="note mphow">${ICON(IC.sparkle).replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px;color:var(--acclt)"')} ${esc(T.how)}</p>`;
+  const os=o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited;
+  if(k==='leaf'&&o&&!editing){const s=geoSrc(o);if(mpIsObj(s)&&['tree','branch'].includes(s.src.g)&&!s.edited)h+=`<button class="btn sm primary wide" id="mpLeafOn" style="margin-top:10px">${ICON(IC.mp_leaf)}Grow leaves on ${esc(o.name)}</button>`;}
+  if(k==='roof'&&o&&!editing&&o.kind==='mesh')h+=`<button class="btn sm primary wide" id="mpRoofOn" style="margin-top:10px">${ICON(IC.mp_roof)}Put a roof on ${esc(o.name)}</button>`;
+  if(k==='floor'&&o&&!editing&&mpOutline(o))h+=`<button class="btn sm primary wide" id="mpFloorOn" style="margin-top:10px">${ICON(IC.mp_floor)}Make a floor from ${esc(o.name)}</button>`;
+  if(k==='foliage'&&o&&!editing&&o.kind==='mesh')h+=`<button class="btn sm primary wide" id="mpFolOn" style="margin-top:10px">${ICON(IC.mp_foliage)}Cover ${esc(o.name)}</button>`;
+  if(k==='scatter'){const n=mpScat.items.filter(id=>byId(id));h+=`<div class="fld" style="margin-top:12px"><label>Objects to scatter</label>${n.length?`<div class="mpitems">${n.map(id=>`<span class="pill">${esc(byId(id).name)}</span>`).join('')}</div>`:'<p class="note">None yet — click objects in the scene.</p>'}<div class="row" style="margin-top:8px"><button class="btn sm" id="mpScUse">Use what’s picked</button>${n.length?'<button class="btn sm ghost" id="mpScClr">Clear</button>':''}</div></div>`;}
+  if(T.kind==='op'){if(!mpOp)h+=`<p class="note" style="margin-top:10px"><b>Pick something first.</b> ${k==='inflate'?'Click an object, or press 2, 3 or 4 and pick some points, edges or faces.':'Click the object you want to make symmetrical.'}</p>`;}
+  h+=`<div class="flbl" style="margin-top:14px">${editing?'Settings — changing them updates '+esc(o.name):T.kind==='op'?'Settings':'Settings for the next one'}</div>`+mpParamRows(k,editing?os.src.p:p,'mpT_');
+  if(T.kind!=='op'&&k!=='scatter')h+=`<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px">${T.P.some(q=>q.k==='seed')||['tree','branch','leaf','grass','rock','foliage','terrain','water','cliff','blob','creature','path'].includes(k)?`<button class="btn sm" id="mpTSeed" data-tip="New random look|Same settings, a different random shape">${ICON(IC.sparkle)}New random look</button>`:''}<button class="btn sm ghost" id="mpTReset">Reset settings</button></div>`;
+  if(k==='scatter')h+=`<div class="row mprow" style="margin-top:12px"><button class="btn sm" id="mpTSeed">${ICON(IC.sparkle)}Shuffle</button><button class="btn sm ghost" id="mpTReset">Reset settings</button></div>`;
+  h+=`</section>`;return h;}
+function mpBindTool(o){const k=mpKey(tool);if(!k)return;const T=MPT[k],sec=xget('mpToolSec');if(!sec)return;const os=o&&sel&&sel.type==='object'&&geoSrc(o),editing=os&&mpIsObj(os)&&os.src.g===k&&!os.edited,p=editing?os.src.p:mpP(k);
+  mpBindParams(k,p,'mpT_',sec,(key,done)=>{if(editing){Object.assign(mpP(k),{[key]:p[key]});mpObjChanged(o,key,done);}else{mpClearGhost();if(mpLastEv&&mpKey(tool)===k)mpHover(k,mpLastEv);if(mpOp)mpOp.type==='inflate'?mpOpPreview():mpSymPreview();if(done)mpRemember(k);}if(done&&T.kind==='op')renderSubbar();});
+  onx('mpTSeed','onclick',()=>{if(editing){os.src.p.seed=1+(Math.random()*9999|0);if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}else{mpP(k).seed=1+(Math.random()*9999|0);mpClearGhost();if(mpLastEv)mpHover(k,mpLastEv);}});
+  onx('mpTReset','onclick',()=>{delete mpDefs[k];LS.set('vexel.mpDef',mpDefs);mpCur[k]=mpDefaults(k);if(editing){const keep=os.src.p.seed;os.src.p=Object.assign(clone(mpCur[k]),{seed:keep});if(os.src.g==='foliage')mpReFoliage(o);mpRegen(o);xLabel='Reset settings';commit();}mpClearGhost();renderSide();toast('Settings reset');});
+  onx('mpLeafOn','onclick',()=>mpLeavesOn(o));onx('mpRoofOn','onclick',()=>{const pl=mpTargetPlan('roof',{p:new THREE.Vector3(),o});const r=mpMake('roof',pl.src.p,null,pl.pos,pl.quat);if(r&&o.group)r.group=o.group;mpFinish(r);});
+  onx('mpFloorOn','onclick',()=>{const pl=mpTargetPlan('floor',{p:new THREE.Vector3(),o});mpFinish(mpMake('floor',pl.src.p,pl.src.poly?{poly:pl.src.poly}:null,pl.pos,pl.quat));});onx('mpFolOn','onclick',()=>mpFoliage(o));
+  onx('mpScUse','onclick',()=>{const ids=selIds().filter(id=>byId(id).kind==='mesh');if(!ids.length)return toast('Pick objects first — Shift-click to pick several');mpScat.items=ids;mpScat.mode='place';renderSubbar();renderSide();updateHint();toast(`Ready — click a surface to scatter ${ids.length} ${plural(ids.length,'object')}`);});
+  onx('mpScClr','onclick',()=>{mpScat.items=[];mpScat.mode='pick';select(null);renderSubbar();renderSide();});}
+/* a generated object's own settings (when another tool, like Select, is active) */
+function mpObjHtml(o){const s=geoSrc(o);if(!mpIsObj(s))return '';const k=s.src.g,T=MPT[k];if(mpKey(tool)===k&&!s.edited)return '';
+  if(s.edited)return `<section class="sec mpsec" id="mpObjSec">${mpHeadHtml(k,true)}<p class="note">You’ve reshaped this by hand, so its ${esc(T.n)} settings are paused — your edits are kept.</p><div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px"><button class="btn sm" id="mpObjRegen" data-tip="Back to the generated shape|Throws away the hand edits and brings the settings back">Back to the generated shape</button></div></section>`;
+  let extra='';if(k==='connector')extra=`<button class="btn sm" id="mpObjRecon" data-tip="Reconnect|Join the two objects again where they are now">Reconnect</button>`;if(k==='foliage')extra=`<button class="btn sm" id="mpObjRefol" data-tip="Regrow|Spread again over the surface where it is now">Regrow on surface</button>`;
+  if(k==='tree'||k==='branch')extra=`<button class="btn sm" id="mpObjLeaves">${ICON(IC.mp_leaf)}Add leaves</button>`+(s.src.extra&&s.src.extra.length?`<button class="btn sm ghost" id="mpObjDrop" data-tip="Remove drawn limbs|Take away the limbs you drew onto this">Remove drawn limbs</button>`:'');
+  return `<section class="sec mpsec" id="mpObjSec">${mpHeadHtml(k,true)}${mpParamRows(k,s.src.p,'mpO_')}<div class="row mprow" style="margin-top:12px;flex-wrap:wrap;gap:6px"><button class="btn sm" id="mpObjSeed">${ICON(IC.sparkle)}New random look</button>${extra}<button class="btn sm ghost" id="mpObjDef" data-tip="Use for new ones|New ${esc((T.nm||T.n).toLowerCase())}s start with these settings">Use for new ones</button><button class="btn sm ghost" id="mpObjBake" data-tip="Make it a regular shape|Keeps it exactly as it is and removes the settings">Make it a regular shape</button></div></section>`;}
+function mpObjChanged(o,key,done){const s=geoSrc(o);if(s.src.g==='foliage'&&['density','slope','seed'].includes(key))mpReFoliage(o);if(s.src.g==='path'&&key==='style')s.color=MPT.path.colFor(s.src.p);mpRegen(o);if(done){xLabel='Changed '+o.name;commit();}}
+function mpBindObj(o){const sec=xget('mpObjSec');if(!sec||!o)return;const s=geoSrc(o);if(!mpIsObj(s))return;const k=s.src.g;
+  if(!s.edited)mpBindParams(k,s.src.p,'mpO_',sec,(key,done)=>mpObjChanged(o,key,done));
+  onx('mpObjSeed','onclick',()=>{s.src.p.seed=1+(Math.random()*9999|0);if(k==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();});
+  onx('mpObjDef','onclick',()=>{mpCur[k]=Object.assign(clone(s.src.p));mpRemember(k);toast('New ones will start with these settings','ok');});
+  onx('mpObjBake','onclick',()=>{s.src={type:'mpmesh',g:k};s.edited=true;xLabel='Made '+o.name+' a regular shape';commit();renderSide();toast('It’s a regular shape now — edit points, edges and faces freely');});
+  onx('mpObjRegen','onclick',()=>{s.edited=false;if(!o.mirror||true){}mpRegen(o);xLabel='Back to generated shape';commit();renderSide();});
+  onx('mpObjRecon','onclick',()=>mpReconnect(o));onx('mpObjRefol','onclick',()=>{if(!mpReFoliage(o))return toast('The surface it grew on is gone');mpRegen(o);xLabel='Regrew '+o.name;commit();});
+  onx('mpObjLeaves','onclick',()=>mpLeavesOn(o));onx('mpObjDrop','onclick',()=>{s.src.extra=[];mpRegen(o);xLabel='Removed drawn limbs';commit();renderSide();});}
+function mpSidePanel(o){return mpToolPanel(o);}
+function mpBindSide(o){mpBindTool(o);mpBindObj(o);}
+function mpSmart(o,s){if(s.edited)return null;const k=s.src.g;const it=[['Settings',IC['mp_'+k],()=>focusSide('mpObjSec')],['New random look',IC.sparkle,()=>{s.src.p.seed=1+(Math.random()*9999|0);if(k==='foliage')mpReFoliage(o);mpRegen(o);xLabel='New random look';commit();}]];
+  if((k==='tree'&&s.src.p.leafStyle==='none')||(k==='branch'&&s.src.p.leaves==='none'))it.push(['Add leaves',IC.mp_leaf,()=>mpLeavesOn(o)]);if(k==='wall')it.push(['Add a roof',IC.mp_roof,()=>{setTool('mp_roof');select({id:o.id,type:'object'});}],['Add a window',IC.mp_window,()=>setTool('mp_window')]);it.push(['Duplicate',IC.copy,duplicateSel]);return {sig:'mp'+k,items:it};}
+
+/* ---------- the Modpack toolbar (beside the model) ---------- */
+function mpRailBtn(){const pk=mpS.on&&MP_PK[mpS.cur];return `<button class="tool mpbtn${mpOpenM?' on':''}" id="mpBtn" data-tip="Modpacks|Extra tool collections — trees, buildings, machines, scenery and creatures|Q" aria-label="Modpacks">${ICON(IC.modpack)}${pk?`<i class="mpdot" style="background:${pk.c}"></i>`:mpS.seen?'':'<i class="mpnew">NEW</i>'}</button>`;}
+let mpOpenM=false;
+function mpRenderDock(){const rb=xget('mpBtn');if(rb&&!mpRenderDock.busy){const t=document.createElement('div');t.innerHTML=mpRailBtn();rb.replaceWith(t.firstElementChild);}let d=xget('mpDock');if(!d){d=document.createElement('div');d.id='mpDock';d.setAttribute('role','toolbar');stage.appendChild(d);d.addEventListener('click',mpDockClick);}
+  const pk=P&&mpS.on&&MP_PK[mpS.cur];if(!pk){d.classList.add('hidden');return;}d.classList.remove('hidden');d.style.setProperty('--pc',pk.c);
+  d.innerHTML=`<button class="mpdh" id="mpDockHead" data-tip="${esc(pk.n)} Modpack|${esc(pk.for)} · Click to switch Modpacks" aria-label="${esc(pk.n)} Modpack — switch">${ICON(IC[pk.ic])}</button><div class="mpdn">${esc(pk.n.split(' ')[0])}</div>`+pk.tools.map(t=>{const T=MPT[t];return `<button class="tool${tool==='mp_'+t?' on':''}" data-mpt="mp_${t}" data-tip="${esc(T.n)}|${esc(T.d)}" aria-label="${esc(T.n)}">${ICON(IC['mp_'+t])}</button>`;}).join('')+`<div class="tsep"></div><button class="iconbtn mpdx" id="mpDockAll" data-tip="All Modpacks|Browse, switch and search every Modpack" aria-label="All Modpacks">${ICON(IC.modpack)}</button>`;}
+function mpDockClick(e){const t=e.target.closest('[data-mpt]');if(t){hideTip();setTool(tool===t.dataset.mpt?'select':t.dataset.mpt);return;}if(e.target.closest('#mpDockAll')){hideTip();mpShowBrowser();return;}
+  const h=e.target.closest('#mpDockHead');if(h){hideTip();openMenu(h,MP_PACKS.map(pk=>({label:(pk.id===mpS.cur?'✓ ':'    ')+pk.n+' Modpack',fn:()=>mpActivate(pk.id)})).concat([{label:'Browse all Modpacks…',fn:mpShowBrowser},{label:'Hide this toolbar',fn:mpHide}]));}}
+function mpActivate(id,toolKey){if(!MP_PK[id])return;mpS.cur=id;mpS.on=true;mpSave();if(mpIsTool(tool)&&MPT[mpKey(tool)].pack!==id)setTool('select');renderTools();if(toolKey)setTool('mp_'+toolKey);else toast(`${MP_PK[id].n} Modpack ready — its tools are in the toolbar on the left of your model`,'ok');}
+function mpHide(){mpS.on=false;mpSave();if(mpIsTool(tool))setTool('select');renderTools();toast('Modpack toolbar hidden — open Modpacks (Q) to bring it back');}
+/* ---------- the Modpacks browser ---------- */
+function mpShowBrowser(focus){if(!P)return;mpS.seen=true;mpSave();mpOpenM=true;renderTools();closePop&&closePop();let view0=focus||null;
+  showModal(`<div class="mhead"><h2 class="mpt">${ICON(IC.modpack)} Modpacks</h2><button class="iconbtn" data-close aria-label="Close">${ICON(IC.close)}</button></div><div class="mbody"><p>Collections of special tools for one kind of model. Turn one on and its tools appear in a small toolbar beside your model — your project and the main tools don’t change, and you can switch any time.</p><label class="search mpsearch">${ICON(IC.search)}<input type="text" id="mpQ" placeholder="Search every Modpack tool — try “roof”, “gear” or “grass”" autocomplete="off"></label><div id="mpBody"></div></div>`,'wide mpm');
+  const body=$('#mpBody'),q=$('#mpQ');const draw=()=>{const s=q.value.trim().toLowerCase();
+    if(s){const hits=[];MP_PACKS.forEach(pk=>pk.tools.forEach(t=>{const T=MPT[t],txt=(T.n+' '+T.d+' '+pk.n+' '+(SYN[T.n]||'')).toLowerCase();if(s.split(/\s+/).every(w=>txt.includes(w)))hits.push([pk,t]);}));
+      body.innerHTML=hits.length?`<div class="mptl">${hits.map(([pk,t])=>mpToolRow(pk,t)).join('')}</div>`:'<p class="note" style="padding:14px 2px">No tools match — try another word.</p>';return;}
+    if(view0){const pk=MP_PK[view0],act=mpS.on&&mpS.cur===pk.id;body.innerHTML=`<button class="linkbtn" id="mpBack">← All Modpacks</button><div class="mpdet" style="--pc:${pk.c}"><span class="mpic">${ICON(IC[pk.ic])}</span><div><h3>${esc(pk.n)} Modpack</h3><p class="note"><b>For:</b> ${esc(pk.for)}</p><p class="note" style="margin-top:4px">${esc(pk.d)}</p></div><button class="btn ${act?'':'primary'}" data-act="${pk.id}">${act?'✓ Active':'Activate'}</button></div><div class="mptl">${pk.tools.map(t=>mpToolRow(pk,t)).join('')}</div>`;return;}
+    body.innerHTML=`<div class="mpgrid">${MP_PACKS.map(pk=>{const act=mpS.on&&mpS.cur===pk.id;return `<div class="mpcard${act?' act':''}" style="--pc:${pk.c}"><button class="mpcb" data-open="${pk.id}"><span class="mpic">${ICON(IC[pk.ic])}</span><b>${esc(pk.n)}</b><span class="note">${esc(pk.for)}</span><span class="mpicons">${pk.tools.map(t=>`<span data-tip="${esc(MPT[t].n)}|${esc(MPT[t].d)}">${ICON(IC['mp_'+t])}</span>`).join('')}</span></button><div class="mpcf"><span class="note">${pk.tools.length} tools</span><button class="btn sm ghost" data-open="${pk.id}">Preview</button><button class="btn sm ${act?'':'primary'}" data-act="${pk.id}">${act?'✓ Active':'Activate'}</button></div></div>`;}).join('')}</div>`;};
+  body.onclick=e=>{const a=e.target.closest('[data-act]');if(a){closeModal();mpActivate(a.dataset.act);return;}const u=e.target.closest('[data-use]');if(u){const [pid,t]=u.dataset.use.split(':');closeModal();mpActivate(pid,t);return;}const o=e.target.closest('[data-open]');if(o){view0=o.dataset.open;draw();return;}if(e.target.closest('#mpBack')){view0=null;draw();}};
+  q.oninput=draw;q.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')closeModal();if(e.key==='Enter'){const f=body.querySelector('[data-use]');if(f)f.click();}};draw();setTimeout(()=>q.focus(),30);
+  const w=$('#modalWrap'),obs=new MutationObserver(()=>{if(w.classList.contains('hidden')||!w.querySelector('.mpm')){mpOpenM=false;renderTools();obs.disconnect();}});obs.observe(w,{attributes:true,childList:true});}
+const mpToolRow=(pk,t)=>{const T=MPT[t];return `<div class="mptr" style="--pc:${pk.c}"><span class="mpti">${ICON(IC['mp_'+t])}</span><span class="mptx"><b>${esc(T.n)}</b><span>${esc(T.d)}</span></span><span class="pill mppill">${esc(pk.n)}</span><button class="btn sm" data-use="${pk.id}:${t}">Use</button></div>`;};
+function mpOpenProject(){mpDraft=null;mpDrag=null;mpOp=null;mpPair=null;mpScat={items:[],mode:'pick'};mpClearFx();mpClearGhost();mpRenderDock();}
+function mpCloseProject(){mpDraft=null;mpDrag=null;mpOp=null;mpPair=null;mpClearFx();mpClearGhost();const d=xget('mpDock');if(d)d.classList.add('hidden');}
 
 /* ---------- boot ---------- */
 $('#bootErr').classList.add('hidden');$('#dash').classList.remove('hidden');renderDash();cloudInit();
